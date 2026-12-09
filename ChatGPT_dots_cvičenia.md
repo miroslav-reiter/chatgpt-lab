@@ -15,7 +15,7 @@ Najprv si ujasníte, kedy použiť **Chat, Work, Codex, Projects alebo Dot**. Ú
 
 ## 📥 Ako použiť zadania
 
-1. Pri cvičení stiahnite uvedené súbory z GitHubu (otvorte súbor a použite stiahnutie raw súboru). V Chate, Work alebo Dote ich priložte do konverzácie; v Projects ich pridajte ako zdroje projektu. Pri Codexe patria do tréningového pracovného priečinka.
+1. Pri cvičení stiahnite uvedené súbory z GitHubu (otvorte súbor a použite stiahnutie raw súboru). V Chate, Work alebo Dote ich priložte do konverzácie; v Projects ich pridajte ako zdroje projektu. Cvičenia v Codexe začínajú v prázdnom pracovnom priečinku, preto na ne súbor nepotrebujete.
 2. Skopírujte **celý blok s promptom**. Vstupy bez prílohy sú priamo v zadaní. Porovnajte výsledok so sekciou **Čo má vyjsť**.
 3. Súbory obsahujú iba fiktívne údaje. V cvičeniach bez samostatného schválenia nič neodosielajte, nepublikujte, neschvaľujte, neplaťte ani nezapínajte v produkcii. Pri nedostupnej funkcii pokračujte simuláciou a označte ju.
 4. Historické dátumy v prílohách sú modelové. Pri reálnom teste použite budúci čas v tréningovom účte a overte potvrdenie v rozhraní.
@@ -49,160 +49,75 @@ A: Chat. B: Work. C: Codex. D: Projects. E: Dot. Pri E musí byť dohodnutý zdr
 
 ### 💬 Bežný Chat
 
-**Čo to je:** Konverzácia na jednorazovú otázku alebo úlohu, pri ktorej chcete rýchlu odpoveď a postupne ju spresňovať.
+**Čo to je:** Bežný Chat je rozhovor s ChatGPT. Napíšete otázku alebo opíšete situáciu vlastnými slovami. ChatGPT odpovie a vy môžete nadviazať: „Vysvetli mi to jednoduchšie“, „Daj mi príklad“ alebo „Skráť to na tri vety“. Pri ďalšej otázke v tom istom rozhovore berie do úvahy predchádzajúce správy. Keď teda požiadate „prelož tú poslednú vetu“, nemusíte ju znova prepisovať.
 
-**Na čo slúži:** Vysvetlenia, preklady, návrhy, kvízy a kontrola krátkych textov či výpočtov.
+**Na čo slúži:** Je dobrým prvým krokom, keď chcete niečomu porozumieť, získať nápady, porovnať možnosti alebo pripraviť text. Môžete si nechať vysvetliť pojem z Excelu, pripraviť správu kolegovi, precvičiť si angličtinu alebo hodnoverne nasimulovať pracovný pohovor. Vstupom môže byť aj krátky text priamo v správe. Pri bežnej otázke netreba vytvárať dokument, nahrávať prílohu ani nastavovať projekt.
 
-#### 01. Porada na konkrétne úlohy
+**Ako sa pýtať:** Začnite tým, čo chcete zistiť alebo urobiť. Pri jednoduchom probléme stačí jedna otázka. Ak výsledok závisí od kontextu, pridajte ho: „Som začiatočník“, „Potrebujem to vysvetliť kolegovi“ alebo „Chcem tri možnosti do 30 minút“. Až potom podľa odpovede spresnite zadanie. Tak nemusíte napísať dokonalý prompt na prvý raz.
 
-**Prílohy:** [porada.txt](cvicenia/chatgpt-dots/porada.txt)
+**Kedy zvoliť iný spôsob:** Ak chcete dostať vysvetlenie výpočtu, začnite v Chate. Ak potrebujete vytvoriť a overiť viacero pracovných výstupov, siahnite po Work. Pri aplikácii so zdrojovým kódom použite Codex. Ak sa k rovnakej téme vraciate a chcete mať spolu rozhovory, zdroje a pokyny, pomôže Project. Na dohľad, ktorý sa má ozvať pri novej zmene, sa hodí Dot. Pri dôležitej odpovedi si overte údaje a zdroje; plynulo napísaný text nie je sám osebe potvrdením správnosti.
 
-```text
-Zo zápisu vypíš tabuľku Úloha | Osoba | Termín. Neurčené polia označ. Návrh videonávodu a rozpočet daj pod otvorené body. Zápis nemeníš.
-```
+**Vyskúšajte:** Nasledujúce otázky môžete rovno vložiť do chatu. Žiadna nevyžaduje súbor.
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Tri úlohy, dva otvorené body. Online pilot je rozhodnutie.
-
-</details>
-
-#### 02. Odpoveď zákazníkovi
-
-**Prílohy:** [dopyty.txt](cvicenia/chatgpt-dots/dopyty.txt)
+#### 01. Vysvetlenie neznámeho pojmu
 
 ```text
-Na C-17 napíš návrh odpovede do štyroch viet. Vypýtaj si typ výrobku a adresu dodania. Piatok je požadovaný termín ponuky. Nesľubuj cenu ani doručenie.
+Čo je to dvojfaktorové overenie? Vysvetli mi to jednoducho na príklade prihlásenia do e-mailu a povedz mi, prečo samotné heslo niekedy nestačí.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Dve cielené otázky; žiadny sľub dodania.
-
-</details>
-
-#### 03. Vysvetlenie pre začiatočníka
-
-**Prílohy:** Žiadna. Vstup je priamo v prompte.
+#### 02. Rozdiel medzi dvoma pojmami
 
 ```text
-Vysvetli rozdiel medzi triedením a filtrovaním v Exceli na zozname piatich zákaziek. Ukáž pôvodné poradie, zoradenie podľa ceny a filter nad 100 €. Použi tie isté údaje.
+Aký je rozdiel medzi SSD a HDD? Chcem len pochopiť, čo by som si všimol pri bežnom používaní notebooku.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Triedenie mení poradie; filter ponechá len záznamy nad hranicou.
-
-</details>
-
-#### 04. Krátke odpovede do FAQ
-
-**Prílohy:** [produkt.md](cvicenia/chatgpt-dots/produkt.md)
+#### 03. Krátka správa kolegovi
 
 ```text
-Priprav päť otázok a odpovedí pre zákazníka. Odpovedaj len z podkladu. Na cenu odpovedz, že nie je v podklade schválená; nevymýšľaj sumu.
+Napíš mi krátku a slušnú správu kolegovi, že na zajtrajšiu poradu prídem o desať minút neskôr. Chcem, aby znela prirodzene, nie formálne.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Odpovede pokrývajú trvanie, počet osôb, materiály, konzultácie a cenu.
-
-</details>
-
-#### 05. Preklad bez pridávania záväzkov
-
-**Prílohy:** Žiadna. Vstup je priamo v prompte.
+#### 04. Preklad do angličtiny
 
 ```text
-Prelož do prirodzenej obchodnej angličtiny: „Faktúru k objednávke TEST-17 sme zatiaľ nedostali a v profile sa nedá stiahnuť. Prosíme o zaslanie faktúry vo formáte PDF.“ Nepridávaj dôvod ani termín.
+Ako poviem po anglicky: „Mohli by ste mi, prosím, poslať faktúru vo formáte PDF?“ Daj mi prirodzenú verziu vhodnú do pracovného e-mailu.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Zachová TEST-17, nedostupnosť v profile a žiadosť o PDF.
-
-</details>
-
-#### 06. Porovnanie možností
-
-**Prílohy:** Žiadna. Vstup je priamo v prompte.
+#### 05. Nápady na večeru z toho, čo máte doma
 
 ```text
-Na kurz máme 20 prihlásených. Variant A je jeden termín pre 20 ľudí, variant B dva termíny po 10. Urob tabuľku výhod a rizík a uveď, ktoré dve informácie rozhodnú. Nepredpokladaj ďalších lektorov.
+Doma mám vajcia, zemiaky, cibuľu a trochu syra. Čo z toho môžem uvariť na večeru? Navrhni tri jednoduché jedlá a pri najrýchlejšom mi napíš postup.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Rozlíši kapacitu, dostupnosť lektora a prácu s menšou skupinou.
-
-</details>
-
-#### 07. Malý kvíz s riešeniami
-
-**Prílohy:** [kurz.md](cvicenia/chatgpt-dots/kurz.md)
+#### 06. Prvý krok pri učení Excelu
 
 ```text
-Priprav päť otázok s možnosťami A, B, C pre začiatočníkov. Uveď riešenia až pod všetkými otázkami a ku každému pridaj vysvetlenie. Bez makier.
+Som začiatočník v Exceli. Ukáž mi na tabuľke s tromi položkami, ako spočítam ich ceny. Potom mi daj jeden podobný príklad, ktorý si skúsim sám. Riešenie mi zatiaľ neukazuj.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Päť otázok; sumu aj chybný filter overuje praktický scenár.
-
-</details>
-
-#### 08. Kontrola krátkeho výpočtu
-
-**Prílohy:** Žiadna. Vstup je priamo v prompte.
+#### 07. Plán pri obmedzenom čase
 
 ```text
-V októbri bolo 80 kliknutí z 1 000 zobrazení, v novembri 75 z 1 250. Vypočítaj obe CTR, zmenu v percentuálnych bodoch a rozdiel v kliknutiach. Príčinu neodhaduj.
+Mám 25 minút a potrebujem sa pripraviť na poradu s novým klientom. Zatiaľ viem len to, že chce školenie pre svoj tím. Čo by som si mal pripraviť a ktoré tri otázky mu mám položiť?
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-8 %, 6 %, pokles o 2 percentuálne body a 5 kliknutí.
-
-</details>
-
-#### 09. Štyri slušné varianty nesúhlasu
-
-**Prílohy:** Žiadna. Vstup je priamo v prompte.
+#### 08. Výpočet zľavy
 
 ```text
-Preformuluj „Oprava je zle spravená“ do štyroch pracovných verzií. Zachovaj fakt: druhý obrázok pri šírke 390 px nie je viditeľný. Každý variant nech obsahuje konkrétnu žiadosť.
+Bunda stojí 80 € a je na ňu zľava 25 %. Koľko zaplatím? Ukáž mi výpočet tak, aby som ho vedel nabudúce spraviť sám.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
-
-Uvádza problém, šírku a požiadavku na opravu.
-
-</details>
-
-#### 10. Rozdiel medzi návrhom a dohodou
-
-**Prílohy:** [verzie.md](cvicenia/chatgpt-dots/verzie.md)
+#### 09. Nápady na názov
 
 ```text
-Vysvetli kolegovi v troch vetách, čo platí, čo je len návrh a čo máme odovzdať. Uveď zdroj rozhodnutia.
+Vymysli mi päť krátkych názvov pre článok, v ktorom ukážem začiatočníkom, ako si urobiť poriadok v súboroch. Nech sú zrozumiteľné a bez prehnaných sľubov.
 ```
 
-<details>
-<summary>Čo má vyjsť</summary>
+#### 10. Precvičenie pracovného rozhovoru
 
-Tri lekcie, 18. 12., PDF. Zošit je návrh.
-
-</details>
-
+```text
+Zahraj sa na personalistu, ktorý so mnou robí pohovor na pozíciu administratívneho pracovníka. Pýtaj sa po jednej otázke a počkaj na moju odpoveď. Potom mi stručne povedz, čo bolo dobré a čo by som mohol spresniť.
+```
 
 <a name="work"></a>
 
@@ -367,160 +282,141 @@ Presný dátum, žiadna vymyslená cena; 404 aj mobilný obrázok označené.
 
 ### 🛠️ Codex
 
-**Čo to je:** Agent na prácu so softvérom v pracovnom priečinku alebo repozitári. Podľa dostupného prostredia číta a upravuje kód, spúšťa príkazy a testy.
+**Čo to je:** Codex je agent na tvorbu softvéru. Otvoríte mu pracovný priečinok a opíšete, akú aplikáciu chcete vytvoriť. Namiesto samotnej ukážky kódu v odpovedi môže vytvoriť alebo upraviť súbory, spustiť dostupné kontroly a povedať, ako si výsledok otvoríte. Funguje aj s prázdnym priečinkom, takže na prvé cvičenie nepotrebujete žiaden existujúci kód.
 
-**Na čo slúži:** Úpravy programu, testy, revízia kódu a dokumentácia. Pre tieto úlohy uložte všetky uvedené súbory do jedného nového tréningového priečinka, otvorte ho v Codexe a pracujte na kópiách. K repozitáru ChatGPT Lab na zápis prístup nepotrebujete.
+**Na čo slúži:** Môžete začať jednoduchým zoznamom úloh, kalkulačkou, kvízom alebo lokálnym nástrojom pre firmu. Opíšte, čo má používateľ vedieť urobiť, čo má aplikácia zobrazovať a podľa akého príkladu ju máte overiť. Nasledujúce príklady používajú HTML, CSS a JavaScript bez inštalácie balíkov, webového servera ani databázy.
 
-#### 01. Oprava chybnej klasifikácie
+**Kde začať:** Pre cvičenia 01 až 05 použite jeden prázdny priečinok otvorený v Codexe. Prvé zadanie vytvorí aplikáciu, ďalšie na ňu postupne nadväzujú. Cvičenia 06 až 10 sú samostatné miniaplikácie: ku každej otvorte nový prázdny priečinok. Žiadne vstupné súbory netreba nahrávať. Na konci otvorte `index.html` v prehliadači a skontrolujte výsledok. Ak Codex nemal možnosť použiť prehliadač, jeho návrh ručného testu ešte neznamená, že test vykonal.
 
-**Prílohy:** [report.py](cvicenia/chatgpt-dots/report.py), [test_report.py](cvicenia/chatgpt-dots/test_report.py)
+#### 01. Vytvorte prvú webovú aplikáciu: zoznam úloh
 
 ```text
-V lokálnej kópii oprav status_label: prázdna alebo neznáma hodnota sa vráti ako „na overenie“. Zachovaj dve existujúce hodnoty. Doplň testy a spusti python -m unittest -v. Bez commitu a pushu.
+V tomto prázdnom pracovnom priečinku vytvor jednoduchú webovú aplikáciu „Moje úlohy“ po slovensky. Použi HTML, CSS a JavaScript bez knižníc. Vytvor index.html, style.css a app.js. Používateľ môže zadať názov úlohy, pridať ju tlačidlom alebo Enterom, označiť ju ako hotovú a zmazať ju. Prázdny názov odmietni. Aplikácia sa musí dať otvoriť priamo cez index.html bez inštalácie. Over tieto štyri kroky, ak máš dostupný prehliadač; inak napíš, čo mám overiť ručne. Na záver mi povedz, ktorý súbor otvoriť. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Existujúce testy prejdú, pribudne pokrytie prázdneho aj neznámeho stavu.
+Zadajte úlohu, pridajte ju Enterom, označte ju ako hotovú a zmažte. Skúste pridať aj prázdny názov.
 
 </details>
 
-#### 02. Testy pre katalóg
-
-**Prílohy:** [catalog.py](cvicenia/chatgpt-dots/catalog.py), [catalog.json](cvicenia/chatgpt-dots/catalog.json)
+#### 02. Uložte úlohy aj po obnovení stránky
 
 ```text
-Vytvor test_catalog.py pomocou unittest. Over načítanie troch položiek, súčet 350 a dve položky Office. Pridaj test prázdneho zoznamu. Spusti testy a uveď ich stav.
+Pokračuj v aplikácii „Moje úlohy“ z predchádzajúceho cvičenia. Ukladaj úlohy aj ich stav do localStorage. Po obnovení stránky sa zoznam obnoví. Zmazané úlohy sa nesmú vrátiť. Aplikácia nesmie potrebovať účet, databázu ani internet. Over pridanie, označenie, obnovenie stránky a odstránenie úlohy. Zmeny stručne vysvetli a nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Súčet 350 a 0 pri prázdnom zozname.
+Úloha a jej stav prežijú obnovenie. Po zmazaní sa úloha po ďalšom obnovení nevráti.
 
 </details>
 
-#### 03. Triedenie výsledku bez mutácie
-
-**Prílohy:** [catalog.py](cvicenia/chatgpt-dots/catalog.py), [catalog.json](cvicenia/chatgpt-dots/catalog.json)
+#### 03. Pridajte jednoduché filtre do aplikácie
 
 ```text
-Pridaj funkciu na zoradenie produktov od najdrahšieho. Pri rovnakej cene zachovaj poradie vstupu. Zdrojové dáta nemodifikuj. Pridaj testy a spusti ich.
+V aplikácii „Moje úlohy“ pridaj prepínače Všetky, Aktívne a Hotové. Filter má meniť iba zobrazenie, nie odstraňovať záznamy. Pri každej zmene ukáž počet zostávajúcich aktívnych úloh. Ak filter nič nenájde, zobraz krátku správu. Over na dvoch aktívnych a jednej hotovej úlohe. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Poradie K-03, K-01, K-02; pôvodný zoznam nezmenený.
+Po prepnutí filtrov sa zobrazí 3, 2 alebo 1 úloha; počet aktívnych zostáva 2.
 
 </details>
 
-#### 04. Export kontrolných rozdielov
-
-**Prílohy:** [report.py](cvicenia/chatgpt-dots/report.py), [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
+#### 04. Upravte aplikáciu aj pre mobil a klávesnicu
 
 ```text
-Pridaj funkciu, ktorá z načítaného CSV vráti iba číslo dokladu a rozdiel, ak sa faktúra a objednávka líšia. Použi Decimal, nie float. Pridaj test a ukáž výstup. Neupravuj vstupný CSV.
+V aplikácii „Moje úlohy“ skontroluj rozloženie pri šírkach 390 a 1280 px. Oprav prekrývanie, prípadný vodorovný posuv a zalamovanie dlhých názvov. Pridaj viditeľný fokus a jednoznačné popisy ovládacích prvkov. Ak máš prehliadač, over kláves Tab a obidve šírky; inak daj kroky na ručnú kontrolu. Funkcie nemeníš.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Len F-111 s rozdielom 60.
+V úzkom zobrazení sa nič neprekrýva; ku všetkým ovládacím prvkom sa dá prejsť klávesnicou.
 
 </details>
 
-#### 05. Návod, ktorý sa dá zopakovať
-
-**Prílohy:** [report.py](cvicenia/chatgpt-dots/report.py), [test_report.py](cvicenia/chatgpt-dots/test_report.py), [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
+#### 05. Pripravte aplikáciu na odovzdanie kolegovi
 
 ```text
-Vytvor README.md v tréningovom priečinku. Popíš požiadavky, príklad načítania CSV a presný príkaz pre testy. Nemeníš zdrojové súbory. Skús príkazy spustiť a v návode netvrď nič neoverené.
+K aplikácii „Moje úlohy“ vytvor README.md v slovenčine. Napíš, ako ju spustiť bez inštalácie, ako pridať, filtrovať a zmazať úlohu a kde sa údaje ukladajú. Pridaj šesť krokov na ručnú kontrolu vrátane obnovenia stránky a mobilného zobrazenia. Nebal ju ako inštalátor a nič neposielaj ani nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Príkaz na testy a reprodukovateľné načítanie súboru.
+Kolega podľa návodu spustí aplikáciu, vie ju otestovať a chápe, že dáta ostávajú v danom prehliadači.
 
 </details>
 
-#### 06. Viditeľný fokus na formulári
-
-**Prílohy:** [pristupnost.html](cvicenia/chatgpt-dots/pristupnost.html)
+#### 06. Vytvorte kalkulačku zľavy
 
 ```text
-Uprav lokálnu stránku: pridaj explicitný label pre meno a viditeľný fokus cez CSS pre klávesnicu. Zachovaj rozloženie a typ tlačidla. Ak máš browser, over tabulátorom; inak popíš manuálny test a označ ho za nevykonaný.
+V novom prázdnom priečinku vytvor malú webovú kalkulačku zľavy. Používateľ zadá pôvodnú cenu a percento zľavy. Ukáž výšku zľavy a výslednú cenu na dva desatinné miesta. Ošetri prázdne polia, zápornú cenu a percentá mimo rozsahu 0 až 100. Použi HTML, CSS a JavaScript bez knižníc. Pridaj návod na otvorenie index.html a over príklad 80 € a 25 %. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Popis poľa je spojený s inputom; fokus je viditeľný.
+Výška zľavy 20 €, výsledok 60 €. Pri hodnote 125 % zobrazí chybu.
 
 </details>
 
-#### 07. Mini CLI na výpis katalógu
-
-**Prílohy:** [catalog.py](cvicenia/chatgpt-dots/catalog.py), [catalog.json](cvicenia/chatgpt-dots/catalog.json)
+#### 07. Vytvorte generátor základnej ponuky
 
 ```text
-Vytvor CLI catalog_cli.py so vstupom --file a voliteľným --category. Využi existujúce funkcie; vypíš ID, názov, cenu a súčet. Otestuj celý súbor aj Office. Bez externých balíkov.
+V novom prázdnom priečinku vytvor jednoduchú lokálnu webovú aplikáciu na orientačnú cenovú ponuku. Používateľ pridá riadky s názvom, množstvom a jednotkovou cenou. Vypočítaj medzisúčty a celkovú cenu bez DPH. Pridaj tlačidlo Tlačiť a čistý tlačový štýl. Všetko spracuj iba v prehliadači. Pridaj ukážku s dvoma riadkami: 3 × 20 € a 2 × 15 €. Nič neposielaj ani nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Office 200; celý súbor 350.
+Riadky 60 € a 30 €, spolu 90 € bez DPH. Tlač ponuky nezobrazuje ovládacie tlačidlá.
 
 </details>
 
-#### 08. Validácia hlavičky CSV
-
-**Prílohy:** [report.py](cvicenia/chatgpt-dots/report.py), [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
+#### 08. Vytvorte sledovanie výdavkov s exportom
 
 ```text
-Pridaj samostatnú validáciu povinných stĺpcov cislo, faktura_eur, stav. Pri neprítomnom stĺpci vráť alebo vyhoď zrozumiteľnú chybu s názvom stĺpca. Pridaj pozitívny a negatívny test. Vstupný súbor nemeň.
+V novom prázdnom priečinku vytvor lokálnu webovú aplikáciu „Výdavky“. Zadáva sa dátum, kategória a suma. Zobraz zoznam, súčet podľa kategórií a export CSV. Pridaj skúšobné údaje priamo v aplikácii: Doprava 12,50 €, Jedlo 8 €, Doprava 4 €. Použi údaje iba lokálne, bez servera. Over súčty a stiahnutie CSV, ak môžeš. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Pôvodný CSV prejde; vzorka bez stav vyvolá zrozumiteľnú chybu.
+Doprava 16,50 €, Jedlo 8 €, spolu 24,50 €. Export má hlavičku a tri záznamy.
 
 </details>
 
-#### 09. Jednoduchý refaktoring písmen
-
-**Prílohy:** [catalog.py](cvicenia/chatgpt-dots/catalog.py), [catalog.json](cvicenia/chatgpt-dots/catalog.json)
+#### 09. Vytvorte kvíz pre návštevníka kurzu
 
 ```text
-Uprav výber kategórie tak, aby ignoroval veľkosť písmen a medzery na okraji. Nezmeň formát vrátených položiek. Otestuj Office, office aj neznámu kategóriu. Ukáž diff bez commitovania.
+V novom prázdnom priečinku vytvor webový kvíz s piatimi jednoduchými otázkami o Exceli. Každá má tri možnosti a jednu správnu odpoveď. Po vyhodnotení ukáž skóre a krátke vysvetlenie. Pridaj tlačidlo Začať znova. Obsah otázok drž v samostatnej prehľadnej dátovej štruktúre v JavaScripte. Bez servera, registrácie a publikovania. Over správne aj nesprávne odpovede a reset.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Podmienka „ office “ dá dve položky, neznáma kategória nulu.
+Pri všetkých správnych odpovediach 5/5, pri novom pokuse zmiznú predchádzajúce odpovede aj skóre.
 
 </details>
 
-#### 10. Prehľad kódu pred úpravou
-
-**Prílohy:** [report.py](cvicenia/chatgpt-dots/report.py), [test_report.py](cvicenia/chatgpt-dots/test_report.py)
+#### 10. Vytvorte stránku pre vlastný kurz
 
 ```text
-Urob iba čítaciu revíziu. Nájdi rozdiel medzi očakávaným stavom neznámej úhrady a implementáciou a vysvetli, aké okrajové prípady chýbajú v testoch. Súbory nemeň. Uveď návrh opravy, nie vykonané zmeny.
+V novom prázdnom priečinku vytvor jednoduchú prezentačnú stránku k fiktívnemu kurzu „Excel pre začiatočníkov“. Pridaj pre koho je kurz, čo sa účastník naučí, stručnú osnovu, FAQ a tlačidlo, ktoré preskočí na kontaktnú sekciu. Použi HTML a CSS bez knižníc, biele pozadie a responzívne rozloženie. Nevytváraj falošný funkčný formulár ani nekopíruj existujúci web. Over odkazy na sekcie a náhľad na mobile. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Chýba test prázdneho a neznámeho stavu; nulový diff.
+Funguje prechod na kontakt, na mobile sa text neorezáva a stránka nič neodosiela.
 
 </details>
-
 
 <a name="projects"></a>
 
