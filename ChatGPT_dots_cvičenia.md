@@ -1135,30 +1135,30 @@ Navrhni tri skúšobné behy: nová chyba, známy nezmenený stav, nečitateľn�
 
 ## 📎 Prílohy a kontrola
 
-- [porada.txt](cvicenia/chatgpt-dots/porada.txt)
-- [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
-- [predaj.csv](cvicenia/chatgpt-dots/predaj.csv)
-- [redakcny-plan.csv](cvicenia/chatgpt-dots/redakcny-plan.csv)
-- [dopyty.txt](cvicenia/chatgpt-dots/dopyty.txt)
-- [onboarding.md](cvicenia/chatgpt-dots/onboarding.md)
-- [kurz.md](cvicenia/chatgpt-dots/kurz.md)
-- [produkt.md](cvicenia/chatgpt-dots/produkt.md)
-- [verzie.md](cvicenia/chatgpt-dots/verzie.md)
-- [rozpocet.csv](cvicenia/chatgpt-dots/rozpocet.csv)
-- [publikacny-balicek.md](cvicenia/chatgpt-dots/publikacny-balicek.md)
-- [udalosti.csv](cvicenia/chatgpt-dots/udalosti.csv)
-- [terminy.csv](cvicenia/chatgpt-dots/terminy.csv)
-- [obnova.csv](cvicenia/chatgpt-dots/obnova.csv)
-- [pristupnost.html](cvicenia/chatgpt-dots/pristupnost.html)
-- [catalog.json](cvicenia/chatgpt-dots/catalog.json)
-- [catalog.py](cvicenia/chatgpt-dots/catalog.py)
-- [report.py](cvicenia/chatgpt-dots/report.py)
-- [test_report.py](cvicenia/chatgpt-dots/test_report.py)
+1. [porada.txt](cvicenia/chatgpt-dots/porada.txt)
+2. [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
+3. [predaj.csv](cvicenia/chatgpt-dots/predaj.csv)
+4. [redakcny-plan.csv](cvicenia/chatgpt-dots/redakcny-plan.csv)
+5. [dopyty.txt](cvicenia/chatgpt-dots/dopyty.txt)
+6. [onboarding.md](cvicenia/chatgpt-dots/onboarding.md)
+7. [kurz.md](cvicenia/chatgpt-dots/kurz.md)
+8. [produkt.md](cvicenia/chatgpt-dots/produkt.md)
+9. [verzie.md](cvicenia/chatgpt-dots/verzie.md)
+10. [rozpocet.csv](cvicenia/chatgpt-dots/rozpocet.csv)
+11. [publikacny-balicek.md](cvicenia/chatgpt-dots/publikacny-balicek.md)
+12. [udalosti.csv](cvicenia/chatgpt-dots/udalosti.csv)
+13. [terminy.csv](cvicenia/chatgpt-dots/terminy.csv)
+14. [obnova.csv](cvicenia/chatgpt-dots/obnova.csv)
+15. [pristupnost.html](cvicenia/chatgpt-dots/pristupnost.html)
+16. [catalog.json](cvicenia/chatgpt-dots/catalog.json)
+17. [catalog.py](cvicenia/chatgpt-dots/catalog.py)
+18. [report.py](cvicenia/chatgpt-dots/report.py)
+19. [test_report.py](cvicenia/chatgpt-dots/test_report.py)
 
-- [ ] Výstup odlišuje potvrdený výsledok, chýbajúci údaj a nevykonanú kontrolu.
-- [ ] Pri každej odchýlke viem dohľadať vstup alebo výpočet.
-- [ ] Opakovaný beh nevytvára duplikáty a známe nezmenené výsledky nehlási znova bez dôvodu.
-- [ ] Návrh správy ostal návrhom. Naplánovanú úlohu považujem za uloženú až po potvrdení v rozhraní.
+1. [ ] Výstup odlišuje potvrdený výsledok, chýbajúci údaj a nevykonanú kontrolu.
+2. [ ] Pri každej odchýlke viem dohľadať vstup alebo výpočet.
+3. [ ] Opakovaný beh nevytvára duplikáty a známe nezmenené výsledky nehlási znova bez dôvodu.
+4. [ ] Návrh správy ostal návrhom. Naplánovanú úlohu považujem za uloženú až po potvrdení v rozhraní.
 
 ## 📚 Oficiálne návody
 
