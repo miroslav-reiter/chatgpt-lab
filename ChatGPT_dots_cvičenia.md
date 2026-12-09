@@ -1,6 +1,6 @@
 # 🧪 ChatGPT Dots: Praktické cvičenia a prompty
 
-Najprv si ujasníte, kedy použiť **Chat, Work, Codex, Projects alebo Dot**. Úvod dá ku každej voľbe desať konkrétnych príkladov. Od druhej časti pracujete **výlučne s ChatGPT Dots**: od prvej úlohy po sledovanie zmien a overenie výsledku.
+Najprv si ujasníte, kedy použiť **Chat, Work, Codex, Projects alebo Dot**. Úvod dá ku každej voľbe aspoň desať konkrétnych príkladov. Od druhej časti pracujete **výlučne s ChatGPT Dots**: od prvej úlohy po sledovanie zmien a overenie výsledku.
 
 ## 🗺️ Obsah
 
@@ -57,7 +57,7 @@ A: Chat. B: Work. C: Codex. D: Projects. E: Dot. Pri E musí byť dohodnutý zdr
 
 **Kedy zvoliť iný spôsob:** Ak chcete dostať vysvetlenie výpočtu, začnite v Chate. Ak potrebujete vytvoriť a overiť viacero pracovných výstupov, siahnite po Work. Pri aplikácii so zdrojovým kódom použite Codex. Ak sa k rovnakej téme vraciate a chcete mať spolu rozhovory, zdroje a pokyny, pomôže Project. Na dohľad, ktorý sa má ozvať pri novej zmene, sa hodí Dot. Pri dôležitej odpovedi si overte údaje a zdroje; plynulo napísaný text nie je sám osebe potvrdením správnosti.
 
-**Vyskúšajte:** Nasledujúce otázky môžete rovno vložiť do chatu. Žiadna nevyžaduje súbor.
+**Vyskúšajte:** Prvých desať otázok vložíte rovno do chatu. V posledných dvoch príkladoch si vyskúšate, ako sa pýtať na obsah priloženého súboru.
 
 #### 01. Vysvetlenie neznámeho pojmu
 
@@ -118,6 +118,36 @@ Vymysli mi päť krátkych názvov pre článok, v ktorom ukážem začiatoční
 ```text
 Zahraj sa na personalistu, ktorý so mnou robí pohovor na pozíciu administratívneho pracovníka. Pýtaj sa po jednej otázke a počkaj na moju odpoveď. Potom mi stručne povedz, čo bolo dobré a čo by som mohol spresniť.
 ```
+
+#### 11. Zhrnutie poznámok z porady (TXT)
+
+**Príloha:** [porada.txt](cvicenia/chatgpt-dots/porada.txt)
+
+```text
+Priložil som krátke poznámky z porady. Čo sme schválili, kto má čo urobiť a do kedy? Čo je ešte otvorené? Odpovedz tu v chate. Ak pri úlohe nie je osoba alebo termín, napíš „neurčené“.
+```
+
+<details>
+<summary>Čo má vyjsť</summary>
+
+Online pilot je schválený. Zápis obsahuje tri úlohy. Pri objednaní materiálu chýba osoba aj termín. Rozpočet ešte nie je schválený.
+
+</details>
+
+#### 12. Porovnanie mesačných tržieb (CSV)
+
+**Príloha:** [predaj.csv](cvicenia/chatgpt-dots/predaj.csv)
+
+```text
+Pozri priložený export predaja. Koľko sme zarobili na tržbách v októbri a v novembri a o koľko eur sa tieto mesiace líšia? Ktorá položka sa objavila až v novembri? Ukáž mi súčty priamo v chate, nevytváraj nový súbor a z tržieb neodvodzuj zisk.
+```
+
+<details>
+<summary>Čo má vyjsť</summary>
+
+V októbri boli tržby 3 200 €, v novembri 4 050 €, teda o 850 € viac. Až v novembri sa v exporte objavil Python.
+
+</details>
 
 <a name="work"></a>
 
@@ -192,7 +222,7 @@ Obsahuje skúšobnú požiadavku aj kontrolu pred reálnou úlohou.
 **Prílohy:** [kurz.md](cvicenia/chatgpt-dots/kurz.md)
 
 ```text
-Vytvor DOCX pre účastníka: krátky príklad tabuľky, tri praktické úlohy, priestor na odpovede a riešenia na samostatnej strane. Over, že riešenia vychádzajú zo zadaných údajov.
+Vytvor tlačiteľný PDF pracovný list pre účastníka: krátky príklad tabuľky, tri praktické úlohy, priestor na odpovede a riešenia na samostatnej strane. Over, že riešenia vychádzajú zo zadaných údajov a celý text sa zmestí na stranu.
 ```
 
 <details>
@@ -222,7 +252,7 @@ V-01 má druhú vlnu v koncepte, V-03 nemá dátum.
 **Prílohy:** [verzie.md](cvicenia/chatgpt-dots/verzie.md)
 
 ```text
-Vytvor DOCX s platným rozsahom, tabuľkou zmien a zoznamom otvorených rozhodnutí. Zachovaj zdroj schválenia. Nepripravuj PDF ako finálny výstup projektu; ide len o odovzdávací dokument.
+Vytvor `odovzdanie.md` s platným rozsahom, tabuľkou zmien a zoznamom otvorených rozhodnutí. Pri každej zmene uveď zdroj schválenia. Priprav súbor tak, aby sa dal pridať do projektového repozitára, ale nikam ho sám nenahrávaj.
 ```
 
 <details>
@@ -252,7 +282,7 @@ Vytvor XLSX s cenami a scenármi rezervy 0 %, 10 % a 15 % len na známe položky
 **Prílohy:** [udalosti.csv](cvicenia/chatgpt-dots/udalosti.csv)
 
 ```text
-Priprav nový CSV s jedným riadkom pre každý identifikátor; pri opakovaní zachovaj najskorší čas. Pridaj DOCX protokol s počtom pred a po, označ ne-dopyty. Zdroj nemeníš.
+Priprav nový CSV s jedným riadkom pre každý identifikátor; pri opakovaní zachovaj najskorší čas. V exporte nechaj pôvodný typ udalosti, aby sa dali odlíšiť dopyty od iných udalostí. Počet pred a po napíš priamo do chatu. Zdroj nemeníš.
 ```
 
 <details>
@@ -267,7 +297,7 @@ Priprav nový CSV s jedným riadkom pre každý identifikátor; pri opakovaní z
 **Prílohy:** [publikacny-balicek.md](cvicenia/chatgpt-dots/publikacny-balicek.md)
 
 ```text
-Priprav editovateľný DOCX: e-mail k webináru, LinkedIn príspevok a redakčný checklist. Oddelene vyznač, že odkaz je fiktívny a že dva problémy článku blokujú vydanie. Nič neposielaj ani nepublikuj.
+Priprav lokálny HTML náhľad s troma sekciami: e-mail k webináru, LinkedIn príspevok a redakčný checklist. Oddelene vyznač, že odkaz je fiktívny a že dva problémy článku blokujú vydanie. Súbor musí fungovať bez internetu a nesmie nič odosielať. Nič nepublikuj.
 ```
 
 <details>
