@@ -684,7 +684,7 @@ Rovnaké fakty vo všetkých vetvách, tri pomenované chaty a URL označená ak
 
 #### 👥 Pre ktoré účty je ChatGPT Dots dostupný?
 
-**Odkedy je Dots dostupný na Slovensku?** Dátum závisí od plánu. **Business Premium bol súčasťou prvej vlny už od 29. septembra 2026.** OpenAI pri štarte uvádzalo postupné sprístupňovanie pre oprávnených zákazníkov v podporovaných regiónoch. Výluku pre EHP, Spojené kráľovstvo a Švajčiarsko uviedlo pri osobnom pláne **Pro**, nie pri **Business Premium**. Slovensko je podporovaný región ChatGPT. Presný deň aktivácie jednotlivých slovenských firemných účtov OpenAI neuvádza. [Prvé oznámenie Dots](https://openai.com/index/introducing-dots/), [poznámky k vydaniu pri štarte](https://help.openai.com/fi-fi/articles/6825453-chatgpt-release-notes), [podporované krajiny](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries-and-territories)
+**Odkedy je Dots dostupný na Slovensku?** Dátum závisí od plánu. **Business Premium bol súčasťou prvej vlny už od 29. septembra 2026.** OpenAI pri štarte uvádzalo postupné sprístupňovanie pre oprávnených zákazníkov v podporovaných regiónoch. Výluku pre EHP, Spojené kráľovstvo a Švajčiarsko uviedlo pri osobnom pláne **Pro**, nie pri **Business Premium**. Slovensko je podporovaný región ChatGPT. [Prvé oznámenie Dots](https://openai.com/index/introducing-dots/), [poznámky k vydaniu pri štarte](https://help.openai.com/fi-fi/articles/6825453-chatgpt-release-notes), [podporované krajiny](https://help.openai.com/en/articles/7947663-chatgpt-supported-countries-and-territories)
 
 **2. decembra 2026 OpenAI oznámilo širšiu dostupnosť.** Dots pribudol do **Plus** v podporovaných regiónoch a **Pro** sa rozšíril do EHP vrátane Slovenska, Spojeného kráľovstva a Švajčiarska. OpenAI vtedy oznámilo aj širšiu dostupnosť pre **Business Standard**. December teda nie je dátumom prvého sprístupnenia pre Business Premium. [Oznámenie OpenAI z 2. decembra 2026](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
 
@@ -693,7 +693,6 @@ Rovnaké fakty vo všetkých vetvách, tri pomenované chaty a URL označená ak
 | Účet alebo typ pracovného priestoru | Dostupnosť Dots |
 | --- | --- |
 | **ChatGPT Free** | **Nie.** Bezplatný plán vlastného Dota nezahŕňa. |
-| **ChatGPT Go** | OpenAI ho neuvádza medzi podporovanými plánmi pre Dots. |
 | **ChatGPT Plus a Pro** | **Áno** pre používateľov od 18 rokov v podporovaných regiónoch vrátane EHP. Pri osobnom pláne použite svoj osobný pracovný priestor. |
 | **ChatGPT Business Premium** | **Áno** v oprávnených pracovných priestoroch. Premium bol súčasťou prvej vlny od 29. 9. 2026. |
 | **ChatGPT Business Standard** | **Áno** v oprávnených pracovných priestoroch. Širšiu dostupnosť oznámilo OpenAI 2. 12. 2026. |
