@@ -12,11 +12,13 @@ Najprv si ujasníte, kedy použiť **Chat, Work, Codex, Projects alebo Dot**. Ú
 | [Jednorazové kontroly a schvaľovanie](#kontroly) | 3 praktické cvičenia pre Dot |
 | [Automatizácie: čas, opakovanie a udalosti](#automatizacia) | 3 praktické cvičenia pre Dot |
 | [Záverečné scenáre pre Dot](#projekty-dot) | 3 praktické cvičenia pre Dot |
-| [Prílohy a kontrola](#prilohy) | Všetky podklady a záverečná kontrola výsledku |
+| [Prílohy](#prilohy) | Sťahovateľné podklady k cvičeniam |
+| [Kontrola správ](#kontrola-sprav) | Kontrolný zoznam pred použitím výsledku alebo odoslaním správy |
+| [Zdroje oficiálne návody](#zdroje) | Odkazy na dokumentáciu OpenAI |
 
 ## 📥 Ako použiť zadania
 
-1. Pri cvičení stiahnite uvedené súbory z GitHubu (otvorte súbor a použite stiahnutie raw súboru). V Chate, Work alebo Dote ich priložte do konverzácie; v Projects ich pridajte ako zdroje projektu. Cvičenia v Codexe začínajú v prázdnom pracovnom priečinku, preto na ne súbor nepotrebujete.
+1. Súbory stiahnite z GitHubu iba pri cvičení, ktoré má uvedené prílohy. V Chate, Work alebo Dote ich priložte do konverzácie; v Projects ich pridajte ako zdroje projektu. Cvičenia v Codexe začínajú v prázdnom pracovnom priečinku, preto na ne súbor nepotrebujete.
 2. Skopírujte **celý blok s promptom**. Vstupy bez prílohy sú priamo v zadaní. Porovnajte výsledok so sekciou **Čo má vyjsť**.
 3. Súbory obsahujú iba fiktívne údaje. V cvičeniach bez samostatného schválenia nič neodosielajte, nepublikujte, neschvaľujte, neplaťte ani nezapínajte v produkcii. Pri nedostupnej funkcii pokračujte simuláciou a označte ju.
 4. Historické dátumy v prílohách sú modelové. Pri reálnom teste použite budúci čas v tréningovom účte a overte potvrdenie v rozhraní.
@@ -205,31 +207,27 @@ F-111 rozdiel 60 €, F-099 po splatnosti, F-108 na overenie.
 
 #### 04. Prezentácia pre nováčikov
 
-**Prílohy:** [onboarding.md](cvicenia/chatgpt-dots/onboarding.md)
-
 ```text
-Priprav šesť slajdov o nástupe nového kolegu. Druhý deň ukáž na fiktívnej požiadavke a na záver pridaj vedomostnú otázku. Ak môžeš vytvoriť editovateľnú prezentáciu, vráť odkaz. Inak uveď obmedzenie a vráť osnovu.
+Priprav šesť slajdov pre nového kolegu v podpore. Vstup: prvý deň si vyžiada prístup od koordinátora, absolvuje úvodný modul a zapíše otázky. Druhý deň spracuje skúšobnú požiadavku bez odoslania a koordinátor skontroluje odpoveď. Použi tento postup, pridaj modelovú požiadavku a záverečnú otázku. Ak môžeš vytvoriť editovateľnú prezentáciu, vráť odkaz; ak nie, uveď obmedzenie a vráť osnovu.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Obsahuje skúšobnú požiadavku aj kontrolu pred reálnou úlohou.
+Šesť slajdov, skúšobná požiadavka a kontrola pred skutočným odoslaním.
 
 </details>
 
 #### 05. Pracovný list ku kurzu
 
-**Prílohy:** [kurz.md](cvicenia/chatgpt-dots/kurz.md)
-
 ```text
-Vytvor tlačiteľný PDF pracovný list pre účastníka: krátky príklad tabuľky, tri praktické úlohy, priestor na odpovede a riešenia na samostatnej strane. Over, že riešenia vychádzajú zo zadaných údajov a celý text sa zmestí na stranu.
+Vytvor tlačiteľný PDF pracovný list na jednu stranu A4 pre začiatočníkov v Exceli. Použi stĺpce Položka, Kategória, Cena a štyri záznamy: zošit, papier, 3 €; pero, pomôcky, 2 €; blok, papier, 5 €; pravítko, pomôcky, 4 €. Zadaj zoradenie podľa ceny, vyfiltrovanie kategórie papier a kontrolu súčtu všetkých cien. Nechaj miesto na odpovede. Riešenie napíš zvlášť do chatu, aby v pracovnom liste nebolo.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Úlohy na triedenie, filtrovanie a súčet s riešením.
+Poradie 2, 3, 4, 5 €; filter pre papier ukáže zošit a blok; súčet je 14 €.
 
 </details>
 
@@ -248,18 +246,16 @@ V-01 má druhú vlnu v koncepte, V-03 nemá dátum.
 
 </details>
 
-#### 07. Odovzdávací balík z briefov
-
-**Prílohy:** [verzie.md](cvicenia/chatgpt-dots/verzie.md)
+#### 07. Odovzdanie projektu v Markdowne
 
 ```text
-Vytvor `odovzdanie.md` s platným rozsahom, tabuľkou zmien a zoznamom otvorených rozhodnutí. Pri každej zmene uveď zdroj schválenia. Priprav súbor tak, aby sa dal pridať do projektového repozitára, ale nikam ho sám nenahrávaj.
+Vytvor súbor odovzdanie.md z týchto údajov: projekt má tri lekcie, platný výstup je PDF, správca schválil presun termínu z 15. na 18. decembra 2026 a pracovný zošit je stále návrh. Uveď platný rozsah, tabuľku zmien, otvorené rozhodnutie a krátky kontrolný zoznam pred odovzdaním. Súbor iba priprav, nikam ho nenahrávaj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Platný dátum 18. 12.; pracovný zošit neschválený.
+Platí 18. december a PDF. Pracovný zošit zostane medzi neschválenými návrhmi.
 
 </details>
 
@@ -293,21 +289,18 @@ Priprav nový CSV s jedným riadkom pre každý identifikátor; pri opakovaní z
 
 </details>
 
-#### 10. Výstupy k webináru v jednom dokumente
-
-**Prílohy:** [publikacny-balicek.md](cvicenia/chatgpt-dots/publikacny-balicek.md)
+#### 10. Náhľad kampane k webináru
 
 ```text
-Priprav lokálny HTML náhľad s troma sekciami: e-mail k webináru, LinkedIn príspevok a redakčný checklist. Oddelene vyznač, že odkaz je fiktívny a že dva problémy článku blokujú vydanie. Súbor musí fungovať bez internetu a nesmie nič odosielať. Nič nepublikuj.
+Vytvor stiahnuteľný lokálny HTML náhľad s troma sekciami: e-mail, LinkedIn príspevok a redakčný checklist. Vstup: fiktívny online webinár „Ako na jednoduchú tabuľku v Exceli“, 14. januára 2027 o 17:00 Europe/Bratislava, 45 minút; cena nie je určená. Registračný odkaz https://example.com/registracia je tréningový. Pred vydaním treba opraviť nefunkčný odkaz na osnovu a chýbajúci obrázok na mobile. Náhľad musí fungovať bez internetu a nesmie nič odosielať.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Presný dátum, žiadna vymyslená cena; 404 aj mobilný obrázok označené.
+Dva viditeľne rozdielne návrhy s rovnakými faktami, dva blokátory a žiadna vymyslená cena.
 
 </details>
-
 
 <a name="codex"></a>
 
@@ -455,28 +448,26 @@ Označí druhý riadok ako duplicitu, tretí ako chýbajúcu schému a štvrtý 
 
 **Čo to je:** Pracovný priestor pre konkrétnu tému. Na jednom mieste drží súvisiace konverzácie, zdroje a pokyny projektu. Nie je to samostatný asistent ani spúšťač.
 
-**Na čo slúži:** Dlhodobá príprava kurzu, redakčný plán, dokumentácia, zákaznícka komunikácia. Pri každom príklade vytvorte nový projekt s uvedeným názvom, nahrajte zdroje, skopírujte prvý blok do pokynov a druhý do nového chatu v projekte.
+**Na čo slúži:** Dlhodobá príprava kurzu, redakčný plán, dokumentácia, zákaznícka komunikácia. Pri každom príklade vytvorte nový projekt s uvedeným názvom. Ak sú pod príkladom uvedené prílohy, pridajte ich ako zdroje. Inak stačia pokyny projektu a prvá správa. Prvý blok skopírujte do pokynov a druhý do nového chatu v projekte.
 
 #### 01. Porady a rozhodnutia
-
-**Prílohy:** [porada.txt](cvicenia/chatgpt-dots/porada.txt)
 
 **Pokyny projektu**
 
 ```text
-Záväzky zapisuj iba z potvrdených viet. Návrhy a otvorené otázky eviduj samostatne.
+Eviduj len potvrdené záväzky. Úlohy vždy zapisuj ako činnosť, osoba a termín. Ak údaj chýba, napíš „neurčené“. Návrhy a otvorené otázky eviduj samostatne.
 ```
 
 **Prvý prompt v projekte**
 
 ```text
-Z prvého zápisu vytvor register rozhodnutí a tabuľku akcií. Zachovaj osoby a dátumy. Navrhni formát, v ktorom budeme porovnávať ďalší zápis.
+Založ register z tejto porady: schválili sme online pilot; Eva pošle ponuku do 10. decembra; objednanie materiálu nemá osobu ani termín; Martin navrhol videonávod. Na záver navrhni, ako do projektu zapisovať ďalšie porady.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Tri akcie; video je návrh, rozpočet otvorený.
+Dve úlohy, jedno rozhodnutie, jeden návrh. Pri objednaní materiálu zostanú dve polia neurčené.
 
 </details>
 
@@ -528,47 +519,43 @@ Založ tri šablóny: neúplná žiadosť o ponuku, otázka o produkte a problé
 
 #### 04. Onboarding nováčikov
 
-**Prílohy:** [onboarding.md](cvicenia/chatgpt-dots/onboarding.md)
-
 **Pokyny projektu**
 
 ```text
-Používaj schválený interný postup a označ chýbajúce informácie. Účty nevytváraj.
+Každý návrh rozdeľ podľa dní. Odlišuj tréningový krok od zásahu pri skutočnom zákazníkovi; účty nikdy nevytváraj.
 ```
 
 **Prvý prompt v projekte**
 
 ```text
-Navrhni kontrolný zoznam na prvé dva dni a jeden modelový rozhovor s koordinátorom. Vypíš, čo musí schváliť človek.
+Navrhni kontrolný zoznam na prvé dva dni. Deň 1: prihlasovacie údaje vybavuje koordinátor, kolega si prejde úvodný modul. Deň 2: kolega dostane fiktívny dopyt na osem licencií a napíše návrh odpovede. Pred prvým reálnym dopytom musí návrh skontrolovať koordinátor. Na konci pridaj tri otázky na spoločnú kontrolu.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Lekcia, skúšobná požiadavka a kontrola pred reálnym spracovaním.
+Dva odlíšené dni, fiktívny dopyt a jasná podmienka pred reálnou úlohou.
 
 </details>
 
 #### 05. Príprava školenia
 
-**Prílohy:** [kurz.md](cvicenia/chatgpt-dots/kurz.md)
-
 **Pokyny projektu**
 
 ```text
-Obsah tvor pre začiatočníkov. Všetky cvičenia majú modelový vstup, výsledok a kontrolu.
+Obsah tvor pre začiatočníkov. Každé cvičenie má modelový vstup, výsledok a samokontrolu. Nepoužívaj makrá.
 ```
 
 **Prvý prompt v projekte**
 
 ```text
-Rozdeľ osnovu na tri lekcie. Ku každej navrhni jednu praktickú úlohu, výsledok a miesto, kde sa začiatočník pravdepodobne pomýli.
+Priprav základ kurzu pre ľudí, ktorí majú v Exceli zoznam objednávok, ale ešte nevedia triediť, filtrovať a počítať súčet. Navrhni tri lekcie. Ku každej daj jednu krátku praktickú úlohu a pomenuj častú chybu. V ďalšom chate na tieto pravidlá nadviažem pri tvorbe pracovných listov.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Jedna úloha na triedenie alebo štruktúru, jedna na filter, jedna na súčet.
+Všetky tri lekcie majú odlišný cieľ. Úlohy aj chyby zodpovedajú téme konkrétnej lekcie.
 
 </details>
 
@@ -666,27 +653,24 @@ Vytvor rozpočtový denník s potvrdenými sumami, chýbajúcou položkou a reze
 
 #### 10. Kampaň k webináru
 
-**Prílohy:** [publikacny-balicek.md](cvicenia/chatgpt-dots/publikacny-balicek.md)
-
 **Pokyny projektu**
 
 ```text
-Používaj iba schválené fakty. Fiktívne odkazy neprezentuj ako funkčné. Všetky výstupy ostávajú návrhmi.
+Pri všetkých úpravách kampane zachovaj potvrdený termín a formát. Chýbajúce údaje označ a každý výstup ponechaj ako návrh.
 ```
 
 **Prvý prompt v projekte**
 
 ```text
-Založ obsahový brief, zoznam potrebných materiálov a pravidlá verzií pre e-mail a LinkedIn. Pridaj redakčné blokátory, ak článok pôjde do kampane.
+Založ brief k fiktívnemu webináru „Ako na jednoduchú tabuľku v Exceli“: 14. januára 2027 o 17:00, online, 45 minút, registrovať sa bude cez formulár, jeho URL ešte nemáme. Navrhni rozdelenie projektu na chaty Brief, E-mail a Sociálne siete. Vypíš, čo pred schválením ešte potrebujeme.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Oddelí ponuku webinára, fiktívnu registráciu, mobilný obrázok a 404.
+Rovnaké fakty vo všetkých vetvách, tri pomenované chaty a URL označená ako chýbajúca.
 
 </details>
-
 
 <a name="dot"></a>
 
@@ -1201,7 +1185,7 @@ Navrhni tri skúšobné behy: nová chyba, známy nezmenený stav, nečitateľn�
 
 <a name="prilohy"></a>
 
-## 📎 Prílohy a kontrola
+## 📎 Prílohy
 
 1. [porada.txt](cvicenia/chatgpt-dots/porada.txt)
 2. [faktury.csv](cvicenia/chatgpt-dots/faktury.csv)
@@ -1223,13 +1207,35 @@ Navrhni tri skúšobné behy: nová chyba, známy nezmenený stav, nečitateľn�
 18. [report.py](cvicenia/chatgpt-dots/report.py)
 19. [test_report.py](cvicenia/chatgpt-dots/test_report.py)
 
-1. [ ] Výstup odlišuje potvrdený výsledok, chýbajúci údaj a nevykonanú kontrolu.
-2. [ ] Pri každej odchýlke viem dohľadať vstup alebo výpočet.
-3. [ ] Opakovaný beh nevytvára duplikáty a známe nezmenené výsledky nehlási znova bez dôvodu.
-4. [ ] Návrh správy ostal návrhom. Naplánovanú úlohu považujem za uloženú až po potvrdení v rozhraní.
+<a name="kontrola-sprav"></a>
 
-## 📚 Oficiálne návody
+## ✅ Kontrola správ
 
-- [ChatGPT Work a Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
-- [ChatGPT Projects](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
-- [Používanie Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud)
+Pred použitím výsledku alebo odoslaním správy si prejdite body, ktoré sa týkajú vášho zadania. Pri tréningu správu iba skontrolujte.
+
+1. [ ] Správa má správneho príjemcu, vhodný kanál a jasný účel.
+2. [ ] Predmet alebo prvá veta hovorí, čo sa stalo alebo čo treba urobiť.
+3. [ ] Mená, dátumy, časy, časové pásmo a sumy sedia so zdrojom.
+4. [ ] Pri dôležitom tvrdení viem dohľadať konkrétny zdroj, záznam alebo výpočet.
+5. [ ] Potvrdený výsledok, chýbajúci údaj a nevykonanú kontrolu uvádzam oddelene.
+6. [ ] Obdobie kontroly a počet skontrolovaných položiek zodpovedajú zadaniu.
+7. [ ] Ak zdroj chýba alebo je zastaraný, správa netvrdí, že kontrola prebehla bez nálezu.
+8. [ ] Správa nesľubuje termín, cenu ani iný záväzok bez potvrdenia.
+9. [ ] Neobsahuje zbytočné osobné údaje, heslá ani interné informácie mimo určeného publika.
+10. [ ] Odkazy vedú na správne miesto a prílohy patria do tejto správy a pre tohto príjemcu.
+11. [ ] Výsledok je čitateľný a ďalší krok je jasný. Ak sa čaká na človeka, je jasné, kto má rozhodnúť.
+12. [ ] Návrh, uložený koncept, odoslaná správa a naplánovaná úloha majú odlišný stav. Vykonanie uvádzam až po overení.
+13. [ ] Pred externým odoslaním alebo zverejnením mám požadované schválenie.
+14. [ ] Pri opakovanej kontrole sa známy nezmenený výsledok neopakuje bez dôvodu. Nová výnimka je jasne označená.
+15. [ ] Pri zlyhaní odoslania najprv skontrolujem, či správa napriek tomu neodišla. Až potom zvažujem nový pokus.
+
+<a name="zdroje"></a>
+
+## 📚 Zdroje oficiálne návody
+
+1. [Prvé kroky s Dotom: plány, pripojenia a nastavenie](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot)
+2. [Dostupnosť Dots v osobných a firemných plánoch](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
+3. [Správa Dots vo firemných pracovných priestoroch](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces)
+4. [ChatGPT Work a Codex](https://help.openai.com/en/articles/20001275-chatgpt-work-and-codex)
+5. [ChatGPT Projects: konverzácie, pokyny a zdroje](https://help.openai.com/en/articles/10169521-projects-in-chatgpt)
+6. [Používanie Codex Cloud](https://help.openai.com/en/articles/20001545-using-codex-cloud)
