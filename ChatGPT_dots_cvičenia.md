@@ -282,139 +282,139 @@ Presný dátum, žiadna vymyslená cena; 404 aj mobilný obrázok označené.
 
 ### 🛠️ Codex
 
-**Čo to je:** Codex je agent na tvorbu softvéru. Otvoríte mu pracovný priečinok a opíšete, akú aplikáciu chcete vytvoriť. Namiesto samotnej ukážky kódu v odpovedi môže vytvoriť alebo upraviť súbory, spustiť dostupné kontroly a povedať, ako si výsledok otvoríte. Funguje aj s prázdnym priečinkom, takže na prvé cvičenie nepotrebujete žiaden existujúci kód.
+**Čo to je:** Codex je agent na tvorbu softvéru. Otvoríte mu pracovný priečinok a opíšete, akú aplikáciu alebo nástroj chcete vytvoriť. Môže vytvoriť zdrojové súbory, spustiť dostupné kontroly a vysvetliť, ako si výsledok otvoríte.
 
-**Na čo slúži:** Môžete začať jednoduchým zoznamom úloh, kalkulačkou, kvízom alebo lokálnym nástrojom pre firmu. Opíšte, čo má používateľ vedieť urobiť, čo má aplikácia zobrazovať a podľa akého príkladu ju máte overiť. Nasledujúce príklady používajú HTML, CSS a JavaScript bez inštalácie balíkov, webového servera ani databázy.
+**Na čo slúži:** Môžete vytvoriť jednoduchú aplikáciu, webovú stránku alebo skript na rutinnú prácu so súbormi a údajmi. Namiesto zadania „sprav aplikáciu“ uveďte, čo má používateľ vedieť urobiť, čo sa stane pri chybe a podľa čoho overíte výsledok.
 
-**Kde začať:** Pre cvičenia 01 až 05 použite jeden prázdny priečinok otvorený v Codexe. Prvé zadanie vytvorí aplikáciu, ďalšie na ňu postupne nadväzujú. Cvičenia 06 až 10 sú samostatné miniaplikácie: ku každej otvorte nový prázdny priečinok. Žiadne vstupné súbory netreba nahrávať. Na konci otvorte `index.html` v prehliadači a skontrolujte výsledok. Ak Codex nemal možnosť použiť prehliadač, jeho návrh ručného testu ešte neznamená, že test vykonal.
+**Ako začať:** Vyberte si ľubovoľné cvičenie. Každé je samostatné a začína v novom prázdnom priečinku. Nepotrebuje súbory ani výsledky iných úloh. Ak zadanie vyžaduje vzorové dáta, Codex ich vytvorí priamo podľa promptu. Pri webových úlohách stačí prehliadač, pri skriptoch potrebujete Python 3. Ak Codex nevie vykonať skúšku v danom prostredí, overte výsledok podľa priloženého kontrolného bodu.
 
-#### 01. Vytvorte prvú webovú aplikáciu: zoznam úloh
+#### 01. Webová aplikácia na zoznam úloh
 
 ```text
-V tomto prázdnom pracovnom priečinku vytvor jednoduchú webovú aplikáciu „Moje úlohy“ po slovensky. Použi HTML, CSS a JavaScript bez knižníc. Vytvor index.html, style.css a app.js. Používateľ môže zadať názov úlohy, pridať ju tlačidlom alebo Enterom, označiť ju ako hotovú a zmazať ju. Prázdny názov odmietni. Aplikácia sa musí dať otvoriť priamo cez index.html bez inštalácie. Over tieto štyri kroky, ak máš dostupný prehliadač; inak napíš, čo mám overiť ručne. Na záver mi povedz, ktorý súbor otvoriť. Nič nepublikuj.
+V prázdnom pracovnom priečinku vytvor jednoduchú webovú aplikáciu „Moje úlohy“ po slovensky. Použi HTML, CSS a JavaScript bez knižníc. Úlohu musí byť možné pridať tlačidlom alebo Enterom, označiť ako hotovú a zmazať. Prázdny názov odmietni. Ulož úlohy do localStorage. Pridaj krátky návod na otvorenie index.html. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Zadajte úlohu, pridajte ju Enterom, označte ju ako hotovú a zmažte. Skúste pridať aj prázdny názov.
+Nová úloha sa dá označiť ako hotová. Po obnovení zostane hotová; po zmazaní sa nevráti.
 
 </details>
 
-#### 02. Uložte úlohy aj po obnovení stránky
+#### 02. Prezentačná stránka pre fiktívny kurz
 
 ```text
-Pokračuj v aplikácii „Moje úlohy“ z predchádzajúceho cvičenia. Ukladaj úlohy aj ich stav do localStorage. Po obnovení stránky sa zoznam obnoví. Zmazané úlohy sa nesmú vrátiť. Aplikácia nesmie potrebovať účet, databázu ani internet. Over pridanie, označenie, obnovenie stránky a odstránenie úlohy. Zmeny stručne vysvetli a nič nepublikuj.
+V prázdnom priečinku vytvor responzívnu stránku pre fiktívny kurz „Excel pre začiatočníkov“. Pridaj úvod, pre koho je kurz, osnovu, FAQ a tlačidlo, ktoré preskočí na kontaktnú sekciu. Použi HTML a CSS bez knižníc. Nevkladaj funkčný formulár ani skutočné kontaktné údaje. Over vnútorné odkazy a zalomenie pri šírke 390 px, ak je dostupný prehliadač. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Úloha a jej stav prežijú obnovenie. Po zmazaní sa úloha po ďalšom obnovení nevráti.
+Tlačidlo prejde na správnu sekciu; na mobile sa text neorezáva ani neprekrýva.
 
 </details>
 
-#### 03. Pridajte jednoduché filtre do aplikácie
+#### 03. Triedič súborov v Pythone s náhľadom
 
 ```text
-V aplikácii „Moje úlohy“ pridaj prepínače Všetky, Aktívne a Hotové. Filter má meniť iba zobrazenie, nie odstraňovať záznamy. Pri každej zmene ukáž počet zostávajúcich aktívnych úloh. Ak filter nič nenájde, zobraz krátku správu. Over na dvoch aktívnych a jednej hotovej úlohe. Nič nepublikuj.
+V prázdnom priečinku vytvor príkazový nástroj v Pythone 3, ktorý triedi súbory podľa prípony do podpriečinkov Dokumenty, Obrazky a Ostatne. Spracuj iba výslovne zadaný priečinok a neprechádzaj podpriečinky. Predvolený režim je náhľad bez presunov. Presúvaj iba s prepínačom --apply a nikdy neprepisuj existujúci súbor. Sprav vlastný tréningový priečinok s fiktívnymi názvami porada.txt, skica.svg a zaznam.dat. Over iba na týchto kópiách. Prilož presné príkazy. Nič nemeň mimo tréningového priečinka.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Po prepnutí filtrov sa zobrazí 3, 2 alebo 1 úloha; počet aktívnych zostáva 2.
+Prvý beh len vypíše tri navrhnuté presuny. V skúšobnej kópii --apply presunie tri súbory; existujúci cieľ zostane nedotknutý.
 
 </details>
 
-#### 04. Upravte aplikáciu aj pre mobil a klávesnicu
+#### 04. Offline kvíz s vyhodnotením
 
 ```text
-V aplikácii „Moje úlohy“ skontroluj rozloženie pri šírkach 390 a 1280 px. Oprav prekrývanie, prípadný vodorovný posuv a zalamovanie dlhých názvov. Pridaj viditeľný fokus a jednoznačné popisy ovládacích prvkov. Ak máš prehliadač, over kláves Tab a obidve šírky; inak daj kroky na ručnú kontrolu. Funkcie nemeníš.
+V prázdnom priečinku vytvor webový kvíz s piatimi jednoduchými otázkami o Exceli. Každá má tri možnosti a jednu správnu odpoveď. Po vyhodnotení ukáž skóre a krátke vysvetlenie. Pridaj tlačidlo Začať znova. Obsah otázok drž v samostatnej dátovej štruktúre v JavaScripte. Bez servera, registrácie a publikovania. Over vyhodnotenie a reset.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-V úzkom zobrazení sa nič neprekrýva; ku všetkým ovládacím prvkom sa dá prejsť klávesnicou.
+Pri všetkých správnych odpovediach 5/5; pri novom pokuse zmiznú predchádzajúce odpovede aj skóre.
 
 </details>
 
-#### 05. Pripravte aplikáciu na odovzdanie kolegovi
+#### 05. Čistenie zoznamu objednávok z CSV
 
 ```text
-K aplikácii „Moje úlohy“ vytvor README.md v slovenčine. Napíš, ako ju spustiť bez inštalácie, ako pridať, filtrovať a zmazať úlohu a kde sa údaje ukladajú. Pridaj šesť krokov na ručnú kontrolu vrátane obnovenia stránky a mobilného zobrazenia. Nebal ju ako inštalátor a nič neposielaj ani nepublikuj.
+V prázdnom priečinku vytvor samostatný skript v Pythone 3 bez externých balíkov. Číta objednavky.csv so stĺpcami id,produkt,mnozstvo. Odstráň medzery na okrajoch textu, pri duplicitnom ID zachovaj prvý platný riadok a neplatné riadky zapíš do chyby.csv s dôvodom. Pôvodný súbor nemeníš. Vytvor vlastný ukážkový CSV s riadkami A1,Pero,2; A1,Pero,2; B2,Blok,3; C3,Zosit,x, každý na samostatnom riadku. Vytvor aj návod na spustenie a over oba výstupy.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Kolega podľa návodu spustí aplikáciu, vie ju otestovať a chápe, že dáta ostávajú v danom prehliadači.
+Čistý export obsahuje A1 a B2; protokol označí duplicitný A1 a neplatné množstvo pri C3. Vstup zostane rovnaký.
 
 </details>
 
-#### 06. Vytvorte kalkulačku zľavy
+#### 06. Kalkulačka zľavy na bežný nákup
 
 ```text
-V novom prázdnom priečinku vytvor malú webovú kalkulačku zľavy. Používateľ zadá pôvodnú cenu a percento zľavy. Ukáž výšku zľavy a výslednú cenu na dva desatinné miesta. Ošetri prázdne polia, zápornú cenu a percentá mimo rozsahu 0 až 100. Použi HTML, CSS a JavaScript bez knižníc. Pridaj návod na otvorenie index.html a over príklad 80 € a 25 %. Nič nepublikuj.
+V prázdnom priečinku vytvor malú webovú kalkulačku zľavy. Používateľ zadá pôvodnú cenu a percento zľavy. Ukáž výšku zľavy aj výslednú cenu na dve desatinné miesta. Ošetri prázdne polia, zápornú cenu a percentá mimo rozsahu 0 až 100. Použi HTML, CSS a JavaScript bez knižníc. Napíš, ako otvoriť index.html, a over 80 € pri zľave 25 %. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Výška zľavy 20 €, výsledok 60 €. Pri hodnote 125 % zobrazí chybu.
+Zľava 20 €, výsledok 60 €. Pri hodnote 125 % zobrazí zrozumiteľnú chybu.
 
 </details>
 
-#### 07. Vytvorte generátor základnej ponuky
+#### 07. Prehľad výdavkov s grafom
 
 ```text
-V novom prázdnom priečinku vytvor jednoduchú lokálnu webovú aplikáciu na orientačnú cenovú ponuku. Používateľ pridá riadky s názvom, množstvom a jednotkovou cenou. Vypočítaj medzisúčty a celkovú cenu bez DPH. Pridaj tlačidlo Tlačiť a čistý tlačový štýl. Všetko spracuj iba v prehliadači. Pridaj ukážku s dvoma riadkami: 3 × 20 € a 2 × 15 €. Nič neposielaj ani nepublikuj.
+V prázdnom priečinku vytvor lokálnu webovú aplikáciu „Výdavky“. Zadáva sa dátum, kategória a suma. Zobraz zoznam, celkový súčet a prehľad podľa kategórií ako jednoduchý stĺpcový graf s číselnými hodnotami. Vlož skúšobné údaje priamo do aplikácie: Doprava 12,50 €, Jedlo 8 €, Doprava 4 €. Použi HTML, CSS a JavaScript bez siete a bez externých knižníc. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Riadky 60 € a 30 €, spolu 90 € bez DPH. Tlač ponuky nezobrazuje ovládacie tlačidlá.
+Doprava 16,50 €, Jedlo 8 €, spolu 24,50 €. Graf sa prepočíta po pridaní výdavku.
 
 </details>
 
-#### 08. Vytvorte sledovanie výdavkov s exportom
+#### 08. Vyhľadávanie v katalógu kurzov
 
 ```text
-V novom prázdnom priečinku vytvor lokálnu webovú aplikáciu „Výdavky“. Zadáva sa dátum, kategória a suma. Zobraz zoznam, súčet podľa kategórií a export CSV. Pridaj skúšobné údaje priamo v aplikácii: Doprava 12,50 €, Jedlo 8 €, Doprava 4 €. Použi údaje iba lokálne, bez servera. Over súčty a stiahnutie CSV, ak môžeš. Nič nepublikuj.
+V prázdnom priečinku vytvor lokálny katalóg šiestich fiktívnych kurzov s názvom, kategóriou a úrovňou. Daj tam presne dva kurzy s výrazom Excel v názve. Pridaj vyhľadávanie bez ohľadu na veľkosť písmen, filter úrovne a správu pri nulovom výsledku. Dáta vlož priamo do JavaScriptu, aby sa index.html otvoril bez servera. Nič nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Doprava 16,50 €, Jedlo 8 €, spolu 24,50 €. Export má hlavičku a tri záznamy.
+Hľadanie excel vráti dve karty. Filter úrovne funguje spolu s textovým vyhľadávaním a prázdny výsledok má jasnú správu.
 
 </details>
 
-#### 09. Vytvorte kvíz pre návštevníka kurzu
+#### 09. Miestny generátor cenovej ponuky
 
 ```text
-V novom prázdnom priečinku vytvor webový kvíz s piatimi jednoduchými otázkami o Exceli. Každá má tri možnosti a jednu správnu odpoveď. Po vyhodnotení ukáž skóre a krátke vysvetlenie. Pridaj tlačidlo Začať znova. Obsah otázok drž v samostatnej prehľadnej dátovej štruktúre v JavaScripte. Bez servera, registrácie a publikovania. Over správne aj nesprávne odpovede a reset.
+V prázdnom priečinku vytvor lokálnu webovú aplikáciu na orientačnú ponuku. Používateľ pridá riadky s názvom, množstvom a jednotkovou cenou. Vypočítaj medzisúčty a celkovú cenu bez DPH. Pridaj tlačidlo Tlačiť a štýl, ktorý pri tlači skryje ovládacie prvky. Pridaj ukážku: 3 × 20 € a 2 × 15 €. Všetko spracuj len v prehliadači; nič neodosielaj ani nepublikuj.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Pri všetkých správnych odpovediach 5/5, pri novom pokuse zmiznú predchádzajúce odpovede aj skóre.
+Riadky 60 € a 30 €, spolu 90 € bez DPH. Náhľad tlače obsahuje ponuku bez tlačidiel.
 
 </details>
 
-#### 10. Vytvorte stránku pre vlastný kurz
+#### 10. Kontrola preklepov v zozname odkazov
 
 ```text
-V novom prázdnom priečinku vytvor jednoduchú prezentačnú stránku k fiktívnemu kurzu „Excel pre začiatočníkov“. Pridaj pre koho je kurz, čo sa účastník naučí, stručnú osnovu, FAQ a tlačidlo, ktoré preskočí na kontaktnú sekciu. Použi HTML a CSS bez knižníc, biele pozadie a responzívne rozloženie. Nevytváraj falošný funkčný formulár ani nekopíruj existujúci web. Over odkazy na sekcie a náhľad na mobile. Nič nepublikuj.
+V prázdnom priečinku vytvor nástroj v Pythone 3, ktorý načíta odkazy zo súboru odkazy.txt a bez pripojenia na internet označí duplicity a riadky bez platnej schémy http alebo https a názvu hostiteľa. Neoveruj dostupnosť stránok. Vytvor ukážku s riadkami https://example.com/kurz, https://example.com/kurz, example.org a https:///kurz. Doplň základné testy a návod na spustenie. Nič neposielaj cez sieť.
 ```
 
 <details>
 <summary>Čo má vyjsť</summary>
 
-Funguje prechod na kontakt, na mobile sa text neorezáva a stránka nič neodosiela.
+Označí druhý riadok ako duplicitu, tretí ako chýbajúcu schému a štvrtý ako chýbajúceho hostiteľa. Dostupnosť URL nehodnotí.
 
 </details>
 
