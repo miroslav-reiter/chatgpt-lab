@@ -7,6 +7,7 @@ Najprv si ujasníte, kedy použiť **Chat, Work, Codex, Projects alebo Dot**. Ú
 | Časť | Čo obsahuje |
 | --- | --- |
 | [Úvod: čo použiť a prečo](#uvod) | [Chat](#chat) · [Work](#work) · [Codex](#codex) · [Projects](#projects) · [Dot](#dot) |
+| [Dostupnosť a nastavenie Dots](#dostupnost-dots) | [Typy účtov](#dostupnost-dots) · [Prvé nastavenie](#nastavenie-dots) |
 | [Nastavenie a prvá úloha](#nastavenie) | 3 praktické cvičenia pre Dot |
 | [Jednorazové kontroly a schvaľovanie](#kontroly) | 3 praktické cvičenia pre Dot |
 | [Automatizácie: čas, opakovanie a udalosti](#automatizacia) | 3 praktické cvičenia pre Dot |
@@ -694,6 +695,43 @@ Oddelí ponuku webinára, fiktívnu registráciu, mobilný obrázok a 404.
 **Čo to je:** Osobný asistent, ktorému zadáte cieľ a hranice práce. Podľa dostupnosti sa môže k zadaniu vrátiť aj neskôr alebo pracovať s povoleným zdrojom.
 
 **Na čo slúži:** Priebežné kontroly, sledovanie zmien, pripomienky a odovzdávanie overených výsledkov. Zadanie pre Dota má povedať, kedy sa má ozvať, čo nemá robiť a podľa čoho spoznáte výsledok.
+
+<a name="dostupnost-dots"></a>
+
+#### 👥 Pre ktoré účty je ChatGPT Dots dostupný?
+
+**Stav overený 9. 12. 2026.** Dots je na Slovensku dostupný pre oprávnené účty. Slovensko patrí do EHP. Na osobnom účte nepotrebujete Pro, ak už máte dostupný Dot v Plus.
+
+| Účet alebo typ pracovného priestoru | Dostupnosť Dots |
+| --- | --- |
+| **ChatGPT Free** | **Nie.** Bezplatný plán vlastného Dota nezahŕňa. |
+| **ChatGPT Go** | OpenAI ho neuvádza medzi podporovanými plánmi pre Dots. |
+| **ChatGPT Plus a Pro** | **Áno** pre používateľov od 18 rokov v podporovaných regiónoch vrátane EHP. Pri osobnom pláne použite svoj osobný pracovný priestor. |
+| **ChatGPT Business Standard a Premium** | **Áno**, ak je pracovný priestor oprávnený a nachádza sa v podporovanom regióne. Business Premium nie je podmienkou: dostupná je aj licencia Standard. |
+| **ChatGPT Enterprise, Edu a Healthcare** | **Áno v oprávnených pracovných priestoroch.** Prístup môže obmedziť správca, nastavenie roly alebo požiadavky organizácie na umiestnenie či spracovanie dát. |
+
+Zdroj: [oficiálny prehľad plánov v návode k Dots](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot) a [oznámenie o rozšírení dostupnosti](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/).
+
+<a name="nastavenie-dots"></a>
+
+#### ⚙️ Kde Dots otvoriť a ako ho nastaviť
+
+1. **Na počítači:** Prihláste sa v prehliadači na [chatgpt.com/dots](https://chatgpt.com/dots). Dots otvoríte aj v desktopovej aplikácii ChatGPT vrátane Windows. **Na mobile:** v aktuálnej aplikácii pre iOS alebo Android otvorte kartu **Dot** alebo položku **Dots** v bočnom paneli. Mobilný prehliadač Dots nepodporuje.
+2. **Vyberte správny priestor.** Ak máte Plus alebo Pro, skontrolujte osobný priestor. Ak chcete používať firemné pripojenia, prejdite do príslušného firemného priestoru a skontrolujte, či tam máte prístup k Dots.
+3. **Prejdite úvodným nastavením.** Podľa pokynov na obrazovke si vytvorte Dota. Vyberte meno a vzhľad, potom otvorte jeho konverzáciu. Prvé cvičenie zvládnete s vloženým textom alebo prílohou, bez pripájania pracovnej pošty či počítača.
+4. **Dohodnite pravidlá.** Dotovi môžete napísať, ako má s úlohami pracovať a kedy má požiadať o schválenie. V mobilnej aplikácii môžete vlastné pokyny upraviť aj cez **Customize → Behavior**, ak je táto možnosť dostupná vo vašom priestore. Pri prvom teste odporúčame iba návrh bez odosielania, zmien v kalendári či publikovania.
+5. **Pripojte len to, čo úloha potrebuje.** Ak má Dot kontrolovať termíny, začnite jedným vhodným kalendárom. V mobilnej aplikácii nájdete pripojenia cez profil Dota a **Customize → Plugins**. Pred pripojením skontrolujte rozsah oprávnení. Lokálny počítač pripájajte iba vtedy, keď Dot potrebuje súbor alebo aplikáciu na danom zariadení.
+6. **Skontrolujte prvý výsledok.** Použite prompt nižšie. Pri dlhšej úlohe sledujte **Activity**. Pri pripomienke alebo pravidelnej kontrole si v **Activity** alebo **Scheduled** overte, že je úloha uložená a má správny čas.
+
+**Prvý prompt bez prílohy**
+
+```text
+V tejto úlohe odpovedaj po slovensky a používaj čas Europe/Bratislava. Eva má poslať ponuku vo štvrtok a pri objednaní materiálu ešte nemáme zodpovednú osobu ani termín. Urob tabuľku Úloha | Osoba | Termín. Chýbajúce údaje označ „neurčené“. Výsledok iba zobraz. Nič neodosielaj, neukladaj ani neplánuj.
+```
+
+**Ak Dots nevidíte:** Najprv overte typ účtu, vybraný pracovný priestor a priamy odkaz na počítači. Pri Plus môže sprístupňovanie ešte prebiehať postupne. V oprávnenom priestore Enterprise, Edu alebo Healthcare môže správca skontrolovať povolenie **Use dots** cez **Workspace settings → Permissions & roles → Workspace capabilities** a overiť aj rolu používateľa. Prístup k Dots a prístup k jednotlivým aplikáciám sú oddelené nastavenia.
+
+Zdroj: [nastavenie, pripojenia a schvaľovanie](https://help.openai.com/en/articles/20001530-getting-started-with-your-dot), [správa prístupu vo firemnom priestore](https://help.openai.com/en/articles/20001554-managing-dots-in-chatgpt-workspaces) a [dostupnosť v ChatGPT Plus](https://help.openai.com/en/articles/6950777-what-is-chatgpt-plus).
 
 #### 01. Zápis z porady
 
