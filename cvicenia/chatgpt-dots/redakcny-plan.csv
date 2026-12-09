@@ -1,0 +1,4 @@
+id,tema,datum,stav,obrazok_16_9,obrazok_1_1,vlna_1,vlna_2
+V-01,Vyplniteľný Word,2026-12-09,naplánované,áno,áno,naplánovaná,koncept
+V-02,Tabuľky v Exceli,2026-12-10,koncept,áno,nie,naplánovaná,chýba
+V-03,Kontrola CSV,,koncept,áno,áno,chýba,chýba
