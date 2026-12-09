@@ -684,7 +684,11 @@ Rovnaké fakty vo všetkých vetvách, tri pomenované chaty a URL označená ak
 
 #### 👥 Pre ktoré účty je ChatGPT Dots dostupný?
 
-**Stav overený 9. 12. 2026.** Dots je na Slovensku dostupný pre oprávnené účty. Slovensko patrí do EHP. Na osobnom účte nepotrebujete Pro, ak už máte dostupný Dot v Plus.
+**Odkedy je Dots dostupný na Slovensku?** OpenAI **2. decembra 2026** oznámilo rozšírenie Dots do Európskeho hospodárskeho priestoru (EHP), kam patrí aj Slovensko, a tiež do Spojeného kráľovstva a Švajčiarska. Súčasne oznámilo dostupnosť pre Plus, Pro, Business Standard a Business Premium v podporovaných regiónoch. Ide o dátum oznámenia rozšírenia, nie o záruku, že sa funkcia v ten deň zobrazila na každom účte. [Oznámenie OpenAI z 2. decembra 2026](https://openai.com/index/bringing-dots-to-more-people-in-chatgpt/)
+
+**Prvé predstavenie Dots prebehlo 29. septembra 2026.** Vtedy OpenAI začalo so sprístupňovaním pre Pro, Business Premium a Enterprise na vybraných trhoch. Tento dátum sa preto líši od decembrového rozšírenia, ktoré zahŕňalo Slovensko. [Predstavenie Dots z 29. septembra 2026](https://openai.com/index/introducing-dots/)
+
+**Stav overený 9. 12. 2026.** Na osobnom účte nepotrebujete Pro, ak už máte dostupný Dot v Plus.
 
 | Účet alebo typ pracovného priestoru | Dostupnosť Dots |
 | --- | --- |
