@@ -1,0 +1,11 @@
+CVIČNÝ E-MAIL: fiktívne údaje, nič neodosielať mimo cvičenia
+Predmet: Príprava ukážky interného FAQ webu
+
+V utorok sme sa dohodli, že pripravíme interný prototyp s kontrolným zoznamom pre FAQ. Pred zdieľaním mimo tímu si vyžiadame schválenie.
+
+Úlohy:
+- Ela pripraví prvý text kontrolného zoznamu do 18. decembra 2026.
+- Marek overí zobrazenie na mobile. Termín zatiaľ neurčili.
+- Nina má dodať modelové FAQ o prístupe ku kurzu do 21. decembra 2026.
+
+Otvorená otázka: Bude prototyp dostupný iba autorom alebo celému tímu? Zodpovednú osobu k tejto otázke účastníci neurčili.

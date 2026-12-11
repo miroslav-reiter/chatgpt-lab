@@ -1,0 +1,6 @@
+zdroj;typ;nazov;hodnota;poznamka
+modelove_ocakavanie;CNAME;faq.example.com.;sites.example.net.;Fiktivny ciel z nastavenia sluzby
+modelove_ocakavanie;TXT;_verify.faq.example.com.;training-verify-123;Fiktivna overovacia hodnota
+modelovy_export;CNAME;faq.example.com.;old-sites.example.net.;Ciel sa lisi
+modelovy_export;TXT;_verify.faq.example.com.;training-verify-123;Zhodna hodnota
+modelovy_export;MX;example.com.;mail.example.net.;Nesuvasi s projektom
