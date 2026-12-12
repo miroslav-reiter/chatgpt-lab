@@ -1,6 +1,6 @@
 # ⚙️ ChatGPT Dots: Nastavenia, hlas a automatizácie
 
-Praktická príručka k nastaveniam funkcie **Dot** v ChatGPT. Ukazuje, ktoré nastavenia patria k účtu a ktoré ku konkrétnemu asistentovi, ako používať hlas a Appshots a ako pripraviť prvú automatizáciu. Ak si chcete postupy rovno vyskúšať, otvorte [praktické cvičenia a prompty](./ChatGPT_dots_cvi%C4%8Denia.md).
+Praktická príručka k nastaveniam funkcie **Dot** v ChatGPT. Ukazuje, ktoré nastavenia patria k účtu a ktoré ku konkrétnemu asistentovi, ako používať hlas a Appshots a ako pripraviť prvú automatizáciu. Ak si chcete postupy rovno vyskúšať, otvorte [praktické cvičenia a prompty](./ChatGPT_dots_cvicenia.md).
 
 ## 🗺️ Obsah
 

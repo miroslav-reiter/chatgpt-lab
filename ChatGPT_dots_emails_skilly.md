@@ -201,7 +201,7 @@ Na rýchlu ukážku použite základnú verziu. Na samostatnú prácu použite r
 4. [Základné Skilly a návod](materials/dots_emails_skilly/skilly/zakladne/CITAJ-MA.md)
 5. [Rozšírené Skilly a návod](materials/dots_emails_skilly/skilly/rozsirene/CITAJ-MA.md)
 6. [Predchádzajúca časť: Nastavenia, hlas a automatizácie](ChatGPT_dots_nastavenia.md)
-7. [Ďalšie cvičenia ChatGPT Dots](ChatGPT_dots_cvičenia.md)
+7. [Ďalšie cvičenia ChatGPT Dots](ChatGPT_dots_cvicenia.md)
 
 ## 📚 Zdroje a oficiálne návody
 
