@@ -25,14 +25,37 @@ EN: GOAL + CONTEXT + OUTPUTS + RULES + FORMAT + CHECK
 
 ## 🎯 Praktické oblasti použitia ChatGPT
 
-- copywriting a tvorba obsahu
-- komunikácia a pracovné e-maily
-- analýza dokumentov
-- plánovanie a organizácia
-- vzdelávanie a príprava materiálov
-- programovanie a technická podpora
+1. Copywriting a tvorba obsahu
+2. Komunikácia a pracovné e-maily
+3. Analýza dokumentov
+4. Plánovanie a organizácia
+5. Vzdelávanie a príprava materiálov
+6. Programovanie a technická podpora
+7. Rešerš a porovnávanie zdrojov
+8. Práca s tabuľkami a kontrola výpočtov
+9. Príprava porád, zápisov a zoznamov úloh
+10. Tvorba a úprava obrázkov a vizuálnych podkladov
 
 ## ⌨️ Praktické ovládanie ChatGPT
+
+### Používateľské rozhranie ChatGPT
+
+![Označené časti používateľského rozhrania ChatGPT](ai_obrazky/chatgpt_pouzivatelske_rozhranie.png)
+
+Snímka zachytáva webové rozhranie v pracovnom priestore. Dostupné modely a nástroje sa môžu líšiť podľa účtu, tarify a nastavení organizácie.
+
+| Prvok | Čo robí a kedy sa hodí |
+| --- | --- |
+| Ľavý bočný panel | Umožňuje prehľadávať čety a otvárať dostupné nástroje, aplikácie, modely GPT a projekty |
+| Nový čet | Otvorí samostatnú konverzáciu. Hodí sa, keď meníte tému a nechcete pokračovať v otvorenom čete |
+| Zoznam projektov | Zoskupuje súvisiace čety a sprístupňuje podklady a pokyny patriace k projektu |
+| Pracovný priestor | Ukazuje, v ktorom osobnom alebo tímovom priestore pracujete. Pred vložením pracovného dokumentu si ho skontrolujte |
+| Výber modelu | Umožňuje vybrať dostupnú možnosť podľa úlohy. Na snímke je Instant určený na bežné konverzácie a Thinking na zložitejšie zadania |
+| Dočasný čet | Hodí sa, keď nechcete, aby sa konverzácia zobrazila v bežnej histórii. Nie je náhradou ochrany dôverných údajov |
+| Uvítacia obrazovka | Zobrazí sa pred začatím konverzácie a vedie k vstupnému poľu |
+| Vstupné pole | Slúži na zadanie pokynu. Podľa dostupnosti sa cez tlačidlo plus pridávajú prílohy; mikrofón je na diktovanie a samostatná ikona otvára hlasový režim |
+| Spodná informačná lišta | Pripomína, že odpovede môžu obsahovať chyby. V pracovnom priestore môže uvádzať aj informáciu o spracovaní údajov danej organizácie |
+| ChatGPT Exporter | Ovládanie vpravo patrí externému rozšíreniu prehliadača, nie štandardnému rozhraniu ChatGPT. Pred použitím skontrolujte jeho pôvod a oprávnenia |
 
 ### Základné klávesové skratky
 
@@ -78,13 +101,13 @@ EN: GOAL + CONTEXT + OUTPUTS + RULES + FORMAT + CHECK
 
 Funkcie ChatGPT sa priebežne menia. Pred školením preto kontrolujeme aktuálnu dokumentáciu OpenAI.
 
-- OpenAI Help Center: https://help.openai.com/
-- What is ChatGPT FAQ: https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq
-- Custom Instructions for ChatGPT: https://help.openai.com/sk-sk/articles/8096356-custom-instructions-for-chatgpt
-- Memory FAQ: https://help.openai.com/sk-sk/articles/8590148
-- Temporary Chat FAQ: https://help.openai.com/en/articles/8914046-temporary-chat-faq
-- Data Controls FAQ: https://help.openai.com/en/articles/7730893-data-controls-faq
-- ChatGPT Release Notes: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
+1. OpenAI Help Center: https://help.openai.com/
+2. What is ChatGPT FAQ: https://help.openai.com/en/articles/12677804-what-is-chatgpt-faq
+3. Custom Instructions for ChatGPT: https://help.openai.com/sk-sk/articles/8096356-custom-instructions-for-chatgpt
+4. Memory FAQ: https://help.openai.com/sk-sk/articles/8590148
+5. Temporary Chat FAQ: https://help.openai.com/en/articles/8914046-temporary-chat-faq
+6. Data Controls FAQ: https://help.openai.com/en/articles/7730893-data-controls-faq
+7. ChatGPT Release Notes: https://help.openai.com/en/articles/6825453-chatgpt-release-notes
 
 ## 📖 Knihy o ChatGPT
 
