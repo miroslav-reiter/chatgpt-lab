@@ -1,5 +1,7 @@
 # 🪂 ChatGPT Skydive - Praktické používanie a nastavenia
 
+<img src="ai_obrazky/skydive/skydive-logo.png" alt="Logo ChatGPT Skydive s modrým oblakom a kurzorom" width="300">
+
 **ChatGPT Skydive** je interaktívny režim desktopovej aplikácie ChatGPT na prácu s počítačom. Po udelení potrebných oprávnení dokáže reagovať na hovorené aj písané pokyny, sledovať zobrazené rozhranie a vykonávať úkony v aplikáciách. Je vhodný na praktickú výučbu, asistované ovládanie softvéru, prípravu dokumentov a rutinné úlohy.
 
 > **Dôležité:** Skydive nie je autonómna náhrada človeka. Výsledok si overte a dôležité rozhodnutia nechajte pod vlastnou kontrolou.
@@ -48,6 +50,10 @@ Klasický čet používa predovšetkým konverzačné rozhranie. Skydive sa sús
 
 Oficiálne predstavenie: [Meet Skydive (OpenAI)](https://openai.com/index/meet-skydive/).
 
+![Oficiálne predstavenie Skydive na slovenskej stránke OpenAI zo 14. decembra 2026](ai_obrazky/skydive/skydive-oficialne-predstavenie.png)
+
+**Zdroj:** [Spoznajte Skydive - OpenAI](https://openai.com/sk-SK/index/meet-skydive/). Obrázok ukazuje využitie Skydive pri práci s rozličnými desktopovými aplikáciami.
+
 ## 🇸🇰 Dostupnosť Skydive na Slovensku a vo Windowse
 
 Stav k **24. decembru 2026** podľa dokumentácie OpenAI. Slovensko patrí do Európskeho hospodárskeho priestoru (EHP), preto platia tieto podmienky:
@@ -66,7 +72,25 @@ Vo Windowse používajte aktuálnu desktopovú aplikáciu ChatGPT, nie ChatGPT C
 
 **Oficiálne zdroje:** [Používanie Skydive na Macu a vo Windowse](https://help.openai.com/sk-sk/articles/20001745-using-skydive-on-mac-and-windows) a [Sviatočná akcia na Skydive](https://help.openai.com/sk-sk/articles/20001753-skydive-holiday-promo).
 
+### ⏱️ Týždenné limity používania Skydive
+
+Ak by ste celý príslušný limit ChatGPT a Codex využili výlučne na Skydive, OpenAI uvádza približne tieto maximálne časy:
+
+| Tarifa | Rýchlosť modelu | Čas používania za týždeň |
+| --- | --- | ---: |
+| **Pro 100** | Default | **5 hodín** |
+| **Pro 200** | Default | **10 hodín** |
+| **Pro 500** | Default (Predvolená) | **25 hodín** |
+| **Pro 500** | Fastest (Najrýchlejšia) | **2,7 hodiny** |
+| **Business Premium** | Default | **5 hodín** |
+
+Ide o odhad pri využití celého limitu iba na Skydive, nie o samostatnú garantovanú kvótu. Používanie ostatných nástrojov zo spoločného limitu môže dostupný čas znížiť. Na Slovensku zároveň platí vyššie uvedené regionálne obmedzenie osobných plánov Pro; sviatočná skúška Business Standard má vlastný limit 60 minút za sedem dní. Zdroj: [OpenAI - Spoznajte Skydive, Ako funguje Skydive](https://openai.com/sk-SK/index/meet-skydive/).
+
 ## 🚀 Ako začať
+
+![Úvodné okno Spoznajte Skydive s tlačidlom Vyskúšať Skydive v slovenskom rozhraní ChatGPT](ai_obrazky/skydive/skydive-uvodne-okno.png)
+
+Pri prvom spustení sa môže zobraziť uvítacie okno s tlačidlom **Vyskúšať Skydive**.
 
 1. Otvorte aktuálnu desktopovú aplikáciu ChatGPT so správnym účtom alebo pracovným priestorom.
 2. Vyberte Skydive pri profile. Pri prvom spustení postupujte podľa výziev aplikácie.
@@ -123,6 +147,22 @@ Rýchlosť modelu nie je totožná s rýchlosťou zobrazeného kurzora. Na hlavn
 | **Fastest** | Najrýchlejší pohyb, ktorý sa ťažšie sleduje | Opakovaná, nízkoriziková úloha so známym postupom |
 
 **Praktická zásada:** Keď sa učíte nový program, zvoľte Deliberate. Ak sa vám v rýchlom režime ťažko sledujú jednotlivé kroky, spomaľte pohyb. Zmenu najprv vyskúšajte na jednoduchej úlohe; rýchlosť spracovania a pohybu nie je potrebné zvyšovať súčasne.
+
+### ⚡ Benchmarky rýchlosti ovládania počítača
+
+![Porovnanie ChatGPT Computer Use, Skydive Default a Skydive Fastest v 43. sekunde ukážky](ai_obrazky/skydive/skydive-benchmark-rychlosti.png)
+
+| Režim | Kliknutia za minútu | Priemerná reakcia |
+| --- | ---: | ---: |
+| ChatGPT Computer Use | 10,1 | 4 491 ms |
+| Skydive (Default) | 209 | 278 ms |
+| Skydive (Fastest) | 329 | 174 ms |
+
+Hodnoty v tabuľke zodpovedajú zachytenému okamihu interaktívnej ukážky (43. sekunda). V publikovaných meraniach OpenAI bola reakcia na novú informáciu pri režime Default približne **17-krát rýchlejšia**, pri Fastest približne **26-krát rýchlejšia** ako pri predchádzajúcom ovládaní počítača s rovnakým modelom GPT-6.1 Terra. Ide o rýchlosť reakcie, nie o čas potrebný na dokončenie celej úlohy.
+
+V úlohách benchmarku OSWorld 2.1 OpenAI uvádza približne dve minúty na úlohu pri Skydive v porovnaní s jedenástimi minútami pri predchádzajúcom ovládaní, pri podobnej presnosti. Rýchlosť v praxi ovplyvňuje aj odozva aplikácie či webovej stránky. Výsledky preto nie sú zárukou rovnakého zrýchlenia pri každej úlohe.
+
+Zdroj: [OpenAI - Spoznajte Skydive, časť Nová éra práce s počítačom](https://openai.com/sk-SK/index/meet-skydive/).
 
 ## 📝 Vlastné pokyny (Custom instructions)
 

@@ -118,6 +118,20 @@ Vo Windowse používajte aktuálnu desktopovú aplikáciu ChatGPT, nie ChatGPT C
 
 **Oficiálne zdroje:** [Používanie Skydive na Macu a vo Windowse](https://help.openai.com/sk-sk/articles/20001745-using-skydive-on-mac-and-windows) a [Sviatočná akcia na Skydive](https://help.openai.com/sk-sk/articles/20001753-skydive-holiday-promo).
 
+### ⏱️ Týždenné limity používania Skydive
+
+Ak by ste celý príslušný limit ChatGPT a Codex využili výlučne na Skydive, OpenAI uvádza približne tieto maximálne časy:
+
+| Tarifa | Rýchlosť modelu | Čas používania za týždeň |
+| --- | --- | ---: |
+| **Pro 100** | Default | **5 hodín** |
+| **Pro 200** | Default | **10 hodín** |
+| **Pro 500** | Default (Predvolená) | **25 hodín** |
+| **Pro 500** | Fastest (Najrýchlejšia) | **2,7 hodiny** |
+| **Business Premium** | Default | **5 hodín** |
+
+Ide o odhad pri využití celého limitu iba na Skydive, nie o samostatnú garantovanú kvótu. Používanie ostatných nástrojov zo spoločného limitu môže dostupný čas znížiť. Na Slovensku zároveň platí vyššie uvedené regionálne obmedzenie osobných plánov Pro; sviatočná skúška Business Standard má vlastný limit 60 minút za sedem dní. Zdroj: [OpenAI - Spoznajte Skydive, Ako funguje Skydive](https://openai.com/sk-SK/index/meet-skydive/).
+
 ### ⚙️ Základné nastavenia
 
 ![Prehľad nastavení Skydive: Hotkey, Model speed, Mouse speed, Custom instructions, Type to Skydive a Clear task memory](ai_obrazky/skydive/skydive-nastavenia.png)
