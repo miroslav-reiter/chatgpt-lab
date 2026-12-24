@@ -86,6 +86,8 @@ Snímka zachytáva webové rozhranie v pracovnom priestore. Dostupné modely a n
 
 ## 🪂 ChatGPT Skydive
 
+📘 Podrobný návod s nastaveniami a praktickými zadaniami: [ChatGPT Skydive](ChatGPT_Skydive.md).
+
 Skydive slúži na ovládanie počítača prostredníctvom hlasových alebo písaných pokynov. Pri práci sledujte vykonávané kroky a v prípade potreby ich zastavte. Na nasledujúcich obrázkoch sú skutočné nastavenia desktopového rozhrania vo Windowse. Dostupnosť a názvy funkcií sa môžu líšiť podľa verzie aplikácie a účtu.
 
 ### ⚙️ Základné nastavenia
