@@ -84,6 +84,53 @@ Snímka zachytáva webové rozhranie v pracovnom priestore. Dostupné modely a n
 
 **Poznámka:** Dostupnosť špecifických skratiek ChatGPT sa môže meniť podľa aplikácie, platformy, prehliadača a verzie účtu.
 
+## 🪂 ChatGPT Skydive
+
+Skydive slúži na ovládanie počítača prostredníctvom hlasových alebo písaných pokynov. Pri práci sledujte vykonávané kroky a v prípade potreby ich zastavte. Na nasledujúcich obrázkoch sú skutočné nastavenia desktopového rozhrania vo Windowse. Dostupnosť a názvy funkcií sa môžu líšiť podľa verzie aplikácie a účtu.
+
+### ⚙️ Základné nastavenia
+
+![Prehľad nastavení Skydive: Hotkey, Model speed, Mouse speed, Custom instructions, Type to Skydive a Clear task memory](ai_obrazky/skydive/skydive-nastavenia.png)
+
+| Nastavenie | Účel |
+| --- | --- |
+| Hotkey | Výber klávesovej skratky pre vyvolanie Skydive |
+| Model speed | Nastavenie rýchlosti práce modelu |
+| Mouse speed | Nastavenie rýchlosti viditeľného pohybu myši |
+| Custom instructions | Vlastné pokyny pre spôsob práce Skydive |
+| Type to Skydive while it works | Určuje, kam smeruje písanie počas práce asistenta |
+| Clear task memory | Vymazanie pamäte úloh, poznámok a histórie relácií na danom počítači |
+
+### ⌨️ Klávesové skratky (Hotkey)
+
+![Výber klávesovej skratky Skydive: Ctrl + Space, Ctrl + Shift + Space, Ctrl + Alt + Space, None](ai_obrazky/skydive/skydive-klavesove-skratky.png)
+
+Na ukážke je vybrané **Ctrl + Shift + Space**. Voľba **None** vypne klávesovú skratku.
+
+### 🖱️ Rýchlosť pohybu myši (Mouse speed)
+
+![Tri rýchlosti myši Skydive: Deliberate, Default a Fastest](ai_obrazky/skydive/skydive-rychlost-mysi.png)
+
+- **Deliberate:** pomalší pohyb, vhodný na sledovanie postupu alebo výučbu.
+- **Default:** vyvážená rýchlosť.
+- **Fastest:** najrýchlejší pohyb, ktorý sa môže ťažšie sledovať.
+
+### 💬 Písanie počas práce (Type to Skydive while it works)
+
+![Voľby písania počas práce Skydive: Automatic, On a Off](ai_obrazky/skydive/skydive-pisanie-pocas-prace.png)
+
+- **Automatic:** automatické zapnutie pri kompatibilných vstupných metódach.
+- **On:** písanie zostáva v Skydive, kým nekliknete inde.
+- **Off:** písanie smeruje do aktívneho poľa.
+
+### 🧹 Vymazanie pamäte úloh (Clear task memory)
+
+![Potvrdzovací dialóg trvalého vymazania pamäte úloh Skydive](ai_obrazky/skydive/skydive-vymazanie-pamati-uloh.png)
+
+Potvrdzovací dialóg upozorňuje, že vymaže zdieľané poznámky, dokončené úlohy a históriu relácií účtu na danom počítači. Nedokončené úlohy vrátane pozastavených a stále používaných položiek zostávajú zachované. Túto nevratnú operáciu nevykonávajte bez úmyselného potvrdenia.
+
+**Praktický tip:** Začnite jednoduchou úlohou, napríklad otvorením aplikácie a prechodom do nastavení. Zvoľte pomalšiu rýchlosť myši, ak chcete postup vidieť krok za krokom. Pred uložením, zverejnením alebo inou významnou zmenou výsledok skontrolujte. Heslá a prihlasovacie overovacie kódy nevkladajte do zadania.
+
 ## 🔒 Bezpečnosť a ochrana údajov ChatGPT
 
 1. Nevkladáme heslá, prihlasovacie údaje, API kľúče
