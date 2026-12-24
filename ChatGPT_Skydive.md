@@ -22,15 +22,16 @@ Slovníkový zdroj: [Collins English Dictionary - skydive](https://www.collinsdi
 
 0. [Čo znamená anglické slovo skydive](#-čo-znamená-anglické-slovo-skydive)
 1. [Čo je Skydive](#-čo-je-skydive)
-2. [Ako začať](#-ako-začať)
-3. [Používateľské rozhranie a nastavenia](#-používateľské-rozhranie-a-nastavenia)
-4. [Klávesová skratka](#-klávesová-skratka-hotkey)
-5. [Rýchlosť modelu a myši](#-rýchlosť-modelu-a-myši)
-6. [Vlastné pokyny](#-vlastné-pokyny-custom-instructions)
-7. [Písanie počas práce](#-písanie-počas-práce)
-8. [Pamäť úloh](#-pamäť-úloh-clear-task-memory)
-9. [Praktické príklady a prompty](#-praktické-príklady-a-prompty)
-10. [Bezpečnosť, kontrola a limity](#-bezpečnosť-kontrola-a-limity)
+2. [Dostupnosť Skydive na Slovensku a vo Windowse](#-dostupnosť-skydive-na-slovensku-a-vo-windowse)
+3. [Ako začať](#-ako-začať)
+4. [Používateľské rozhranie a nastavenia](#-používateľské-rozhranie-a-nastavenia)
+5. [Klávesová skratka](#-klávesová-skratka-hotkey)
+6. [Rýchlosť modelu a myši](#-rýchlosť-modelu-a-myši)
+7. [Vlastné pokyny](#-vlastné-pokyny-custom-instructions)
+8. [Písanie počas práce](#-písanie-počas-práce)
+9. [Pamäť úloh](#-pamäť-úloh-clear-task-memory)
+10. [Praktické príklady a prompty](#-praktické-príklady-a-prompty)
+11. [Bezpečnosť, kontrola a limity](#-bezpečnosť-kontrola-a-limity)
 
 ## 💡 Čo je Skydive
 
@@ -46,6 +47,24 @@ Skydive prepája zadávanie úloh prirodzeným jazykom s prácou v desktopových
 Klasický čet používa predovšetkým konverzačné rozhranie. Skydive sa sústreďuje na interakciu s tým, čo má používateľ aktuálne na počítači. Dots, ChatGPT Work, Codex a Skydive nie sú totožné rozhrania. Pre prácu s kódom, plánované úlohy alebo dlhšie samostatné projekty zvoľte nástroj podľa typu práce, nie iba podľa rýchlosti.
 
 Oficiálne predstavenie: [Meet Skydive (OpenAI)](https://openai.com/index/meet-skydive/).
+
+## 🇸🇰 Dostupnosť Skydive na Slovensku a vo Windowse
+
+Stav k **24. decembru 2026** podľa dokumentácie OpenAI. Slovensko patrí do Európskeho hospodárskeho priestoru (EHP), preto platia tieto podmienky:
+
+| Predplatné alebo licencia | Dostupnosť Skydive na Slovensku |
+|---|---|
+| ChatGPT Business Premium | ✅ Áno, vrátane EHP, pokiaľ je funkcia sprístupnená pre konkrétny účet a pracovný priestor |
+| ChatGPT Business Standard | 🎁 Sviatočná skúšobná ponuka: najviac 60 minút za týždeň pri predvolenej rýchlosti, pri postupnom sprístupňovaní oprávneným účtom |
+| ChatGPT Plus | ❌ Sviatočná ponuka Plus sa nevzťahuje na EHP, Spojené kráľovstvo ani Švajčiarsko |
+| ChatGPT Pro 100, Pro 200 a Pro 500 | ❌ Bežný prístup Skydive na týchto plánoch je podľa dokumentácie mimo EHP, Spojeného kráľovstva a Švajčiarska |
+| ChatGPT Free, Go, Enterprise a Edu | ⚪ Oficiálne podklady k Skydive nepotvrdzujú dostupnosť na týchto plánoch; nevyvodzujte ju iba z existencie predplatného |
+
+Sviatočná ponuka končí **2. januára 2027 o 19:00 SEČ (10:00 PT)**. Bezplatný limit sa obnovuje každých sedem dní od prvého použitia, najneskôr do konca ponuky. Po jej skončení nevyčerpané minúty prepadnú a prístup sa bez oprávnenej vyššej licencie skončí. Nevyžaduje sa registrácia do ponuky ani nákup. Sprístupňovanie je postupné, takže podmienky ešte nemusia znamenať okamžitú dostupnosť tlačidla.
+
+Vo Windowse používajte aktuálnu desktopovú aplikáciu ChatGPT, nie ChatGPT Classic. Prepnite na správny účet alebo pracovný priestor, aktualizujte aplikáciu (pri inštalácii z Microsoft Store skontrolujte aktualizácie tam), aplikáciu ukončite a opätovne spustite. Položku Skydive hľadajte v dolnej časti bočného panela pri profile. Pri používaní hlasu skontrolujte prístup k mikrofónu. Pri Business Premium a Pro sa používanie Skydive započítava do spoločného limitu s ChatGPT Work a Codex; sviatočná bezplatná hodina je od bežného limitu Codex oddelená.
+
+**Oficiálne zdroje:** [Používanie Skydive na Macu a vo Windowse](https://help.openai.com/sk-sk/articles/20001745-using-skydive-on-mac-and-windows) a [Sviatočná akcia na Skydive](https://help.openai.com/sk-sk/articles/20001753-skydive-holiday-promo).
 
 ## 🚀 Ako začať
 
