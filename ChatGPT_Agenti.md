@@ -119,13 +119,24 @@ LLM je rozhodovacou súčasťou typického agentického systému. Orchestrácia 
 
 ```mermaid
 flowchart TD
-    G["Cieľ a zadanie"] --> L["LLM"]
+    G["🎯 Cieľ a zadanie"] --> L["🧠 LLM"]
     L --> D{"Stav úlohy"}
-    D -->|Splnená| R["Odovzdaj výsledok"]
-    D -->|Limit alebo súhlas| P["Pozastav"]
-    D -->|Povolený krok| T["Použi nástroj"]
-    T --> F["Výsledok / chyba"]
+    D -->|Splnená| R["✅ Odovzdaj výsledok"]
+    D -->|Limit alebo súhlas| P["⏸️ Pozastav"]
+    D -->|Povolený krok| T["🛠️ Použi nástroj"]
+    T --> F["🔁 Výsledok / chyba"]
     F -->|Spätná väzba| L
+
+    classDef goal fill:#fff0f1,stroke:#b42325,color:#172033,stroke-width:2px;
+    classDef model fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
+    classDef decision fill:#fff4d5,stroke:#9a6400,color:#172033,stroke-width:2px;
+    classDef action fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
+    classDef feedback fill:#f1e8fa,stroke:#7137a5,color:#172033,stroke-width:2px;
+    class G,P goal;
+    class L model;
+    class D decision;
+    class R,T action;
+    class F feedback;
 ```
 
 **Praktický príklad:** Používateľ požiada agenta, aby našiel v e-mailoch posledný dohodnutý termín projektu. Agent vyhľadá správy v povolenej schránke, prečíta relevantné vlákno, porovná hlásené dátumy a zistí, či neskoršia správa termín nezmenila. Ak nájde rozporné údaje, môže hľadanie zopakovať s presnejším dopytom alebo oznámiť neistotu. Nakoniec vráti termín s predmetom, dátumom a odosielateľom zdrojovej správy. Žiadny e-mail neodosiela ani nemení bez príslušného oprávnenia a schválenia.
