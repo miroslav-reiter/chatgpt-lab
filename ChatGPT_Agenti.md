@@ -115,6 +115,19 @@ LLM je rozhodovacou súčasťou typického agentického systému. Orchestrácia 
 
 ![Princíp Agentickej Slučky: cieľ, rozhodnutie LLM, použitie nástroja a spätná väzba s vetvami ukončenia](ai_obrazky/agenti/agent-loop.svg)
 
+**Interaktívny diagram (Mermaid)**
+
+```mermaid
+flowchart TD
+    G["Cieľ a zadanie"] --> L["LLM"]
+    L --> D{"Stav úlohy"}
+    D -->|Splnená| R["Odovzdaj výsledok"]
+    D -->|Limit alebo súhlas| P["Pozastav"]
+    D -->|Povolený krok| T["Použi nástroj"]
+    T --> F["Výsledok / chyba"]
+    F -->|Spätná väzba| L
+```
+
 **Praktický príklad:** Používateľ požiada agenta, aby našiel v e-mailoch posledný dohodnutý termín projektu. Agent vyhľadá správy v povolenej schránke, prečíta relevantné vlákno, porovná hlásené dátumy a zistí, či neskoršia správa termín nezmenila. Ak nájde rozporné údaje, môže hľadanie zopakovať s presnejším dopytom alebo oznámiť neistotu. Nakoniec vráti termín s predmetom, dátumom a odosielateľom zdrojovej správy. Žiadny e-mail neodosiela ani nemení bez príslušného oprávnenia a schválenia.
 
 ### Kedy sa Má Slučka Ukončiť?
