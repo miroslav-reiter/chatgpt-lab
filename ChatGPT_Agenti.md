@@ -103,18 +103,7 @@ LLM je rozhodovacou súčasťou typického agentického systému. Orchestrácia 
 | 5 | 🔁 Opätovné rozhodnutie | Výsledok sa pridá do pracovného kontextu a model vyhodnotí, či treba pokračovať, upraviť plán alebo skončiť |
 | 6 | ✅ Ukončenie | Agent odovzdá výsledok alebo oznámi, čo sa nepodarilo, ak je potrebný zásah človeka alebo sa dosiahol limit |
 
-```mermaid
-flowchart TD
-    G["🎯 Cieľ a zadanie"] --> E["🧠 LLM vyhodnotí aktuálny stav"]
-    E --> D{"Je cieľ splnený a výsledok overiteľný?"}
-    D -->|Áno| R["✅ Odovzdaj výsledok"]
-    D -->|Nie| C{"Je ďalší krok povolený a v rámci limitov?"}
-    C -->|Áno| T["🔌 Použi povolený nástroj"]
-    T --> F["👁️ Výsledok alebo chyba nástroja"]
-    F --> E
-    C -->|Nie| P["🛑 Pozastav, vyžiadaj súhlas alebo vysvetli limit"]
-    P -->|Súhlas a možnosť pokračovať| E
-```
+![Princíp Agentickej Slučky: cieľ, rozhodnutie LLM, použitie nástroja a spätná väzba s vetvami ukončenia](ai_obrazky/agenti/agent-loop.svg)
 
 **Praktický príklad:** Používateľ požiada agenta, aby našiel v e-mailoch posledný dohodnutý termín projektu. Agent vyhľadá správy v povolenej schránke, prečíta relevantné vlákno, porovná hlásené dátumy a zistí, či neskoršia správa termín nezmenila. Ak nájde rozporné údaje, môže hľadanie zopakovať s presnejším dopytom alebo oznámiť neistotu. Nakoniec vráti termín s predmetom, dátumom a odosielateľom zdrojovej správy. Žiadny e-mail neodosiela ani nemení bez príslušného oprávnenia a schválenia.
 

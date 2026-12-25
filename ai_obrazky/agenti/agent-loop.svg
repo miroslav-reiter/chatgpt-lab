@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="720" height="630" viewBox="0 0 720 630" role="img" aria-labelledby="title desc">
+<title id="title">Princíp Agentickej Slučky</title><desc id="desc">Cieľ vedie k rozhodnutiu LLM. Ak cieľ ešte nie je splnený a krok je povolený, agent použije nástroj. Odozva sa vráti k LLM. Inak odovzdá výsledok alebo pozastaví prácu.</desc>
+<defs><marker id="arrow" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#334155"/></marker><marker id="loop" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="strokeWidth"><path d="M0 0L8 4L0 8Z" fill="#7636a8"/></marker></defs>
+<rect width="720" height="630" rx="14" fill="#ffffff"/>
+<g font-family="Arial, Helvetica, sans-serif" text-anchor="middle" fill="#1e293b">
+<rect x="220" y="24" width="310" height="64" rx="10" fill="#fff0f1" stroke="#dc2626" stroke-width="2"/><text x="375" y="48" font-size="23" font-weight="700">1. Cieľ a zadanie</text><text x="375" y="71" font-size="17">Prompt, kontext, pravidlá</text>
+<path d="M375 88V116" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<rect x="220" y="120" width="310" height="68" rx="10" fill="#e8f3fc" stroke="#0874be" stroke-width="2"/><text x="375" y="146" font-size="23" font-weight="700">2. LLM rozhodne</text><text x="375" y="169" font-size="17">Vyhodnotí aktuálny stav</text>
+<path d="M375 188V217" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<rect x="220" y="221" width="310" height="66" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="375" y="247" font-size="22" font-weight="700">Je cieľ splnený?</text><text x="375" y="270" font-size="17">Výsledok musí byť overiteľný</text>
+<path d="M530 254H555" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/><text x="544" y="241" font-size="16" font-weight="700">Áno</text>
+<rect x="561" y="221" width="145" height="66" rx="10" fill="#e8f9ef" stroke="#00843d" stroke-width="2"/><text x="633.5" y="247" font-size="18" font-weight="700">Odovzdaj</text><text x="633.5" y="269" font-size="18" font-weight="700">výsledok</text>
+<path d="M375 287V316" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/><text x="397" y="309" font-size="15" font-weight="700">Nie</text>
+<rect x="220" y="320" width="310" height="63" rx="10" fill="#f1f5f9" stroke="#64748b" stroke-width="2"/><text x="375" y="345" font-size="22" font-weight="700">Je krok povolený?</text><text x="375" y="367" font-size="17">Oprávnenia a limity</text>
+<path d="M530 352H555" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/><text x="544" y="338" font-size="16" font-weight="700">Nie</text>
+<rect x="561" y="320" width="145" height="63" rx="10" fill="#fff0f0" stroke="#dc2626" stroke-width="2"/><text x="633.5" y="344" font-size="17" font-weight="700">Pozastav</text><text x="633.5" y="366" font-size="15">Súhlas / limit</text>
+<path d="M375 383V412" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/><text x="399" y="405" font-size="15" font-weight="700">Áno</text>
+<rect x="220" y="416" width="310" height="67" rx="10" fill="#e6f5ee" stroke="#00843d" stroke-width="2"/><text x="375" y="443" font-size="23" font-weight="700">3. Použi nástroj</text><text x="375" y="465" font-size="17">Web, kód, e-mail alebo DB</text>
+<path d="M375 483V511" stroke="#334155" stroke-width="3" marker-end="url(#arrow)" fill="none"/>
+<rect x="220" y="515" width="310" height="66" rx="10" fill="#f1eafb" stroke="#7636a8" stroke-width="2"/><text x="375" y="542" font-size="23" font-weight="700">4. Odozva</text><text x="375" y="565" font-size="17">Výsledok, chyba, reakcia</text>
+<path d="M220 548H43V154H214" stroke="#7636a8" stroke-width="3" marker-end="url(#loop)" fill="none" stroke-linejoin="round"/>
+<text x="120" y="333" font-size="18" font-weight="700" fill="#7636a8">Spätná väzba</text><text x="120" y="355" font-size="16" fill="#7636a8">LLM sa znova</text><text x="120" y="375" font-size="16" fill="#7636a8">rozhodne</text>
+<text x="360" y="609" font-size="17" font-weight="700">Ak podmienky dovoľujú, cyklus sa opakuje.</text>
+</g></svg>
