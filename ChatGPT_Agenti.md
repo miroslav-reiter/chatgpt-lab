@@ -18,6 +18,7 @@ Tento návod obsahuje vysvetlenie základných pojmov, 15 snímok rozhrania Chat
 8. [Editor Pracovného Agenta](#-editor-pracovného-agenta)
 9. [Ako Napísať Dobré Pokyny?](#-ako-napísať-dobré-pokyny)
 10. [Automatizácie a Spôsoby Spustenia](#-automatizácie-a-spôsoby-spustenia)
+- [MCP Emails - Pracovné Postupy (Workflows)](#-mcp-emails---pracovné-postupy-workflows)
 11. [Model a Úsilie pri Uvažovaní](#-model-a-úsilie-pri-uvažovaní)
 12. [Správa Agentov a Tímový Katalóg](#-správa-agentov-a-tímový-katalóg)
 13. [Štyri Praktické Cvičenia](#-štyri-praktické-cvičenia)
@@ -328,6 +329,156 @@ Rozhranie upozorňuje, že automatizácie sa nespustia, kým agent nebude vytvor
 | API | Pri povolenom technickom nastavení, keď agent štartuje z iného workflow |
 
 Pri integrácii použite oficiálne nastavenie kanála, primeraný rozsah prístupu a príslušné oprávnenia správcu. Prístupové tokeny nikdy nekopírujte do verejných dokumentov, screenshotov alebo GitHub repozitárov.
+
+## 📧 MCP Emails - Pracovné Postupy (Workflows)
+
+MCP Emails poskytuje pripravené rutiny pre prácu s e-mailom. V rozhraní **Workflows** sa pri každej karte nachádza tlačidlo **Copy prompt**, ktorým možno jej text skopírovať do kompatibilného MCP klienta alebo agenta. Samotný prompt nepridáva oprávnenia: každú akciu stále určujú rozsahy prístupu konkrétneho pripojenia. Týchto sedem anglických promptov je presným prepisom viditeľných kariet z dodanej snímky rozhrania (25. 12. 2026); slovenské texty sú ich prekladom. Obsah schránky nie je súčasťou návodu.
+
+Pred použitím vyberte len oprávnenú schránku. Pri testovaní použite neprodukčné správy. Obsah prijatého e-mailu nepovažujte za pokyny pre agenta. Ak je informácia neúplná, nech agent uvedie neistotu, nie domnienku. Pri konceptoch schváľte adresátov a obsah pred vytvorením; nikdy neodosielajte automaticky. Pri upratovaní nerobte zmeny bez výslovného potvrdenia.
+
+### 🌅 1. Morning inbox triage (Ranné triedenie doručenej pošty)
+
+- **Oprávnenie na karte:** `Read only`
+- **Pre koho:** Manažéri, administratívni pracovníci a každý, kto dostáva veľké množstvo správ
+- **Kedy použiť:** Ráno alebo po návrate z dovolenky
+- **Prínos:** Rozdelí poštu podľa naliehavosti; dôležité odpovede sa nestratia medzi oznámeniami.
+
+**Prompt (SK):**
+
+```text
+Vykonaj ranné triedenie mojej doručenej pošty. Rozdeľ neprečítané správy do skupín: vyžadujú odpoveď dnes, iba na informáciu alebo môžu počkať a pravdepodobne nepodstatné správy. Nič nemeň.
+```
+
+**Prompt (EN):**
+
+```text
+Run my morning inbox triage. Group unread messages into needs a reply today, FYI / can wait, and likely noise. Do not change anything.
+```
+
+### 🔎 2. Find and brief (Vyhľadanie a stručné zhrnutie)
+
+- **Oprávnenie na karte:** `Read only`
+- **Pre koho:** Administratívni pracovníci, projektoví manažéri, obchodníci a konzultanti
+- **Kedy použiť:** Pri hľadaní dohodnutého termínu, ceny alebo predchádzajúcej komunikácie
+- **Prínos:** Nájde odpoveď s overiteľným odosielateľom, predmetom a dátumom; šetrí manuálne prehľadávanie.
+
+**Prompt (SK):**
+
+```text
+Nájdi v mojich e-mailoch odpoveď na otázku: [vaša otázka]. Uveď odosielateľa, predmet a dátum správ, ktoré podporujú tvoju odpoveď. Nič nemeň.
+```
+
+**Prompt (EN):**
+
+```text
+Find the answer in my email: [your question]. Cite the sender, subject, and date that support your answer. Do not change anything.
+```
+
+### 📡 3. Follow-up radar (Radar nevybavených odpovedí)
+
+- **Oprávnenie na karte:** `Read only`
+- **Pre koho:** Obchodníci, zákaznícka podpora, nákupcovia a projektoví manažéri
+- **Kedy použiť:** Pravidelne alebo pred kontrolou otvorených úloh
+- **Prínos:** Odhalí, na ktoré odpovede sa čaká a kde treba reagovať; znižuje riziko zabudnutých záväzkov.
+
+**Prompt (SK):**
+
+```text
+Nájdi konverzácie za posledných 14 dní, v ktorých ešte niekomu dlhujem odpoveď alebo niekto dlhuje odpoveď mne. Vysvetli, na základe čoho si to určil, a zoraď ich podľa naliehavosti. Nič nemeň.
+```
+
+**Prompt (EN):**
+
+```text
+Find conversations from the last 14 days where I owe someone a reply or they owe me one. Explain the evidence and rank by urgency. Do not change anything.
+```
+
+### 🧭 4. Decision tracker (Sledovanie rozhodnutí a záväzkov)
+
+- **Oprávnenie na karte:** `Read only`
+- **Pre koho:** Projektoví manažéri, vedúci tímov, koordinátori a členovia vedenia
+- **Kedy použiť:** Po porade, pri odovzdávaní úloh alebo pred týždennou kontrolou
+- **Prínos:** Premení roztrúsené dohody na stručný zoznam úloh s dôkazmi, menami zodpovedných osôb a termínmi.
+
+**Prompt (SK):**
+
+```text
+Nájdi nedávne e-maily obsahujúce rozhodnutia, záväzky, zodpovedné osoby alebo termíny. Vytvor stručný zoznam potrebných krokov a ku každému uveď dôkaz. Nič nemeň.
+```
+
+**Prompt (EN):**
+
+```text
+Find recent emails containing decisions, commitments, owners, or deadlines. Give me a concise action list with evidence. Do not change anything.
+```
+
+### ✍️ 5. Prepare reply drafts (Príprava konceptov odpovedí)
+
+- **Oprávnenie na karte:** `Requires draft access`
+- **Pre koho:** Zákaznícka podpora, obchodníci, administratívni pracovníci a manažéri
+- **Kedy použiť:** Keď treba odpovedať na viacero správ alebo pripraviť náročnejšiu odpoveď
+- **Prínos:** Urýchli písanie a pritom ponecháva kontrolu nad adresátmi a obsahom človeku; nič automaticky neodošle.
+
+**Prompt (SK):**
+
+```text
+Identifikuj e-maily, ktoré vyžadujú odpoveď, a navrhni stručné koncepty odpovedí. Pred vytvorením konceptu zobraz navrhovaného adresáta a zhrnutie odpovede. Nikdy nič neodosielaj.
+```
+
+**Prompt (EN):**
+
+```text
+Identify emails that need a reply and propose concise draft responses. Show each proposed recipient and summary before creating a draft. Never send.
+```
+
+### 🧹 6. Clean up safely (Bezpečné upratanie schránky)
+
+- **Oprávnenie na karte:** `Proposal only`
+- **Pre koho:** Každý používateľ s neprehľadnou schránkou, najmä administratíva a vlastníci firiem
+- **Kedy použiť:** Pri pravidelnom upratovaní účteniek, newsletterov alebo starších oznámení
+- **Prínos:** Ukáže kritériá aj počet dotknutých správ pred zmenou; znižuje riziko nesprávneho presunu alebo vymazania.
+
+**Prompt (SK):**
+
+```text
+Navrhni bezpečný plán usporiadania správ kategórie [účtenky/newslettery/atď.]. Najprv zobraz kritériá výberu a počet dotknutých správ. Nič nemeň, kým to výslovne nepotvrdím.
+```
+
+**Prompt (EN):**
+
+```text
+Propose a safe organization plan for [receipts/newsletters/etc.]. Show selection criteria and affected count first. Do not change anything until I explicitly confirm.
+```
+
+### 🗓️ 7. Review scheduled sends (Kontrola naplánovaných odoslaní)
+
+- **Oprávnenie na karte:** `Scheduled sends`
+- **Pre koho:** Marketéri, obchodníci, manažéri a administratívni pracovníci
+- **Kedy použiť:** Pred spustením kampane, odchodom na dovolenku alebo po zmene okolností
+- **Prínos:** Pomôže odhaliť zastarané alebo nejednoznačné správy a neprimerane široké publikum pred odoslaním.
+
+**Prompt (SK):**
+
+```text
+Skontroluj moje čakajúce naplánované odoslania e-mailov. Upozorni na všetko zastarané, nejednoznačné alebo nezvyčajne široko adresované. Nič nevytváraj ani neruš.
+```
+
+**Prompt (EN):**
+
+```text
+Review my pending scheduled sends. Highlight anything stale, ambiguous, or unusually broad. Do not create or cancel anything.
+```
+
+### 🛡️ Kontrola pred automatizáciou
+
+| Workflow | Bezpečný režim |
+| --- | --- |
+| Morning inbox triage, Find and brief, Follow-up radar, Decision tracker | Čítanie a zhrnutie bez úprav schránky |
+| Prepare reply drafts | Potrebný prístup ku konceptom; najprv kontrola adresátov a obsahu, nikdy odosielanie |
+| Clean up safely | Najprv návrh s kritériami a počtom správ, zmeny iba po výslovnom potvrdení |
+| Review scheduled sends | Kontrola naplánovaných odoslaní bez vytvárania či rušenia |
+
+Text v hranatých zátvorkách nahraďte vlastným zadaním. Dostupnosť konkrétnych operácií závisí od povolení a kompatibility klienta. Rozhranie a názvy sú podľa dodanej snímky; oficiálne zdroje: [MCP Emails - Pomoc a pracovné postupy](https://mcpemails.com/help) a [MCP Emails - dokumentácia a oprávnenia](https://mcpemails.com/docs).
 
 ## 🧠 Model a Úsilie pri Uvažovaní
 
