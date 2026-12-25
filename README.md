@@ -37,13 +37,24 @@ LLM vyhodnotí stav úlohy, zvolí ďalší povolený krok, použije nástroj a 
 
 ```mermaid
 flowchart TD
-    G["Cieľ a zadanie"] --> L["LLM"]
+    G["🎯 Cieľ a zadanie"] --> L["🧠 LLM"]
     L --> D{"Stav úlohy"}
-    D -->|Splnená| R["Odovzdaj výsledok"]
-    D -->|Limit alebo súhlas| P["Pozastav"]
-    D -->|Povolený krok| T["Použi nástroj"]
-    T --> F["Výsledok / chyba"]
+    D -->|Splnená| R["✅ Výsledok"]
+    D -->|Limit alebo súhlas| P["⏸️ Pozastav"]
+    D -->|Povolený krok| T["🛠️ Nástroj"]
+    T -->|Úspech| F["🔁 Odozva"]
+    T -->|Zlyhanie| E["❌ Chyba"]
+    E --> F
     F -->|Spätná väzba| L
+
+    classDef normal fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
+    classDef success fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
+    classDef pause fill:#fff0d6,stroke:#a64b00,color:#172033,stroke-width:2px;
+    classDef error fill:#fff0f1,stroke:#b42325,color:#172033,stroke-width:2px;
+    class G,L,D,T,F normal;
+    class R success;
+    class P pause;
+    class E error;
 ```
 
 Podrobnosti a zdroje: [Princíp Agentickej Slučky](ChatGPT_Agenti.md#-princíp-agentickej-slučky-agent-loop).
