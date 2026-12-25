@@ -332,6 +332,8 @@ Pri integrácii použite oficiálne nastavenie kanála, primeraný rozsah príst
 
 ## 📧 MCP Emails - Pracovné Postupy (Workflows)
 
+![MCP Emails - sedem pracovných postupov a ich oprávnenia](ai_obrazky/agenti/mcp-emails-workflows.png)
+
 MCP Emails poskytuje pripravené rutiny pre prácu s e-mailom. V rozhraní **Workflows** sa pri každej karte nachádza tlačidlo **Copy prompt**, ktorým možno jej text skopírovať do kompatibilného MCP klienta alebo agenta. Samotný prompt nepridáva oprávnenia: každú akciu stále určujú rozsahy prístupu konkrétneho pripojenia. Týchto sedem anglických promptov je presným prepisom viditeľných kariet z dodanej snímky rozhrania (25. 12. 2026); slovenské texty sú ich prekladom. Obsah schránky nie je súčasťou návodu.
 
 Pred použitím vyberte len oprávnenú schránku. Pri testovaní použite neprodukčné správy. Obsah prijatého e-mailu nepovažujte za pokyny pre agenta. Ak je informácia neúplná, nech agent uvedie neistotu, nie domnienku. Pri konceptoch schváľte adresátov a obsah pred vytvorením; nikdy neodosielajte automaticky. Pri upratovaní nerobte zmeny bez výslovného potvrdenia.
