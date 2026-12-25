@@ -59,11 +59,21 @@ Tento návod obsahuje vysvetlenie základných pojmov, 15 snímok rozhrania Chat
 
 ## 💡 Čo Je AI Agent?
 
+**Podľa OpenAI**
+
 **Systém umelej inteligencie, ktorý v rámci hraníc stanovených človekom samostatne plánuje, rozhoduje a vykonáva potrebné kroky na splnenie zadaného cieľa. Pri práci využíva dostupné nástroje, vyhodnocuje získané informácie a podľa potreby prispôsobuje svoj postup.**
 
 Agent je vhodný na analýzu údajov, vyhľadávanie informácií v povolených zdrojoch, prípravu prehľadov a automatizáciu opakovaných úloh. Dôležitý je rozdiel medzi samotným jazykovým modelom, ktorý generuje odpoveď, a agentom, ktorý organizuje priebeh práce, používa dostupné nástroje a vie vyhodnotiť, či ešte treba pokračovať.
 
 Zdroj definície: [OpenAI - A Business Leader's Guide to Working with Agents, s. 5](https://cdn.openai.com/business-guides-and-resources/a-business-leaders-guide-to-working-with-agents.pdf#page=5), [OpenAI - A Practical Guide to Building Agents](https://openai.com/business/guides-and-resources/a-practical-guide-to-building-ai-agents/).
+
+**Podľa Anthropic**
+
+**Systém, v ktorom veľký jazykový model (LLM) dynamicky riadi vlastný pracovný postup a používanie nástrojov a sám volí spôsob splnenia zadanej úlohy v stanovených hraniciach.**
+
+Na rozdiel od agenta má workflow vopred určené kroky riadené kódom. Obe architektúry môžu využívať LLM a nástroje, ale pri agentovi o ďalšom postupe dynamicky rozhoduje model.
+
+Zdroj definície: [Anthropic - Building effective agents, What are agents? (19. 12. 2024)](https://www.anthropic.com/research/building-effective-agents#what-are-agents).
 
 ### Základné Zložky Agenta
 
