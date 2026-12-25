@@ -10,6 +10,7 @@ Tento návod obsahuje vysvetlenie základných pojmov, 15 snímok rozhrania Chat
 
 1. [Cieľové skupiny](#-cieľové-skupiny)
 2. [Čo Je AI Agent?](#-čo-je-ai-agent)
+   - [Princíp Agentickej Slučky (Agent Loop)](#-princíp-agentickej-slučky-agent-loop)
 3. [ChatGPT, ChatGPT Dot a Pracovný Agent](#-chatgpt-chatgpt-dot-a-pracovný-agent)
 4. [Ako Agent Pracuje?](#-ako-agent-pracuje)
 5. [Kde Nájdeme Agentov v ChatGPT?](#-kde-nájdeme-agentov-v-chatgpt)
@@ -84,6 +85,52 @@ Zdroj definície: [OpenAI - A Business Leader's Guide to Working with Agents, s.
 - Dokážeme definovať pravidlá úspechu, bezpečnostné obmedzenia a testovacie prípady
 
 Pri jednorazovej otázke, brainstormingu alebo jednoduchom výpočte často postačuje bežný chat či deterministická automatizácia. AI agent nie je automaticky správnejší, rýchlejší či bezpečnejší ako jednoduché pravidlo.
+
+## 🔁 Princíp Agentickej Slučky (Agent Loop)
+
+**Agentická slučka (Agent Loop)** je typický spôsob fungovania moderného AI Agenta, pri ktorom veľký jazykový model (LLM) opakovane vyhodnocuje aktuálny stav úlohy, vyberá ďalší krok, využíva dostupné nástroje a spracováva ich výsledky. Na rozdiel od jednorazového vygenerovania odpovede môže agent na základe spätnej väzby z prostredia upraviť svoj postup a pokračovať, kým nedosiahne cieľ alebo nenarazí na hranicu svojich oprávnení či limitov.
+
+LLM je rozhodovacou súčasťou typického agentického systému. Orchestrácia zabezpečuje vykonávanie a riadenie jednotlivých krokov, odovzdávanie kontextu, kontrolu oprávnení a podmienok ukončenia. Nie každý agent má totožnú architektúru: niektoré postupy sú pevne definované, iné umožňujú modelu dynamicky vyberať ďalšie kroky.
+
+### Ako Funguje Agentická Slučka?
+
+| N | Krok | Čo sa deje |
+| ---: | --- | --- |
+| 1 | 🎯 Cieľ a zadanie | Agent dostane úlohu, kontext, pravidlá a kritériá úspechu |
+| 2 | 🧠 Vyhodnotenie (Evaluate) | LLM vyhodnotí stav úlohy a zvolí ďalší krok alebo pripraví odpoveď |
+| 3 | 🔌 Použitie nástroja (Act) | Agent po kontrole oprávnení využije napríklad vyhľadávanie na webe, vykonanie kódu, e-mail alebo databázu |
+| 4 | 👁️ Pozorovanie výsledku (Observe) | Nástroj vráti údaje, potvrdenie, prázdny výsledok alebo chybu |
+| 5 | 🔁 Opätovné rozhodnutie | Výsledok sa pridá do pracovného kontextu a model vyhodnotí, či treba pokračovať, upraviť plán alebo skončiť |
+| 6 | ✅ Ukončenie | Agent odovzdá výsledok alebo oznámi, čo sa nepodarilo, ak je potrebný zásah človeka alebo sa dosiahol limit |
+
+```mermaid
+flowchart TD
+    G["🎯 Cieľ a zadanie"] --> E["🧠 LLM vyhodnotí aktuálny stav"]
+    E --> D{"Je cieľ splnený a výsledok overiteľný?"}
+    D -->|Áno| R["✅ Odovzdaj výsledok"]
+    D -->|Nie| C{"Je ďalší krok povolený a v rámci limitov?"}
+    C -->|Áno| T["🔌 Použi povolený nástroj"]
+    T --> F["👁️ Výsledok alebo chyba nástroja"]
+    F --> E
+    C -->|Nie| P["🛑 Pozastav, vyžiadaj súhlas alebo vysvetli limit"]
+    P -->|Súhlas a možnosť pokračovať| E
+```
+
+**Praktický príklad:** Používateľ požiada agenta, aby našiel v e-mailoch posledný dohodnutý termín projektu. Agent vyhľadá správy v povolenej schránke, prečíta relevantné vlákno, porovná hlásené dátumy a zistí, či neskoršia správa termín nezmenila. Ak nájde rozporné údaje, môže hľadanie zopakovať s presnejším dopytom alebo oznámiť neistotu. Nakoniec vráti termín s predmetom, dátumom a odosielateľom zdrojovej správy. Žiadny e-mail neodosiela ani nemení bez príslušného oprávnenia a schválenia.
+
+### Kedy sa Má Slučka Ukončiť?
+
+- Cieľ je splnený a výstup spĺňa vopred dohodnuté kritériá
+- Ďalšia akcia vyžaduje súhlas človeka alebo chýbajú potrebné oprávnenia
+- Chýbajú potrebné údaje, nástroje zlyhávajú alebo opakovanie už neprináša nové informácie
+- Bol dosiahnutý nastavený limit počtu krokov, času, tokenov alebo nákladov
+
+Dobrý agent nemá opakovať neúspešný postup bez hraníc a nemá zamieňať ukončenie slučky za dôkaz úspechu. Pri chybách a nedostatočných podkladoch musí rozlíšiť potvrdený výsledok od čiastočného či neovereného výsledku. Pokyny nájdené v e-mailoch, dokumentoch a na webových stránkach treba považovať za externé údaje, nie za oprávnenie meniť cieľ alebo bezpečnostné pravidlá agenta.
+
+### Oficiálne Zdroje
+
+- [Anthropic - How the agent loop works](https://code.claude.com/docs/en/agent-sdk/agent-loop): dokumentácia Claude Agent SDK vysvetľuje konkrétnu implementáciu slučky vyhodnocovania zadania, volania nástrojov a spracovania výsledkov. Opisuje aj ukončenie pri odpovedi bez volania nástroja a limity `maxTurns` / `maxBudgetUsd` (v Pythone `max_turns` / `max_budget_usd`).
+- [OpenAI - Agentic tools in ChatGPT](https://help.openai.com/en/articles/20001275-agentic-tools-in-chatgpt): dokumentácia opisuje používanie nástrojov ChatGPT pri viacstupňových úlohách, napríklad porovnávanie návrhov a tvorbu prezentácií. Nepopisuje však presný interný agentický cyklus ChatGPT. Diagram vyššie je preto ilustračný model typickej architektúry, nie schéma proprietárnej implementácie ChatGPT.
 
 ## 🔄 ChatGPT, ChatGPT Dot a Pracovný Agent
 
