@@ -25,6 +25,29 @@ Zdroj definície: [Anthropic - Building effective agents, What are agents? (19. 
 
 Podrobný návod: [ChatGPT a AI Agenti](ChatGPT_Agenti.md#-čo-je-ai-agent).
 
+## 🔁 Princíp Agentickej Slučky (Agent Loop)
+
+LLM vyhodnotí stav úlohy, zvolí ďalší povolený krok, použije nástroj a spracuje výsledok alebo chybu. Spätnú väzbu zohľadní pri ďalšom rozhodnutí. Cyklus sa opakuje, kým agent nedosiahne cieľ alebo nenarazí na požiadavku schválenia či limit.
+
+**Statický diagram**
+
+![Princíp Agentickej Slučky: cieľ, rozhodnutie LLM, použitie nástroja a spätná väzba s vetvami ukončenia](ai_obrazky/agenti/agent-loop.svg)
+
+**Interaktívny diagram (Mermaid)**
+
+```mermaid
+flowchart TD
+    G["Cieľ a zadanie"] --> L["LLM"]
+    L --> D{"Stav úlohy"}
+    D -->|Splnená| R["Odovzdaj výsledok"]
+    D -->|Limit alebo súhlas| P["Pozastav"]
+    D -->|Povolený krok| T["Použi nástroj"]
+    T --> F["Výsledok / chyba"]
+    F -->|Spätná väzba| L
+```
+
+Podrobnosti a zdroje: [Princíp Agentickej Slučky](ChatGPT_Agenti.md#-princíp-agentickej-slučky-agent-loop).
+
 ## 🔀 Základný pracovný postup
 
 ```text
