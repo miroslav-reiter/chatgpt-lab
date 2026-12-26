@@ -2,7 +2,7 @@
 
 Codex je nástroj OpenAI na prácu so softvérom pomocou AI agenta. Pomáha používateľom vytvárať prototypy, upravovať existujúce projekty, reprodukovať chyby, testovať zmeny, pracovať s Gitom a pripravovať výsledky na kontrolu človekom. Tento praktický materiál je určený pre každého, kto sa chce naučiť zadať agentovi kvalitnú softvérovú úlohu, nie iba skopírovať náhodný kód.
 
-Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovných prostredí a oprávnení, desať cvičných projektov s kopírovateľnými promptmi, postup testovania a kontrolu pred nasadením. Snímky pochádzajú z dodaných výučbových podkladov; interné názvy a identifikačné údaje sú zakryté. Rozhranie, modely a dostupnosť funkcií sa môžu líšiť podľa jazyka, predplatného, platformy a nastavenia pracovného priestoru.
+Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovných prostredí a oprávnení, dvadsať cvičných projektov (desať osobných a desať pracovných) s kopírovateľnými promptmi, postup testovania a kontrolu pred nasadením. Snímky pochádzajú z dodaných výučbových podkladov; interné názvy a identifikačné údaje sú zakryté. Rozhranie, modely a dostupnosť funkcií sa môžu líšiť podľa jazyka, predplatného, platformy a nastavenia pracovného priestoru.
 
 > **Dôležité:** Všetky cvičenia vykonávajte v samostatných lokálnych testovacích priečinkoch s fiktívnymi údajmi. Nepotrebujete produkčné API kľúče, databázy ani verejné nasadenie. Úspešne vygenerovaný prototyp nie je automaticky bezpečný či pripravený na prevádzku.
 
@@ -17,7 +17,9 @@ Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovnýc
 7. [Používateľské rozhranie a prvé spustenie](#-používateľské-rozhranie-a-prvé-spustenie)
 8. [Pracovné nastavenia](#%EF%B8%8F-pracovné-nastavenia)
 9. [Ako napísať kvalitný dopyt?](#%EF%B8%8F-ako-napísať-kvalitný-dopyt)
-10. [Desať praktických projektov](#-desať-praktických-projektov)
+10. [Dvadsať praktických projektov](#-dvadsať-praktických-projektov)
+    - [Osobné projekty](#-osobné-projekty)
+    - [Firemné a pracovné projekty](#-firemné-a-pracovné-projekty)
 11. [Pokyny v AGENTS.md](#-pokyny-v-agentsmd)
 12. [Git, vetvy a pracovné stromy](#-git-vetvy-a-pracovné-stromy)
 13. [Plánovanie, ladenie a revízia](#-plánovanie-ladenie-a-revízia)
@@ -293,11 +295,13 @@ Kontrola: vykonaj relevantné povolené testy pre [scenáre].
 Uveď skutočný výsledok, chybné či neoverené kontroly a riziká.
 ```
 
-## 🧩 Desať Praktických Projektov
+## 🧩 Dvadsať Praktických Projektov
 
-Vytvorte pre každý projekt samostatný cvičný priečinok. Pri každom dopyte sú uvedené fiktívne vstupy, očakávaný výstup a akceptačná kontrola. Žiadny projekt nevyžaduje externý účet, tajný kľúč ani produkčné nasadenie.
+Vytvorte pre každý projekt samostatný cvičný priečinok. Vyberte si desať osobných alebo desať firemných a pracovných príkladov, prípadne si vyskúšajte všetkých dvadsať. Každý dopyt obsahuje fiktívne vstupy, požadovaný výstup a akceptačný test. Používajte výhradne lokálne testovacie dáta; žiadny projekt nevyžaduje externý účet, tajný kľúč ani produkčné nasadenie.
 
-### 🗂️ 1. Osobný TODO Zoznam
+### 🏠 Osobné Projekty
+
+#### 🗂️ 1. Osobný TODO Zoznam
 
 Vhodné pre prvé učenie HTML, CSS a JavaScriptu. Používateľ má lokálny zoznam, na ktorom si vyskúša vkladanie, zmenu stavu aj odstránenie položky.
 
@@ -313,7 +317,7 @@ Vytvor v samostatnom cvičnom priečinku lokálnu aplikáciu Zoznam úloh v HTML
 
 **Akceptačný test:** Pridanie dvoch úloh zobrazí dve položky; dokončenie jednej ponechá jednu otvorenú; odstránenie druhej ju vymaže iba zo zoznamu; medzery sa odmietnu.
 
-### 💶 2. Rozpočet a Výdavky z CSV
+#### 💶 2. Osobný Rozpočet a Výdavky z CSV
 
 Precvičuje načítavanie údajov, výpočet a validáciu. Dobre sa hodí pre administratívu a osobné vzdelávanie.
 
@@ -324,12 +328,12 @@ Precvičuje načítavanie údajov, výpočet a validáciu. Dobre sa hodí pre ad
 **Prompt:**
 
 ```text
-Vytvor Python skript spracúvajúci testovací CSV so stĺpcami kategoria a suma. Vypíš výdavky podľa kategórie a celkový súčet. Použi fiktívne údaje: Potraviny 20, Doprava 10, Potraviny 15. Neplatné alebo chýbajúce sumy oznám s číslom riadka, nepovažuj ich za nulu a zdrojový súbor nemeň. Použi štandardnú knižnicu a pridaj automatizovaný test. Výsledok over podľa očakávania Potraviny 35, Doprava 10, spolu 45 EUR.
+Vytvor Python skript spracúvajúci testovací CSV so stĺpcami kategoria a suma. Vypíš výdavky podľa kategórie a celkový súčet. Použi fiktívne údaje: Potraviny 20, Doprava 10, Potraviny 15. Neplatné alebo chýbajúce sumy oznám s číslom riadka, nepovažuj ich za nulu a zdrojový súbor nemen. Použi štandardnú knižnicu a pridaj automatizovaný test. Výsledok over podľa očakávania Potraviny 35, Doprava 10, spolu 45 EUR.
 ```
 
 **Akceptačný test:** Potraviny 35 €, Doprava 10 €, spolu 45 €. Riadok s hodnotou abc vyvolá zrozumiteľné upozornenie; neoverený súčet nesmie byť označený za úplný.
 
-### 🧮 3. Kalkulačka s Validáciou
+#### 🧮 3. Kalkulačka s Validáciou
 
 Ukážka výpočtovej aplikácie, v ktorej nestačí pekné rozhranie. Treba ošetriť nesprávny vstup.
 
@@ -345,23 +349,23 @@ Vytvor jednoduchú lokálnu kalkulačku v HTML, CSS a JavaScripte pre sčítanie
 
 **Akceptačný test:** 12 ÷ 3 dá 4, 2 + 3 dá 5, neplatný vstup a delenie nulou sa odmietnu bez pádu programu.
 
-### 📝 4. Generátor Markdown Zápisu a README
+#### 📝 4. Generátor Markdown Poznámok
 
-Automatizuje tvorbu jednoduchých zápisov, návodov a projektovej dokumentácie.
+Automatizuje tvorbu osobných poznámok a jednoduchých zápisov v Markdown formáte.
 
-**Vstup:** Názov: Týždenná porada; poznámka: Skontrolovať návrh; úloha: Pripraviť podklady.
+**Vstup:** Názov: Víkendové poznámky; poznámka: Prečítať kapitolu; úloha: Pripraviť pomôcky.
 
 **Výstup:** Skript alebo lokálna webová aplikácia vytvárajúca Markdown, s ukážkovým súborom.
 
 **Prompt:**
 
 ```text
-Vytvor lokálny generátor Markdown zápisu zo zadaného názvu, poznámok a úloh. Pridaj H1, sekciu Poznámky a kontrolný zoznam úloh vo formáte - [ ]. Umožni zobraziť náhľad a uložiť výstup ako nový súbor bez prepisovania existujúcich dokumentov. Používaj fiktívne vstupy, žiadne externé služby. Pridaj ukážku a test: názov Týždenná porada sa zobrazí ako H1 a úloha Pripraviť podklady ako checkbox.
+Vytvor lokálny generátor Markdown poznámok zo zadaného názvu, poznámok a úloh. Pridaj H1, sekciu Poznámky a kontrolný zoznam úloh vo formáte - [ ]. Umožni zobraziť náhľad a uložiť výstup ako nový súbor bez prepisovania existujúcich dokumentov. Používaj fiktívne vstupy, žiadne externé služby. Pridaj ukážku a test: názov Víkendové poznámky sa zobrazí ako H1 a úloha Pripraviť pomôcky ako checkbox.
 ```
 
 **Akceptačný test:** Vygenerovaný dokument má jeden H1, poznámku a kontrolný zoznam. Prázdny názov sa odmietne; existujúci súbor sa bez súhlasu neprepíše.
 
-### 🎓 5. Kvíz s Vyhodnotením z Fiktívnych Otázok
+#### 🎓 5. Osobný Kvíz z Fiktívnych Otázok
 
 Precvičuje stav aplikácie, rozhodovanie a vyhodnotenie odpovedí.
 
@@ -377,23 +381,7 @@ Vytvor jednoduchý lokálny kvíz v HTML, CSS a JavaScripte s piatimi vlastnými
 
 **Akceptačný test:** Výsledky 5/5 = 100 %, 0/5 = 0 % a 2/5 = 40 %; nový pokus obnoví stav bez prepisu fiktívnych otázok.
 
-### 📊 6. Dashboard Fiktívnych Predajov z CSV
-
-Praktický základ analýzy dát a vizualizácie, v ktorom musia súhlasiť súčty aj graf.
-
-**Vstup:** CSV: kategória,tržba; Kurzy,100; Knihy,50.
-
-**Výstup:** Lokálny dashboard, vzorové dáta, súčty podľa kategórie a jednoduché grafy.
-
-**Prompt:**
-
-```text
-Vytvor lokálny dashboard fiktívnych predajov z CSV so stĺpcami kategoria a trzba. Zobraz celkovú tržbu, súčty kategórií a jednoduchý stĺpcový graf s číslami. Použi testovacie dáta Kurzy 100 a Knihy 50 EUR. Nepoužívaj externé služby ani skutočné zákaznícke údaje. Kontroluj neplatné čísla, graf aj tabuľka musia používať rovnaké dáta. Otestuj celkový súčet 150 a jednotlivé hodnoty 100 a 50.
-```
-
-**Akceptačný test:** Tabuľka ukazuje 100 a 50, graf má dva správne stĺpce, celková tržba je 150 €. Chybný riadok je viditeľne označený.
-
-### 📚 7. Katalóg Kníh a Kurzov s Vyhľadávaním
+#### 📚 6. Katalóg Kníh s Vyhľadávaním
 
 Jednoduchý základ katalógovej aplikácie so zoznamom údajov a filtrovaním.
 
@@ -404,12 +392,12 @@ Jednoduchý základ katalógovej aplikácie so zoznamom údajov a filtrovaním.
 **Prompt:**
 
 ```text
-Vytvor lokálny katalóg kníh a kurzov v HTML, CSS a JavaScripte. Použi iba fiktívne názvy Úvod do HTML, Praktický Python a Základy Git. Pridaj vyhľadávanie podľa názvu bez rozlišovania veľkých a malých písmen a stav Žiadne výsledky. Neprepájaj aplikáciu s databázou ani externou službou. Otestuj hľadanie PYTHON, neexistujúci názov a vymazanie filtra.
+Vytvor lokálny katalóg kníh v HTML, CSS a JavaScripte. Použi iba fiktívne názvy Úvod do HTML, Praktický Python a Základy Git. Pridaj vyhľadávanie podľa názvu bez rozlišovania veľkých a malých písmen a stav Žiadne výsledky. Neprepájaj aplikáciu s databázou ani externou službou. Otestuj hľadanie PYTHON, neexistujúci názov a vymazanie filtra.
 ```
 
 **Akceptačný test:** PYTHON vráti jednu položku; neexistujúci názov vráti 0 výsledkov a zrozumiteľnú správu; prázdne hľadanie zobrazí všetky tri.
 
-### 📅 8. Plánovač Štúdia
+#### 📅 7. Plánovač Štúdia
 
 Praktická pomôcka na rozdelenie štúdia podľa dní a kontrolu časového rozpočtu.
 
@@ -425,7 +413,7 @@ Vytvor lokálny plánovač štúdia podľa dní. Zadávajú sa fiktívne názvy 
 
 **Akceptačný test:** Pondelok 60 min, utorok 45 min, záporný čas sa odmietne.
 
-### 🧹 9. Lokálny Organizátor Súborov v Režime Náhľadu
+#### 🧹 8. Lokálny Organizátor Súborov v Režime Náhľadu
 
 Ukážka užitočnej automatizácie s bezpečným režimom náhľadu. Bez presúvania, premenovania a mazania.
 
@@ -441,7 +429,57 @@ Vytvor lokálny Python skript na bezpečný náhľad usporiadania súborov podľ
 
 **Akceptačný test:** Vypíše tri navrhované kategórie a názvy; obsah, umiestnenie a počet pôvodných súborov po teste ostanú úplne rovnaké.
 
-### 🛠️ 10. Validátor CSV a Testovacích Dát
+#### 🥗 9. Plánovač Jedál a Nákupného Zoznamu
+
+Pomáha precvičiť opakované položky, sčítanie množstiev a plánovanie v čase. Ide len o organizáciu fiktívnych jedál, nie o výživové odporúčanie.
+
+**Vstup:** Jedlo A: 2 vajcia, 1 paradajka; jedlo B: 2 vajcia, 1 paprika.
+
+**Výstup:** Lokálny plán jedál podľa dní a zoskupený nákupný zoznam s jednotkami.
+
+**Prompt:**
+
+```text
+Vytvor jednoduchý lokálny plánovač jedál v HTML, CSS a JavaScripte. Použi dva fiktívne recepty: jedlo A obsahuje 2 vajcia a 1 paradajku, jedlo B obsahuje 2 vajcia a 1 papriku. Pridaj možnosť plánovať jedlá podľa dňa a automaticky zoskupiť nákupný zoznam podľa rovnakej suroviny a rovnakej jednotky. Odmietni neplatné množstvá. Nepripájaj obchod, nič neobjednávaj a nepoužívaj osobné zdravotné údaje. Vykonaj test s očakávanými 4 vajcami, 1 paradajkou a 1 paprikou.
+```
+
+**Akceptačný test:** Obe jedlá sú v pláne; nákupný zoznam správne ukáže 4 vajcia a po jednej paradajke a paprike. Rôzne jednotky sa nesčítajú bez prevodu. Žiadna externá objednávka.
+
+#### 🏃 10. Denník Osobných Návykov a Aktivít
+
+Praktické cvičenie z práce s dátumom, kategóriou a súhrnom jednoduchých záznamov. Nepotrebuje zdravotné údaje.
+
+**Vstup:** Vzorový deň: čítanie 15 min, prechádzka 20 min.
+
+**Výstup:** Lokálny denník, súhrn minút za deň a stručný návod.
+
+**Prompt:**
+
+```text
+Vytvor lokálny denník osobných návykov v HTML, CSS a JavaScripte. Zadáva sa dátum, názov aktivity a kladný počet minút. Zobraz záznamy, súčet podľa dňa a podľa aktivity. Použi fiktívny deň s čítaním 15 min a prechádzkou 20 min. Odmietni prázdny názov, záporné minúty a dátum v neplatnom formáte. Nepoužívaj externé služby ani údaje o zdravotnom stave. Otestuj, že denný súčet je 35 minút.
+```
+
+**Akceptačný test:** Denný súčet je 35 min, záporný a nečíselný čas sa odmietnu, záznamy nie sú posielané mimo lokálneho projektu.
+
+### 🏢 Firemné a Pracovné Projekty
+
+#### 📊 1. Dashboard Fiktívnych Predajov z CSV
+
+Praktický základ analýzy dát a vizualizácie, v ktorom musia súhlasiť súčty aj graf.
+
+**Vstup:** CSV: kategória,tržba; Kurzy,100; Knihy,50.
+
+**Výstup:** Lokálny dashboard, vzorové dáta, súčty podľa kategórie a jednoduché grafy.
+
+**Prompt:**
+
+```text
+Vytvor lokálny dashboard fiktívnych predajov z CSV so stĺpcami kategoria a trzba. Zobraz celkovú tržbu, súčty kategórií a jednoduchý stĺpcový graf s číslami. Použi testovacie dáta Kurzy 100 a Knihy 50 EUR. Nepoužívaj externé služby ani skutočné zákaznícke údaje. Kontroluj neplatné čísla, graf aj tabuľka musia používať rovnaké dáta. Otestuj celkový súčet 150 a jednotlivé hodnoty 100 a 50.
+```
+
+**Akceptačný test:** Tabuľka ukazuje 100 a 50, graf má dva správne stĺpce, celková tržba je 150 €. Chybný riadok je viditeľne označený.
+
+#### 🛠️ 2. Validátor CSV a Testovacích Dát
 
 Precvičuje overenie vstupných údajov ešte pred ich spracovaním v ďalšom systéme.
 
@@ -456,6 +494,134 @@ Vytvor Python validátor testovacieho CSV so stĺpcami nazov a suma. Over hlavi�
 ```
 
 **Akceptačný test:** Jeden platný dátový riadok a dva chybné; samostatný report uvedie dôvody a zdrojový CSV ostane nezmenený.
+
+#### 📦 3. Evidencia Zásob Malého Podniku
+
+Modelová skladová evidencia na precvičenie stavov a validácie transakcií.
+
+**Vstup:** Fiktívny produkt A, počiatočná zásoba 10 ks, výdaj 3 ks.
+
+**Výstup:** Lokálny skladový prehľad s ID položiek, príjmami, výdajmi a aktuálnym stavom.
+
+**Prompt:**
+
+```text
+Vytvor lokálny prototyp evidencie zásob v HTML, CSS a JavaScripte. Každá fiktívna položka má ID, názov a počet kusov. Umožni simulovať príjem a výdaj so záznamom typu pohybu, množstva a dátumu. Nedovoľ zápornú zásobu, nepripájaj reálny skladový systém ani databázu a nevykonávaj skutočné objednávky. Otestuj produkt A s počiatočným stavom 10 ks, výdajom 3 ks a pokusom o výdaj ďalších 8 ks.
+```
+
+**Akceptačný test:** Po výdaji 3 ks ostane 7 ks; ďalší výdaj 8 ks sa odmietne a stav sa nemení. Nedochádza k žiadnej produkčnej zmene.
+
+#### 🧾 4. Generátor Cenových Ponúk
+
+Precvičí formuláre, výpočty a tvorbu návrhu dokumentu, nie fakturáciu či skutočný obchodný záväzok.
+
+**Vstup:** Fiktívna položka A: 2 kusy po 30 €; položka B: 1 kus po 10 €.
+
+**Výstup:** Lokálny náhľad nezáväznej cenovej ponuky so súčtom a explicitným označením VZOR.
+
+**Prompt:**
+
+```text
+Vytvor lokálny generátor vzorovej cenovej ponuky. Zadaj názvy fiktívnych položiek, množstvo a jednotkovú cenu, vypočítaj medzisúčty a celkovú sumu v EUR. Použi 2 × 30 EUR a 1 × 10 EUR. Všetky výstupy označ VZOR - NEZÁVÄZNÉ, vyhni sa skutočným klientskym údajom, nepoužívaj reálne daňové sadzby bez podkladov. Umožni iba lokálny náhľad alebo uloženie nového dokumentu, nič neodosielaj. Otestuj celkový súčet 70 EUR a odmietnutie záporného množstva.
+```
+
+**Akceptačný test:** Celková suma je 70 €, výstup viditeľne označený VZOR - NEZÁVÄZNÉ; neexistuje odoslanie ani vytvorenie skutočnej objednávky.
+
+#### 📥 5. Triedič Dopytov Zákazníkov
+
+Tréning organizácie zákazníckych správ bez prístupu k e-mailovým schránkam alebo skutočným klientom.
+
+**Vstup:** Tri fiktívne správy: „Chcem informácie o kurze“, „Nefunguje mi testovací prístup“, „Potrebujem pomôcť“.
+
+**Výstup:** Lokálny prehľad kategórií, vysvetlených priorít a položiek na ručnú kontrolu.
+
+**Prompt:**
+
+```text
+Vytvor lokálny triedič fiktívnych dopytov zákazníkov v Pythone alebo HTML/JS. Použi len pripravený testovací zoznam: informácie o kurze, problém s testovacím prístupom, nejasná prosba. Navrhni transparentné pravidlá kategorizácie Obchod, Podpora a Na kontrolu a prioritu s dôvodom. Ak chýba kontext, položku označ Na kontrolu. Nepoužívaj kontaktné údaje ani reálne schránky, nič neposielaj zákazníkom. Pridaj test na všetky tri kategórie.
+```
+
+**Akceptačný test:** Prvý dopyt je Obchod, druhý Podpora a nejasný dopyt Na kontrolu; dôvod audítovateľný, žiadne odoslanie.
+
+#### 📑 6. Interná Evidencia Úloh a Tiketov
+
+Modeluje jednoduchý pracovný postup so životným cyklom interných úloh.
+
+**Vstup:** Tiket T-001 Nový, T-002 Rozpracovaný, T-003 Uzatvorený.
+
+**Výstup:** Lokálny zoznam, prechod stavu, filtrovanie, počet otvorených úloh.
+
+**Prompt:**
+
+```text
+Vytvor lokálnu evidenciu fiktívnych interných tiketov v HTML, CSS a JavaScripte. Každý tiket má ID, názov, prioritu a stav Nový, Rozpracovaný alebo Uzatvorený. Umožni zobraziť detail, zmeniť stav a filtrovať otvorené položky; neodstraňuj históriu a zabráň duplicitným ID. Použi fiktívne T-001, T-002, T-003. Nepripájaj Jira, Asanu ani skutočný firemný systém. Otestuj, že uzatvorený tiket sa nezobrazí medzi otvorenými.
+```
+
+**Akceptačný test:** Pri prvom filtri sú dve otvorené položky; po uzatvorení T-002 ostane jedna otvorená. Duplicitné ID sa odmietne.
+
+#### 🕒 7. Evidencia Pracovného Času a Súhrny
+
+Cvičí časové výpočty, zoskupenie a kontrolu vstupov bez skutočných mzdových údajov.
+
+**Vstup:** Fiktívny projekt P1: 90 min; projekt P2: 30 min v rovnaký deň.
+
+**Výstup:** Lokálne časové záznamy, súhrn minút a hodín podľa dňa a projektu.
+
+**Prompt:**
+
+```text
+Vytvor lokálnu evidenciu fiktívneho pracovného času. Záznam obsahuje dátum, anonymné ID pracovníka, projekt a počet kladných minút. Zobraz denné súčty a súčty podľa projektu, uveď minúty aj hodiny. Odmietni neplatné čísla, neplatný dátum a záporný čas. Použi fiktívne projekty P1 90 min a P2 30 min. Nenačítavaj reálne zamestnanecké údaje, nepripájaj mzdový systém. Otestuj súčet 120 min = 2 h.
+```
+
+**Akceptačný test:** Súčet je 120 min (2 h); rozdelenie P1 90, P2 30; záporný čas sa odmietne. Žiadna mzdová alebo personálna akcia.
+
+#### 📈 8. Generátor Týždenného Reportu z Fiktívneho CSV
+
+Automatizuje súhrn za konkrétne časové obdobie, prehľad trendov a dokumentáciu zdrojov.
+
+**Vstup:** CSV: datum,kategoria,pocet; 2026-01-05,A,25; 2026-01-07,B,15; 2026-01-12,A,10.
+
+**Výstup:** Lokálny Markdown alebo HTML report za zadaný týždeň, súčty, kategórie a zdrojové súbory.
+
+**Prompt:**
+
+```text
+Vytvor Python skript, ktorý z fiktívneho CSV s dátumom, kategóriou a počtom vytvorí týždenný report. Interval zadaj od 5. 1. 2026 do 11. 1. 2026 vrátane. Vstupy: kategória A 25, B 15 a ďalší riadok mimo intervalu A 10. Uveď súčty podľa kategórie, celkový súčet, obdobie, počet spracovaných riadkov a názov zdrojového súboru. Neplatný riadok označ; originál nemeň, vygeneruj iba lokálny report. Otestuj, že výsledný súčet je 40 a riadok z 12. 1. je vylúčený.
+```
+
+**Akceptačný test:** V reportovanom týždni je súčet 40, kategórie A 25 a B 15; riadok z 12. 1. nie je zahrnutý. Report identifikuje zdroj a obdobie.
+
+#### 🗃️ 9. Vyhľadávateľná Interná Znalostná Báza a FAQ
+
+Modelový interný znalostný systém, ktorý spája vyhľadávanie s kontrolovateľným zdrojom.
+
+**Vstup:** Fiktívne FAQ: Registrácia - cez formulár; Testovacie materiály - v sekcii Podklady; Podpora - cez testovací kontakt.
+
+**Výstup:** Lokálna vyhľadávateľná stránka FAQ s názvom otázky, odpoveďou, zdrojom a stavom nenájdené.
+
+**Prompt:**
+
+```text
+Vytvor lokálnu internú znalostnú bázu FAQ v HTML, CSS a JavaScripte z troch fiktívnych záznamov: registrácia cez vzorový formulár, materiály v sekcii Podklady, podpora cez testovací kontakt. Pridaj vyhľadávanie podľa názvu alebo kľúčových slov a zobrazenie ID zdroja každého výsledku. Ak relevantná odpoveď nie je v podkladoch, zobraz Nenájdené a nevytváraj falošnú odpoveď. Nepoužívaj skutočné interné dokumenty, používateľské účty ani externé služby. Otestuj vyhľadanie registrácie, neznámeho pojmu a prázdneho vstupu.
+```
+
+**Akceptačný test:** Registrácia zobrazí správnu fiktívnu odpoveď a ID; neznáma otázka vráti Nenájdené; prázdne zadanie zobrazí zoznam.
+
+#### ✅ 10. Kontrola Kvality Exportu a Report Chýb
+
+Na rozdiel od všeobecného validátora CSV kontroluje okrem formátu konkrétne obchodné pravidlá a konzistentnosť údajov vo výstupe.
+
+**Vstup:** Fiktívny export: ID O-1, množstvo 2, cena 10, suma 20; O-1, 1, 15, 15; O-2, 2, 5, 15.
+
+**Výstup:** Samostatný lokálny report chýb s typom pravidla, ID, riadkom, očakávanou a skutočnou hodnotou.
+
+**Prompt:**
+
+```text
+Vytvor lokálny kontrolný skript pre fiktívny export obchodných položiek CSV so stĺpcami id_objednavky, mnozstvo, cena, suma. Po štrukturálnej validácii over obchodné pravidlá: jedinečnosť ID v tomto vzorovom formáte, kladné množstvo a suma = množstvo × jednotková cena. Použi O-1,2,10,20; O-1,1,15,15; O-2,2,5,15. Vytvor samostatný report s typom porušenia, riadkom, očakávanou a skutočnou hodnotou. Originál neupravuj a nepripájaj produkčné systémy. Otestuj duplicitu O-1 a nesúlad O-2.
+```
+
+**Akceptačný test:** Report označí opakované ID O-1 a nesúlad O-2, kde je očakávaná suma 10 a skutočná 15; počet a obsah originálnych riadkov zostanú rovnaké.
 
 ## 📋 Pokyny v AGENTS.md
 
@@ -525,7 +691,7 @@ Pred jeho vytvorením skontrolujte existenciu vetvy, dostupnosť cieľového pri
 
 ## 🔧 Plánovanie, Ladenie a Revízia
 
-Nasledujúce dopyty sú doplnkové pracovné postupy nad už vytvorenými cvičnými projektmi. Nejde o ďalšie projekty; využite ich na prehĺbenie príslušných desiatich cvičení.
+Nasledujúce dopyty sú doplnkové pracovné postupy nad už vytvorenými cvičnými projektmi. Nejde o ďalšie projekty; využite ich na prehĺbenie príslušných dvadsiatich cvičení.
 
 ### Plán Pred Väčšou Zmenou
 
