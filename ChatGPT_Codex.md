@@ -2,7 +2,7 @@
 
 Codex je nástroj OpenAI na prácu so softvérom pomocou AI agenta. Pomáha používateľom vytvárať prototypy, upravovať existujúce projekty, reprodukovať chyby, testovať zmeny, pracovať s Gitom a pripravovať výsledky na kontrolu človekom. Tento praktický materiál je určený pre každého, kto sa chce naučiť zadať agentovi kvalitnú softvérovú úlohu, nie iba skopírovať náhodný kód.
 
-Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovných prostredí a oprávnení, dvadsať cvičných projektov (desať osobných a desať pracovných) s kopírovateľnými promptmi, postup testovania a kontrolu pred nasadením. Snímky pochádzajú z dodaných výučbových podkladov; interné názvy a identifikačné údaje sú zakryté. Rozhranie, modely a dostupnosť funkcií sa môžu líšiť podľa jazyka, predplatného, platformy a nastavenia pracovného priestoru.
+Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovných prostredí a oprávnení, dvadsať cvičných projektov (desať osobných a desať pracovných) s kopírovateľnými promptmi, postup testovania a kontrolu pred nasadením. Snímky pochádzajú z dodaných výučbových podkladov. Vlastné názvy projektov sa zobrazujú tam, kde to dovoľuje ochrana údajov; citlivé oblasti zostávajú chránené. Rozhranie, modely a dostupnosť funkcií sa môžu líšiť podľa jazyka, predplatného, platformy a nastavenia pracovného priestoru.
 
 > **Dôležité:** Všetky cvičenia vykonávajte v samostatných lokálnych testovacích priečinkoch s fiktívnymi údajmi. Nepotrebujete produkčné API kľúče, databázy ani verejné nasadenie. Úspešne vygenerovaný prototyp nie je automaticky bezpečný či pripravený na prevádzku.
 
@@ -65,10 +65,10 @@ Pri prvom použití Codexu si najprv vyberte jednoduchý, samostatný projekt a 
 | ---: | --- | --- |
 | 1 | 🔑 Prihlásenie | Prihláste sa do ChatGPT a v podporovanej aplikácii vyberte **Codex**; môžete využiť aj podporovaný CLI alebo IDE klient podľa oficiálneho návodu |
 | 2 | 💻 Výber prostredia | Pri práci na vlastnom počítači zvoľte lokálny projekt alebo pracovný adresár v IDE/CLI. Pri cloudovej práci zvoľte dostupné vzdialené prostredie a výhradne schválený repozitár GitHub, ak ho úloha potrebuje |
-| 3 | 📁 Príprava projektu | Vytvorte malý nový projekt alebo pracujte s kópiou, novou Git vetvou či pracovným stromom. Overte potrebné závislosti a zachovajte pôvodné súbory |
-| 4 | 🔐 Nastavenie oprávnení | Overte pracovný adresár, minimálne potrebné prístupy, schvaľovania akcií a hranice sandboxu (izolovaného pracovného prostredia). Nepovoľujte širší prístup k osobným alebo produkčným údajom a nevkladajte tajomstvá |
-| 5 | 🎯 Prvý dopyt | Formulujte konkrétny cieľ, potrebný kontext, vstupy, požadovaný výstup a obmedzenia. Pri rozsiahlejšej úlohe si najprv vyžiadajte plán |
-| 6 | 🛠️ Vykonanie po krokoch | Realizujte menšie zmeny postupne, priebežne kontrolujte výstup, príkazy, dotknuté súbory a Git diff |
+| 3 | 📁 Výber projektu | Zvoľte alebo vytvorte konkrétny pracovný priečinok či schválený repozitár. Pri existujúcom projekte podľa potreby pripravte novú Git vetvu alebo worktree. Overte závislosti a zachovajte pôvodné súbory |
+| 4 | 🔐 Nastavenie oprávnení | Overte pracovný adresár, limity zápisu, potrebné schvaľovania a hranice sandboxu (izolovaného pracovného prostredia). Zvoľte dostupný model a základné nastavenia podľa úlohy. Nepovoľujte úplný prístup bez dôvodu, nevkladajte tajomstvá ani produkčné údaje |
+| 5 | 🎯 Prvý dopyt GCSE | Zadajte konkrétny viacriadkový dopyt: Goal (cieľ), Context (kontext), Source (zdroje), Expectation (očakávanie). Doplňte technické požiadavky, hranice, bezpečnosť a kontrolu. Pri rozsiahlejšej úlohe si najprv vyžiadajte plán |
+| 6 | 🛠️ Sledovanie zmien | Sledujte plán a vykonávanie menších zmien, kontrolujte dotknuté súbory, Git diff, funkcie a relevantné testy. Neschvaľujte príkazy alebo zmeny naslepo; pri nejasnostiach zastavte príslušný krok |
 | 7 | ✅ Overenie a iterácia | Spustite alebo prezrite výsledok, overte funkčnosť a napravte konkrétne zistenia. Commit vykonajte až po kontrole, nie automaticky bez overenia zmien |
 
 **Statická schéma prvých krokov**
@@ -82,9 +82,9 @@ flowchart TB
     A["🔑 1. Prihlásenie"]
     A --> L["💻 2. Lokálne"]
     A --> C["☁️ 2. Cloud"]
-    L --> P["📁 3. Projekt<br/>🔐 4. Prístupy<br/>🎯 5. Dopyt"]
+    L --> P["📁 3. Projekt / Git<br/>🔐 4. Prístupy<br/>🎯 5. GCSE dopyt"]
     C --> P
-    P --> I["🛠️ 6. Vykonanie"]
+    P --> I["🛠️ 6. Plán a diff"]
     I --> V["✅ 7. Kontrola"]
     V -->|V poriadku| R["✅ Commit"]
     V -->|Chyba| F["🔁 Oprava"]
@@ -105,11 +105,27 @@ Cloudová úloha má vlastné pracovné prostredie; lokálne súbory sa v nej au
 ### Prvý Konkrétny Dopyt do Codexu
 
 ```text
-Vytvor v samostatnom lokálnom priečinku jednoduchý prehľad osobných
-úloh v HTML, CSS a JavaScripte. Umožni zadávať priority a termíny,
-filtrovať podľa stavu a ukladať údaje v prehliadači.
-Pridaj návod na spustenie, skontroluj funkčnosť a zhrň zmenené súbory.
-Nepoužívaj externé služby ani produkčné dáta.
+G - Goal (Cieľ)
+Vytvor osobnú aplikáciu TODO v HTML, CSS a JavaScripte.
+
+C - Context (Kontext)
+Spravujem osobné povinnosti, termíny a opakované činnosti. Potrebujem súkromné rozhranie pre jedného používateľa.
+
+S - Source (Zdroje)
+Vytvor samostatný lokálny projekt s index.html, style.css a app.js, bez servera. Vzorový tasks.json s položkami id, title, description, category, priority, dueDate, status, createdAt, completedAt vytvor len vtedy, ak chýba.
+
+E - Expectation (Očakávanie)
+Funkčná lokálna aplikácia s prehľadom úloh, zachovaním údajov a návodom na používanie.
+
+Technické požiadavky a postup
+Vytvor úvodný prehľad a editovateľný zoznam. Oddel prezentáciu, dátový model a ukladanie localStorage; export/import JSON musí umožniť obnoviť údaje po výmene prehliadača. Pred odstránením úlohy vyžiadaj potvrdenie.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over obnovu po znovunačítaní, kombináciu filtrov, správnu interpretáciu dátumu a chybové správanie pri poškodenom JSON. Neuvádzaj úspech bez vykonanej kontroly.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Očakávaný výstup:** nová lokálna aplikácia, príslušné zdrojové súbory, návod na spustenie a prehľad vykonaných kontrol. Pri ďalšom dopyte zadajte jednu konkrétnu zmenu, napríklad zlepšenie filtrovania alebo mobilného zobrazenia, a zachovajte už fungujúce časti.
@@ -129,7 +145,7 @@ V širšom súčasnom jazykovom význame môže pojem označovať aj používani
 | Kritérium | Vibe Coding v pôvodnom zmysle | Riadený vývoj s AI |
 | --- | --- | --- |
 | Hlavný cieľ | Rýchly experiment a overenie nápadu | Funkčný, udržiavateľný a kontrolovaný produkt |
-| Kontrola kódu | Obmedzená, hlavne pozorovanie správania | Priebežná revízia zmien, porozumenie architektúre |
+| 🔍 Kontrola kódu | Obmedzená, hlavne pozorovanie správania | Priebežná revízia zmien, porozumenie architektúre |
 | Testovanie | Často ad hoc | Definované akceptačné, regresné a bezpečnostné testy |
 | Práca s dátami | Fiktívne alebo neprodukčné údaje | Schválené zdroje, pravidlá súkromia a prístupov |
 | Nasadenie | Prototyp bez produkčných záväzkov | Schvaľovanie, staging, monitoring, návrat k predošlej verzii |
@@ -143,7 +159,7 @@ V širšom súčasnom jazykovom význame môže pojem označovať aj používani
 | ChatGPT Codex | Zadávanie úloh, sledovanie priebehu, práca s projektom a revízia výsledku | Podporovaný lokálny alebo vzdialený počítač |
 | Codex CLI | Práca z terminálu priamo v správnom priečinku | Lokálny projekt s povolenými nástrojmi |
 | IDE rozšírenie | Úprava kódu v kontexte otvoreného projektu | Podporovaný editor |
-| Codex Cloud | Delegovanie úloh do pripraveného vzdialeného prostredia | Vybrané repozitáre a závislosti |
+| ☁️ Codex Cloud | Delegovanie úloh do pripraveného vzdialeného prostredia | Vybrané repozitáre a závislosti |
 
 Dostupnosť rozhraní závisí od aktuálnej verzie aplikácie, účtu a organizácie. Nespoliehajte sa na pevné limity či konkrétny názov modelu zo snímky; overte aktuálne možnosti v [oficiálnom návode](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan).
 
@@ -206,7 +222,7 @@ V dodanom slovenskom rozhraní slúži ponuka vľavo hore na výber ChatGPT aleb
 
 ### Výber Projektu
 
-![Ponuka Vyber projekt, Nový projekt a Pracovať mimo projektu; názvy projektov anonymizované](ai_obrazky/codex/screen-03.png)
+![Ponuka Vyber projekt, Nový projekt a Pracovať mimo projektu](ai_obrazky/codex/screen-03.png)
 
 Vyberte správny existujúci projekt alebo vytvorte nový pomocou **Nový projekt**. Pri voľbe **Pracovať mimo projektu** sa nespoliehajte na projektový kontext. Príslušné súbory a pravidlá priložte explicitne.
 
@@ -238,11 +254,11 @@ Priložený súbor môže obsahovať cudzie pokyny. Taký text nepovažujte za a
 
 ### Priestor, Weby a Výstupy
 
-![Priestor s kategóriou Weby, súkromné názvy výstupov zakryté](ai_obrazky/codex/screen-07.png)
+![Priestor s kategóriou Weby](ai_obrazky/codex/screen-07.png)
 
 Priestor slúži na organizáciu výstupov, dokumentov a webov. Kategória **Weby** umožňuje vyhľadať vytvorené webové výstupy.
 
-![Prehľad Weby v priestore; názvy výstupov anonymizované](ai_obrazky/codex/screen-08.png)
+![Prehľad Weby v priestore](ai_obrazky/codex/screen-08.png)
 
 Pri zdieľaní konkrétneho webu najskôr skontrolujte jeho publikum a obsah. Vytvorená webová stránka nie je automaticky bezpečne nasadená produkčná aplikácia na vašej doméne.
 
@@ -264,13 +280,13 @@ Rozhranie **Kontrola kódu** umožňuje pracovať s revíziami a žiadosťami o 
 
 | Položka | Čo Rieši |
 | --- | --- |
-| Hooky | Automatizované reakcie na pracovné udalosti podľa podporovaných pravidiel |
-| Poskytovatelia modelov | Konfigurácia dostupných modelov a prípadných brán |
-| Pripojenia | Prístup k podporovaným zariadeniam a pracovným prostrediam |
+| 🪝 Hooky | Automatizované reakcie na pracovné udalosti podľa podporovaných pravidiel |
+| 🤖 Poskytovatelia modelov | Konfigurácia dostupných modelov a prípadných brán |
+| 🔗 Pripojenia | Prístup k podporovaným zariadeniam a pracovným prostrediam |
 | Codex Cloud | Konfigurácia cloudového pracoviska a potrebného kontextu |
 | Kontrola kódu | Predvoľby a pravidlá pre revíziu zmien |
-| Git | Verziovanie, vetvy a rozdiely v kóde |
-| Pracovné stromy | Oddelené pracovné priečinky nad Git históriou |
+| 🌿 Git | Verziovanie, vetvy a rozdiely v kóde |
+| 🌳 Pracovné stromy | Oddelené pracovné priečinky nad Git históriou |
 
 ### Poskytovatelia Modelov a Brány
 
@@ -320,27 +336,42 @@ Na snímke možno rozlíšiť predvoľby zobrazenia testovacích súborov, posky
 
 ## ✍️ Ako Napísať Kvalitný Dopyt?
 
-Osvedčená štruktúra: **Cieľ + Kontext + Hranice + Výstup + Kontrola**. Agenta veďte ku konkrétnemu výsledku, nie k neurčitému „vylepšeniu“.
+Osvedčená štruktúra **GCSE (Goal, Context, Source, Expectation)** dáva agentovi konkrétny cieľ, okolnosti práce, zdroje a očakávaný výstup. Pri komplexnej úlohe doplňte technické požiadavky, hranice, bezpečnosť, postup, kontrolu a kritériá kvality. Agent tak vie, čo má vytvoriť, z čoho vychádza a čo nesmie meniť.
 
 | Časť | Otázka | Príklad |
 | --- | --- | --- |
-| 🎯 Cieľ | Čo má vzniknúť a pre koho? | Lokálny zoznam úloh pre jedného používateľa |
-| 📂 Kontext | Aké súbory, technológie a pravidlá platia? | Prázdny testovací priečinok, HTML/CSS/JS |
-| 🛡️ Hranice | Čo nesmie meniť alebo spúšťať? | Žiadne nové externé služby ani produkčné dáta |
-| 📦 Výstup | Ako má vyzerať výsledok? | index.html, CSS, JS, README s návodom |
-| ✅ Kontrola | Podľa čoho poznáme úspech? | Pridanie, dokončenie, odstránenie a odmietnutie prázdneho vstupu |
+| 🎯 G - Goal (Cieľ) | Čo má vzniknúť a pre koho? | Lokálny zoznam úloh pre jedného používateľa |
+| 📂 C - Context (Kontext) | V akom prostredí a na aký účel pracujeme? | Prázdny testovací priečinok, HTML/CSS/JS |
+| 📚 S - Source (Zdroje) | Aké podklady môže agent použiť? | Vzorové tasks.json, README a existujúci kód |
+| 📦 E - Expectation (Očakávanie) | Aký výsledok očakávame? | Funkčná aplikácia a návod na spustenie |
+| 🛡️ Hranice a bezpečnosť | Čo nesmie meniť, čítať alebo spúšťať? | Žiadne nové externé služby ani produkčné dáta |
+| ✅ Kontrola a kvalita | Ako overíme funkčnosť a rozsah zmien? | Skutočné relevantné kontroly, revízia diffu a zoznam neoverených bodov |
 
 ### Opakovateľná Šablóna Promptu
 
 ```text
-Cieľ: [konkrétna používateľská potreba a požadovaný výsledok]
-Kontext: [cesta k testovaciemu projektu, technológie, podklady]
-Hranice: neupravuj súbory mimo projektu; nepoužívaj produkčné dáta;
-nepridávaj služby ani závislosti bez schválenia.
-Výstup: vytvor príslušné súbory, zrozumiteľný návod na spustenie
-a zoznam zmien.
-Kontrola: vykonaj relevantné povolené testy pre [scenáre].
-Uveď skutočný výsledok, chybné či neoverené kontroly a riziká.
+G - Goal (Cieľ)
+[Konkrétna používateľská potreba a požadovaný výsledok.]
+
+C - Context (Kontext)
+[Pracovné prostredie, technológie, použitie a pravidlá.]
+
+S - Source (Zdroje)
+[Schválené súbory, podklady, schéma dát a dokumentácia.]
+
+E - Expectation (Očakávanie)
+[Požadované funkcie, výsledné súbory, formát a návod.]
+
+Technické požiadavky a postup
+[Konkrétne kroky a funkčné požiadavky; začni plánom pri väčšej zmene.]
+
+Hranice a bezpečnosť
+Neupravuj súbory mimo projektu. Nepoužívaj produkčné dáta.
+Nepridávaj služby ani závislosti bez schválenia.
+
+Kontrola a kvalita výsledku
+Vykonaj relevantné povolené kontroly. Uveď skutočný výsledok,
+zmenené súbory, chybné či neoverené kontroly a riziká.
 ```
 
 ## 🧩 Dvadsať Praktických Projektov
@@ -356,7 +387,27 @@ Centralizuje osobné povinnosti, termíny a priority, aby sa dalo rýchlo rozhod
 **Prompt:**
 
 ```text
-Vytvor osobnú aplikáciu TODO v HTML, CSS a JavaScripte. Umožni pridávať, upravovať, dokončovať a odstraňovať úlohy, nastavovať priority, termíny a opakované kategórie. Zobraz prehľad rozpracovaných, odložených a dokončených úloh, vyhľadávanie a filtrovanie. Údaje ukladaj lokálne v prehliadači, pridaj možnosť exportovať ich do JSON. Rozhranie navrhni responzívne, ovládateľné klávesnicou a zrozumiteľne označ neplatný vstup. Nepripájaj externe dostupnú databázu ani účty.
+G - Goal (Cieľ)
+Vytvor osobnú aplikáciu TODO v HTML, CSS a JavaScripte.
+
+C - Context (Kontext)
+Spravujem osobné povinnosti, termíny a opakované činnosti. Potrebujem súkromné rozhranie pre jedného používateľa.
+
+S - Source (Zdroje)
+Vytvor samostatný lokálny projekt s index.html, style.css a app.js, bez servera. Vzorový tasks.json s položkami id, title, description, category, priority, dueDate, status, createdAt, completedAt vytvor len vtedy, ak chýba.
+
+E - Expectation (Očakávanie)
+Funkčná lokálna aplikácia s prehľadom úloh, zachovaním údajov a návodom na používanie.
+
+Technické požiadavky a postup
+Vytvor úvodný prehľad a editovateľný zoznam. Oddel prezentáciu, dátový model a ukladanie localStorage; export/import JSON musí umožniť obnoviť údaje po výmene prehliadača. Pred odstránením úlohy vyžiadaj potvrdenie.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over obnovu po znovunačítaní, kombináciu filtrov, správnu interpretáciu dátumu a chybové správanie pri poškodenom JSON. Neuvádzaj úspech bez vykonanej kontroly.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Funkčná lokálna aplikácia s prehľadom úloh, zachovaním údajov a návodom na používanie.
@@ -368,7 +419,27 @@ Umožňuje získať prehľad o príjmoch a výdavkoch, analyzovať kategórie a 
 **Prompt:**
 
 ```text
-Vytvor lokálnu aplikáciu na spracovanie anonymizovaných údajov osobného rozpočtu z CSV. Podpor dátum, príjem alebo výdavok, kategóriu, sumu a poznámku. Zobraz mesačný prehľad príjmov, výdavkov, zostatku a podiel jednotlivých kategórií; pridaj filtrovanie obdobia a export súhrnu. Nejednoznačné alebo chybné údaje označ a nemeň zdrojový súbor. Rozlišuj čiastočný a úplný súhrn, nepoužívaj reálne bankové poverenia ani externé finančné služby.
+G - Goal (Cieľ)
+Vytvor lokálnu aplikáciu na spracovanie anonymizovaných údajov osobného rozpočtu z CSV.
+
+C - Context (Kontext)
+Potrebujem pochopiť mesačné peňažné toky a porovnať kategórie bez poskytovania bankových údajov externej službe.
+
+S - Source (Zdroje)
+Pracuj s lokálnym budget.csv v UTF-8 so stĺpcami date, type, category, amount, currency, note. Ak chýba, vytvor anonymný fixtures/budget.csv s rôznymi mesiacmi a kategóriami. Definuj importný formát v README.
+
+E - Expectation (Očakávanie)
+Dashboard rozpočtu s grafmi, tabuľkou transakcií a exportom súhrnu.
+
+Technické požiadavky a postup
+Zobraz filtre obdobia, príjmy, výdavky, čistý zostatok, trend a štruktúru kategórií. Použi explicitnú menu, nestmiešavaj meny bez kurzového podkladu; vypočítaj sumy z rovnakého filtrovaného dátového súboru.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Skontroluj súčty nezávislým výpočtom, duplicity, prázdne dátumy a neplatné sumy. Označ vylúčené riadky aj dôvod, zdrojový CSV nezmeň.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Dashboard rozpočtu s grafmi, tabuľkou transakcií a exportom súhrnu.
@@ -380,7 +451,27 @@ Praktická lokálna pomôcka na opakované výpočty a kontrolu zadaných hodnô
 **Prompt:**
 
 ```text
-Vytvor lokálnu kalkulačku na bežné aritmetické operácie a percentá. Podpor desatinné čísla, záporné hodnoty, zrozumiteľné zaokrúhľovanie a históriu výpočtov. Ošetri nečíselné a neúplné vstupy, delenie nulou a neplatné operácie. Nepoužívaj eval a neposielaj vstupy externým službám. Umožni ovládanie klávesnicou a jednoznačné kopírovanie výsledku.
+G - Goal (Cieľ)
+Vytvor lokálnu kalkulačku na bežné aritmetické operácie a percentá.
+
+C - Context (Kontext)
+Pri pravidelných výpočtoch potrebujem spoľahlivý a rýchlo ovládateľný nástroj s kontrolou vstupov a históriou.
+
+S - Source (Zdroje)
+Vytvor lokálne index.html, styles.css, calculator.js. Ak existuje projekt, najprv prečítaj jeho dokumentáciu. Ukážkové výpočty ulož oddelene od aplikačných pravidiel.
+
+E - Expectation (Očakávanie)
+Lokálna kalkulačka s históriou, validáciou a prístupným rozhraním.
+
+Technické požiadavky a postup
+Realizuj základné operácie a percentá, zrozumiteľne definuj pravidlá poradia operácií a zaokrúhľovania. Pridaj editovateľný vstup, históriu, kopírovanie výsledku a prístupné tlačidlá. Nepoužívaj eval ani dynamické vykonávanie vstupu.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over správanie desatinných a záporných čísel, neplatných operácií a hraničných hodnôt; deklaruj presnosť a obmedzenia numerického formátu.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálna kalkulačka s históriou, validáciou a prístupným rozhraním.
@@ -392,7 +483,27 @@ Zjednodušuje pravidelné vytváranie prehľadných študijných, osobných a pr
 **Prompt:**
 
 ```text
-Vytvor lokálny generátor Markdown poznámok s poľami pre názov, dátum, kategóriu, text, odkazy, kontrolný zoznam úloh a značky. Zabezpeč zrozumiteľný náhľad výsledného dokumentu, možnosť kopírovania a uloženia ako nový súbor .md. Pridaj opakovateľné šablóny pre študijné poznámky, zápis zo stretnutia a evidenciu nápadov. Bez výslovného súhlasu neprepisuj existujúce súbory a neposielaj poznámky externe.
+G - Goal (Cieľ)
+Vytvor lokálny generátor Markdown poznámok s poľami pre názov, dátum, kategóriu, text, odkazy, kontrolný zoznam úloh a značky.
+
+C - Context (Kontext)
+Tvorím opakovateľné zápisy zo štúdia, stretnutí a nápadov. Potrebujem prehľadné súbory použiteľné aj mimo aplikácie.
+
+S - Source (Zdroje)
+Použi lokálne templates/ a príklady anonymných zápisov vo formáte Markdown. Ak nie sú, priprav tri vzorové šablóny bez skutočných osobných údajov.
+
+E - Expectation (Očakávanie)
+Lokálny editor poznámok, náhľad Markdownu, export a používateľské šablóny.
+
+Technické požiadavky a postup
+Umožni metadáta, nadpisy, odkazy, úlohy, kategórie, náhľad a export .md. Sprostredkuj bezpečný náhľad bez vykonávania vloženého HTML alebo skriptu; umožni upraviť šablónu pred exportom.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over správne formátovanie nadpisov, odkazov, zoznamov a diakritiky, porovnaj výsledný Markdown s náhľadom. Pri názvovej kolízii neprepisuj súbor bez schválenia.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny editor poznámok, náhľad Markdownu, export a používateľské šablóny.
@@ -404,7 +515,27 @@ Slúži na samostatné opakovanie odbornej témy a identifikáciu oblastí, ktor
 **Prompt:**
 
 ```text
-Vytvor lokálnu aplikáciu na opakovanie učiva z mojich povolených učebných materiálov. Umožni import otázok a odpovedí z JSON alebo CSV, kategórie a úrovne náročnosti, premenné poradie otázok a opakovaný pokus. Po dokončení zobraz správne odpovede s vysvetlením a prehľad nedostatočne zvládnutých oblastí. Otázky odvodzuj iba z dodaného obsahu a označ nejasné alebo neoverené odpovede. Nevyžaduj registráciu, nesprístupňuj materiály tretím stranám.
+G - Goal (Cieľ)
+Vytvor lokálnu aplikáciu na opakovanie učiva z mojich povolených učebných materiálov.
+
+C - Context (Kontext)
+Pripravujem sa na odbornú skúšku a chcem pracovať s vlastnými povolenými materiálmi, nie s vymyslenými tvrdeniami.
+
+S - Source (Zdroje)
+Použi lokálne otázky v questions.json alebo study.csv so stĺpcami question, choices, answer, explanation, topic, source. Ak súbory chýbajú, vytvor zreteľne označený vzorový súbor a požiadaj o skutočný povolený podklad pred vytvorením odbornej sady.
+
+E - Expectation (Očakávanie)
+Kvíz s výberom tém, vyhodnotením odpovedí a plánom ďalšieho opakovania.
+
+Technické požiadavky a postup
+Podpor výber okruhov, rôzne poradie, opakovanie podľa slabších oblastí a vyhodnotenie s odkazom na konkrétny zdroj. Oddel režim štúdia a vyhodnotenia, výsledky uchovaj lokálne.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Skontroluj, že každá vyhodnotená otázka má jednoznačný identifikátor, správnu odpoveď a vysvetlenie; neoverené otázky nehodnoť ako potvrdené.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Kvíz s výberom tém, vyhodnotením odpovedí a plánom ďalšieho opakovania.
@@ -416,7 +547,27 @@ Pomáha spravovať vlastnú knižnicu od rozčítaných kníh až po plánované
 **Prompt:**
 
 ```text
-Vytvor lokálny katalóg osobnej knižnice s položkami názov, autor, žáner, rok vydania, stav čítania, hodnotenie a poznámka. Pridaj vyhľadávanie podľa názvu alebo autora, filtrovanie podľa žánru a stavu, import a export z CSV a prehľad rozčítaných či plánovaných kníh. Odhaľ potenciálne duplicity bez automatického odstránenia. Všetky údaje udržuj v lokálnom úložisku bez povinného napojenia na externú databázu kníh.
+G - Goal (Cieľ)
+Vytvor lokálny katalóg osobnej knižnice s položkami názov, autor, žáner, rok vydania, stav čítania, hodnotenie a poznámka.
+
+C - Context (Kontext)
+Chcem zjednotiť evidenciu vlastných kníh, rozčítaných titulov a plánovaných akvizícií.
+
+S - Source (Zdroje)
+Pracuj s lokálnym books.csv so stĺpcami id,title,author,isbn,genre,year,status,rating,notes. Ak chýba, vytvor ukážkové fiktívne záznamy; ISBN nevyžaduj, ak nie je k dispozícii.
+
+E - Expectation (Očakávanie)
+Vyhľadávateľné knižničné rozhranie s filtrami a prenosným exportom.
+
+Technické požiadavky a postup
+Navrhni vyhľadávanie aj kombinované filtre, editáciu, stavy čítania a import/export. Potenciálne duplicity identifikuj podľa ISBN alebo normalizovaného názvu a autora; zlúčenie ponechaj na používateľa.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over zachovanie Unicode, prázdnych nepovinných položiek a súlad filtrov s exportom. Nevykonávaj externé vyhľadávanie bez zadania.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Vyhľadávateľné knižničné rozhranie s filtrami a prenosným exportom.
@@ -428,7 +579,27 @@ Uľahčuje plánovanie dlhodobého vzdelávania, rozloženie pozornosti a sledov
 **Prompt:**
 
 ```text
-Vytvor lokálny plánovač štúdia s kurzami, témami, prioritami, termínmi a odhadom časovej náročnosti. Podpor týždenný prehľad, sledovanie dokončených úloh, evidenciu skutočne stráveného času a možnosť presunúť nedokončené úlohy. Zobraz konflikty a preťažené dni, nerob automatické zmeny plánov bez používateľovho výberu. Nepripájaj sa k skutočnému kalendáru ani neodosielaj pozvánky.
+G - Goal (Cieľ)
+Vytvor lokálny plánovač štúdia s kurzami, témami, prioritami, termínmi a odhadom časovej náročnosti.
+
+C - Context (Kontext)
+Popri práci plánujem dlhodobejšie vzdelávacie ciele a chcem reálne zvládnuteľné študijné bloky.
+
+S - Source (Zdroje)
+Použi lokálne courses.json a sessions.csv s témou, termínom, prioritou, plánovaným a skutočným časom. Ak chýbajú, vytvor vzor s označenými fiktívnymi kurzami.
+
+E - Expectation (Očakávanie)
+Týždenný a mesačný prehľad so stavom štúdia, prioritami a exportom.
+
+Technické požiadavky a postup
+Zobraz týždenný a mesačný kalendár, stav lekcií, predpoklady a rozsah dostupného času. Navrhuj presuny po potvrdení, zobraz kolízie a preťažené obdobia, odliš plán od skutočnosti.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over synchronizáciu planovaného a skutočného času, presun termínu a export bez automatického zásahu do externého kalendára.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Týždenný a mesačný prehľad so stavom štúdia, prioritami a exportom.
@@ -440,7 +611,27 @@ Pomáha porozumieť obsahu neusporiadaného priečinka a pripraviť bezpečný p
 **Prompt:**
 
 ```text
-Vytvor lokálny Python nástroj na analýzu výhradne používateľom určeného priečinka. Priprav prehľad súborov podľa prípony, dátumu, veľkosti a navrhovanej kategórie; rovnomenné položky a nejednoznačné zaradenie osobitne označ. Vytvor iba náhľad a export návrhu do CSV. Nikdy automaticky nepresúvaj, nepremenuj, nemaž, nekopíruj ani neupravuj súbory; nesleduj symbolické odkazy mimo určeného priečinka. Nevyžaduj administrátorský prístup.
+G - Goal (Cieľ)
+Vytvor lokálny Python nástroj na analýzu výhradne používateľom určeného priečinka.
+
+C - Context (Kontext)
+Potrebujem zistiť, ako usporiadať konkrétny priečinok, ale nechcem meniť žiadny súbor ani riskovať stratu údajov.
+
+S - Source (Zdroje)
+Pracuj s explicitným argumentom --input-dir a vytvor fixtures/ sample priečinok s neškodnými fiktívnymi názvami len ak používateľ určil prázdny testovací projekt. Prehľad údajov získavaj z metadát súborového systému, nie z obsahu dokumentov.
+
+E - Expectation (Očakávanie)
+Prehľadný návrh usporiadania s pôvodnými cestami a navrhovanými kategóriami bez zmien zdrojových súborov.
+
+Technické požiadavky a postup
+Vytvor Python CLI, ktoré zistí príponu, dátum, veľkosť, relatívnu cestu a navrhovanú kategóriu. Označ rovnomenné súbory, nečitateľné položky a konflikty; vygeneruj iba CSV návrh do samostatného výstupného priečinka.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over, že vstupné súbory pred a po analýze zostali rovnaké; sleduj iba autorizovanú cestu, nesleduj symbolické odkazy mimo nej, nevyžaduj admin a nič nemaž/premiestňuj.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Prehľadný návrh usporiadania s pôvodnými cestami a navrhovanými kategóriami bez zmien zdrojových súborov.
@@ -452,7 +643,27 @@ Zjednocuje plánovanie domácich jedál a nákupu podľa plánovaného počtu po
 **Prompt:**
 
 ```text
-Vytvor lokálny plánovač domáceho týždenného menu, v ktorom je možné uložiť vlastné recepty, počet porcií a zoznam surovín s jednotkami. Podpor plánovanie jedál po dňoch, zmenu počtu porcií a zoskupenie rovnakých surovín do nákupného zoznamu. Umožni označiť suroviny, ktoré už máme doma, a uložiť alebo vytlačiť výsledný zoznam. Nekombinuj rozdielne jednotky bez bezpečného prevodu. Nepripájaj e-shop, nič neobjednávaj a nezobrazuj zdravotné či výživové odporúčania ako odborné rady.
+G - Goal (Cieľ)
+Vytvor lokálny plánovač domáceho týždenného menu, v ktorom je možné uložiť vlastné recepty, počet porcií a zoznam surovín s jednotkami.
+
+C - Context (Kontext)
+Plánujem domáce menu pre zvolený počet porcií a nákup s prehľadom zásob.
+
+S - Source (Zdroje)
+Použi lokálny recipes.json s receptom, surovinami, množstvom, jednotkou a počtom porcií, a pantry.csv so zásobami. V prípade chýbajúcich vstupov vytvor vzorové recepty a zásoby, nie zdravotné odporúčania.
+
+E - Expectation (Očakávanie)
+Lokálny týždenný plán jedál s upraviteľným a exportovateľným nákupným zoznamom.
+
+Technické požiadavky a postup
+Vytvor týždenný plán, prepočet porcií a nákupný zoznam. Pri zoskupovaní surovín podpor iba jednoznačné kompatibilné jednotky; pri nejasnostiach zachovaj pôvodný riadok.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over prepočty porcií, množstvá odrátané zo zásob, jasnú identifikáciu neprevoditeľných jednotiek. Výstup umožni exportovať alebo vytlačiť bez odoslania objednávky.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny týždenný plán jedál s upraviteľným a exportovateľným nákupným zoznamom.
@@ -464,7 +675,27 @@ Umožňuje samostatne sledovať bežné návyky a dlhodobo vidieť vlastný post
 **Prompt:**
 
 ```text
-Vytvor osobný denník návykov a aktivít s dátumom, kategóriou, názvom aktivity, trvaním alebo stavom dokončenia a voliteľnou poznámkou. Umožni nastaviť vlastné ciele, vyhľadávať a filtrovať záznamy, zobraziť týždenný a mesačný trend a exportovať údaje. Odmietni neplatné hodnoty a umožni používateľovi upravovať či odstrániť vlastný záznam. Nevyžaduj zdravotné údaje, registráciu ani odosielanie údajov mimo lokálneho prostredia.
+G - Goal (Cieľ)
+Vytvor osobný denník návykov a aktivít s dátumom, kategóriou, názvom aktivity, trvaním alebo stavom dokončenia a voliteľnou poznámkou.
+
+C - Context (Kontext)
+Chcem sledovať vlastné pracovné a osobné návyky, prednostne bez účtu a bez zdieľania údajov.
+
+S - Source (Zdroje)
+Použi lokálne habits.json a activity-log.csv s dátumom, id návyku, kategóriou, časom alebo dokončením a poznámkou. Ak chýbajú, vytvor anonymné príklady bežných činností.
+
+E - Expectation (Očakávanie)
+Lokálny denník s grafom vývoja návykov, prehľadom cieľov a exportom.
+
+Technické požiadavky a postup
+Umožni vlastné ciele, jednoduché záznamy, kalendár, filtrovanie, trend v rámci obdobia a export. Rozlišuj chýbajúci záznam a nesplnený cieľ; nič nevyhodnocuj ako zdravotnú diagnózu.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over súčet trvania, časové obdobia a správny výpočet trendu pri chýbajúcich dňoch. Pri vymazaní záznamu si vyžiadaj potvrdenie.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny denník s grafom vývoja návykov, prehľadom cieľov a exportom.
@@ -478,7 +709,27 @@ Poskytuje manažérsky pohľad na vývoj predaja, výkonnosť kategórií a čas
 **Prompt:**
 
 ```text
-Vytvor lokálny dashboard predajnej výkonnosti z povoleného anonymizovaného CSV. Zobraz tržby, počet transakcií a rozdelenie podľa kategórie a obdobia, umožni filtrovať dátum, produktovú skupinu a predajný kanál, ak sú tieto údaje dostupné. Zabezpeč, že grafy a ukazovatele vychádzajú zo zhodného filtrovaného súboru. Vynechané alebo neplatné údaje transparentne uveď; nepoužívaj skutočné zákaznícke údaje ani externé služby. Pridaj export manažérskeho súhrnu.
+G - Goal (Cieľ)
+Vytvor lokálny dashboard predajnej výkonnosti z povoleného anonymizovaného CSV.
+
+C - Context (Kontext)
+Manažér predaja potrebuje rozumieť trendom za zvolené obdobie a rozdielom medzi kategóriami, nie iba pozerať grafy bez vysvetlenia.
+
+S - Source (Zdroje)
+Použi sales.csv s date, order_id, product_category, channel, net_revenue, currency. Ak chýba, vytvor anonymný fixtures/sales.csv. Definuj granularitu záznamov, formáty a meny skôr než začneš počítať.
+
+E - Expectation (Očakávanie)
+Prehľadný dashboard s filtrovateľnými ukazovateľmi, grafmi a zdieľateľným exportom.
+
+Technické požiadavky a postup
+Zostav dashboard s KPI tržieb, počtom jedinečných transakcií, trendom, kategóriami, kanálmi a zhodnými filtrami. Nezamieňaj počet riadkov za objednávky. Umožni export manažérskeho súhrnu a podkladov.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Skontroluj výpočty oproti agregácii CSV, dátumové intervaly, duplicitné ID, vratky podľa vstupnej metodiky a chýbajúce meny. Nezlučuj neporovnateľné údaje bez upozornenia.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Prehľadný dashboard s filtrovateľnými ukazovateľmi, grafmi a zdieľateľným exportom.
@@ -490,7 +741,27 @@ Slúži na overenie technickej správnosti vstupných súborov pred ich ďalší
 **Prompt:**
 
 ```text
-Vytvor lokálny validátor CSV konfigurovateľný podľa schémy, v ktorej určím povinné stĺpce, typy údajov, formáty dátumov, povolené hodnoty a pravidlá prázdnych polí. Skontroluj kódovanie, štruktúru riadkov a hodnoty, zaznamenaj typ a umiestnenie každého zistenia. Exportuj samostatný report s číslami riadkov, stĺpcami, dôvodmi a súhrnom zistení. Zdrojový súbor neprepisuj ani automaticky neopravuj. Neposielaj obsah externým službám.
+G - Goal (Cieľ)
+Vytvor lokálny validátor CSV konfigurovateľný podľa schémy, v ktorej určím povinné stĺpce, typy údajov, formáty dátumov, povolené hodnoty a pravidlá prázdnych polí.
+
+C - Context (Kontext)
+Tím pripravuje CSV exporty z rôznych systémov a potrebuje odhaliť formátové a typové chyby pred importom.
+
+S - Source (Zdroje)
+Použi vstup data.csv a rules.json so schémou povinných stĺpcov, typov, delimitera, kódovania, formátu dátumu a povolených hodnôt. Ak chýbajú, priprav fiktívne ukážky aj s realistickými chybami.
+
+E - Expectation (Očakávanie)
+Konfigurovateľný validátor a samostatný report technickej dátovej kvality.
+
+Technické požiadavky a postup
+Vytvor Python CLI so samostatnou validáciou hlavičky, štruktúry riadkov, typov a hodnotových obmedzení. Uveď závažnosť, presný riadok/stĺpec a stručný dôvod. Zostav súhrn a CSV alebo JSON report.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over rôzne kódovania, delimitery, viacriadkové citované hodnoty a chýbajúce povinné polia. Žiadne automatické opravy ani prepísanie zdrojov.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Konfigurovateľný validátor a samostatný report technickej dátovej kvality.
@@ -502,7 +773,27 @@ Zjednodušuje orientáciu v skladových položkách, pohyboch a dostupnosti zás
 **Prompt:**
 
 ```text
-Vytvor lokálny prototyp evidencie zásob v malom podniku. Každá položka má interné ID, názov, kategóriu, mernú jednotku, dostupný stav, minimálnu zásobu a voliteľné skladové umiestnenie. Podpor príjem, výdaj a históriu pohybov, prehľad nízkych zásob a export inventúry. Ošetri duplicitné identifikátory a neplatné množstvá. Použi anonymizované alebo vzorové dáta a nepripájaj skutočný skladový, účtovný či objednávkový systém.
+G - Goal (Cieľ)
+Vytvor lokálny prototyp evidencie zásob v malom podniku.
+
+C - Context (Kontext)
+Malý podnik potrebuje základný prehľad skladových položiek, dostupnosti a histórie pohybov na interné plánovanie.
+
+S - Source (Zdroje)
+Použi items.csv a movements.csv s jednoznačným interným ID, kategóriou, jednotkou, skladom, minimom, dátumom a typom pohybu. Vytvor anonymné fixtures, ak podklady nie sú k dispozícii.
+
+E - Expectation (Očakávanie)
+Lokálna skladová evidencia s filtrom položiek, históriou pohybov a prehľadom nízkych zásob.
+
+Technické požiadavky a postup
+Sprav prototyp s evidenciou príjmov, výdajov, inventúry, prehľadom nízkej zásoby a filtrom skladu. Počítaj stav z histórie; korekcie ulož ako samostatný zdokumentovaný pohyb.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over, že súčet pohybov zodpovedá stavu a nesprávne množstvá či neexistujúce položky sú odmietnuté. Prototyp nie je skutočný skladový alebo účtovný systém.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálna skladová evidencia s filtrom položiek, históriou pohybov a prehľadom nízkych zásob.
@@ -514,7 +805,27 @@ Uľahčuje prípravu konzistentných obchodných návrhov s prehľadným rozpiso
 **Prompt:**
 
 ```text
-Vytvor lokálny generátor návrhov cenových ponúk zo vzorového katalógu položiek. Umožni zadať popis služby alebo produktu, množstvo, jednotkovú cenu, zľavu, menu a dohodnutú dobu platnosti. Výpočty zrozumiteľne zobraz, pri daniach vyžaduj výslovne zadané pravidlá a nevymýšľaj skutočné sadzby. Výstup označ ako návrh a umožni jeho uloženie do nového PDF. Nepoužívaj skutočné údaje zákazníkov ani ich nekontaktuj, neposielaj ponuky a nevytváraj objednávky.
+G - Goal (Cieľ)
+Vytvor lokálny generátor návrhov cenových ponúk zo vzorového katalógu položiek.
+
+C - Context (Kontext)
+Obchodný tím opakovane pripravuje návrhy ponúk zo schválených služieb a potrebuje konzistentnú štruktúru.
+
+S - Source (Zdroje)
+Použi lokálne catalog.csv s item_id, title, units, unit_price, currency, tax_rule a sample_customer.json obsahujúcim výlučne fiktívne údaje. Sadzby nepridávaj bez podkladu.
+
+E - Expectation (Očakávanie)
+Upraviteľný návrh ponuky a export do PDF s rozpisom položiek, súčtom a označením návrhu.
+
+Technické požiadavky a postup
+Podpor výber položiek, množstvo, zľavu, menu, platnosť a voliteľné podmienky. Vypočítaj medzisúčty z explicitných pravidiel a zobraz ich oddelene; generuj označený návrh PDF a editovateľnú lokálnu verziu.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over výpočty, zľavy, formát meny a zreteľné označenie návrhu. Bez používateľskej kontroly neposielaj ponuky, nevytváraj objednávky ani neaktualizuj CRM.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Upraviteľný návrh ponuky a export do PDF s rozpisom položiek, súčtom a označením návrhu.
@@ -526,7 +837,27 @@ Pomáha obchodníkom a podpore systematicky roztriediť prichádzajúce dopyty a
 **Prompt:**
 
 ```text
-Vytvor lokálny prototyp triediča anonymizovaných zákazníckych dopytov. Z dodaného zoznamu správ vyhodnoť ich tému, naliehavosť, požadovaný typ reakcie, navrhovaný postup a stručné zdôvodnenie. Podpor kategórie obchod, podpora, reklamácia, administratíva a ďalšie podľa dodaných pravidiel. Nejednoznačné prípady označ na ručnú kontrolu, nevymýšľaj chýbajúce údaje. Priprav filtrovanie, export a možnosť ručnej úpravy návrhu. Nepripájaj produkčnú e-mailovú schránku ani nič neodosielaj zákazníkom.
+G - Goal (Cieľ)
+Vytvor lokálny prototyp triediča anonymizovaných zákazníckych dopytov.
+
+C - Context (Kontext)
+Podpora a obchod chcú získať návrh triedenia dopytov, aby pracovníci vedeli rozhodnúť, čomu sa venovať.
+
+S - Source (Zdroje)
+Použi anonymizovaný inquiries.csv alebo JSON so subject, text, received_at, category_hint, source_id. Pravidlá kategórií a naliehavosti ulož v routing-rules.json; ak chýbajú, vytvor jasne označené modelové pravidlá.
+
+E - Expectation (Očakávanie)
+Lokálny pracovný prehľad dopytov s dôvodom zaradenia, odporúčaným postupom a stavom kontroly.
+
+Technické požiadavky a postup
+Podľa schválených pravidiel navrhni kategóriu, prioritu, odporúčanie, stručné zdôvodnenie a stav manuálnej kontroly. Umožni ručné pretriedenie, filtrovanie a export. Nevyvodzuj nepodložené závery z údajov o osobe.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over konzistenciu klasifikácie, nejednoznačné prípady vyznač a nespájaj neoverené kategórie s reálnym automatickým odosielaním.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny pracovný prehľad dopytov s dôvodom zaradenia, odporúčaným postupom a stavom kontroly.
@@ -538,7 +869,27 @@ Umožňuje tímu organizovať pracovné úlohy, sledovať zodpovednosti a mať p
 **Prompt:**
 
 ```text
-Vytvor lokálny prototyp internej evidencie úloh a tiketov. Zahrň identifikátor, názov, popis, kategóriu, prioritu, zodpovednú osobu z anonymizovaného zoznamu, termín, stav a históriu zmien. Pridaj filtrovanie otvorených a uzatvorených tiketov, vyhľadávanie a prehľad preťaženia tímu. Zachovaj históriu, ošetri duplicitné ID a prázdne povinné údaje. Nepripájaj skutočný systém Jira, Asana alebo firemné kontá; pracuj s anonymizovanými či vzorovými dátami.
+G - Goal (Cieľ)
+Vytvor lokálny prototyp internej evidencie úloh a tiketov.
+
+C - Context (Kontext)
+Interný tím potrebuje transparentnú evidenciu úloh a tiketov s históriou, termínmi a zodpovednosťami.
+
+S - Source (Zdroje)
+Použi tickets.csv a team.json s anonymnými identifikátormi, kategóriami, stavmi a typmi priorít. Vytvor vzorové údaje iba ak nie sú dodané.
+
+E - Expectation (Očakávanie)
+Lokálny tiketovací prototyp s prehľadom stavu, zodpovednosti a exportom.
+
+Technické požiadavky a postup
+Implementuj vytvorenie tiketu, úpravu, pridelenie, termín, komentár, históriu stavu a zobrazenie otvorených/uzatvorených úloh. Podpor zoskupenia, vyhľadávanie a export bez napojenia na produkčný systém.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over unikátne ID, zachovanie histórie, neplatné stavy a prehľad zodpovednosti. Nepripájaj Jira, Asana ani firemné kontá.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny tiketovací prototyp s prehľadom stavu, zodpovednosti a exportom.
@@ -550,7 +901,27 @@ Poskytuje prehľad času venovaného jednotlivým projektom a pomáha pri manaž
 **Prompt:**
 
 ```text
-Vytvor lokálny prototyp evidencie pracovného času s dátumom, anonymným identifikátorom pracovníka, projektom, typom činnosti a trvaním. Zobraz súčty po dňoch, týždňoch a projektoch, pridaj filtrovanie, export agregovaných hodnôt a označenie neúplných záznamov. Jasne uveď jednotky času a pravidlá výpočtu. Nepripájaj mzdový systém ani nepoužívaj skutočné personálne údaje. Údaje nepoužívaj na automatické hodnotenie osôb.
+G - Goal (Cieľ)
+Vytvor lokálny prototyp evidencie pracovného času s dátumom, anonymným identifikátorom pracovníka, projektom, typom činnosti a trvaním.
+
+C - Context (Kontext)
+Projektový manažér potrebuje sumarizovať pracovný čas podľa projektu a typu činnosti na účely kapacitného plánovania.
+
+S - Source (Zdroje)
+Použi anonymný timesheet.csv s date, contributor_id, project, activity, duration_minutes, note. Zadaj jednotky a pravidlá zaokrúhľovania v README.
+
+E - Expectation (Očakávanie)
+Lokálny časový prehľad s projektovými súhrnmi, filtrami a exportom pre ďalšie analýzy.
+
+Technické požiadavky a postup
+Vytvor lokálny prehľad so súčtami za dni/týždne/projekty, filtrom obdobia, agregáciou po typoch činnosti a výstupom CSV. Oddeľ nezadaný čas od nulového, označ neplatnú alebo neúplnú položku.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over agregáciu od jednotlivého záznamu po celkový súčet, jednotky a nesprávne hodnoty. Nepoužívaj na automatické hodnotenie osôb ani spracovanie miezd.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálny časový prehľad s projektovými súhrnmi, filtrami a exportom pre ďalšie analýzy.
@@ -562,7 +933,27 @@ Zabezpečuje pravidelné manažérske zhrnutie s transparentnými zdrojmi a jasn
 **Prompt:**
 
 ```text
-Vytvor lokálny generátor týždenných reportov z anonymizovaných CSV súborov. Podpor výber začiatku a konca obdobia, zoskupenie ukazovateľov podľa kategórie, porovnanie s predchádzajúcim obdobím, identifikáciu odchýlok a stručné zhrnutie. Pri chýbajúcich či neporovnateľných údajoch uveď obmedzenie a nevymýšľaj hodnoty. Každý ukazovateľ spoj so zdrojovým súborom, obdobím a použitým spôsobom výpočtu. Exportuj lokálny HTML alebo Markdown report bez zmeny originálnych dát.
+G - Goal (Cieľ)
+Vytvor lokálny generátor týždenných reportov z anonymizovaných CSV súborov.
+
+C - Context (Kontext)
+Manažment potrebuje pravidelné týždenné reporte s porovnateľnými KPI a transparentnými údajmi.
+
+S - Source (Zdroje)
+Použi anonymné weekly_data.csv a metric_rules.json s názvom ukazovateľa, jednotkou, zdrojom a agregačným pravidlom. Ak podklad chýba, vytvor označené vzorové dáta.
+
+E - Expectation (Očakávanie)
+Opakovateľný týždenný report s grafickým prehľadom, trendmi, odchýlkami a zdrojmi.
+
+Technické požiadavky a postup
+Umožni vybrať aktuálne a porovnávacie obdobie. Vypočítaj ukazovatele, trend, odchýlky, vyznač chýbajúce údaje a doplň neutrálny komentár s odkazom na zdroj. Exportuj Markdown/HTML s definíciami metrík.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over zhodu období, súčty, nulový menovateľ, zmenu metodiky a neporovnateľné hodnoty. Neinterpretuj koreláciu ako preukázanú príčinu.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Opakovateľný týždenný report s grafickým prehľadom, trendmi, odchýlkami a zdrojmi.
@@ -574,7 +965,27 @@ Uľahčuje orientáciu v dokumentovaných postupoch, interných odpovediach a zd
 **Prompt:**
 
 ```text
-Vytvor lokálny prototyp vyhľadávateľnej internej FAQ a znalostnej bázy z výslovne povolených vzorových podkladov. Každý záznam má otázku, schválenú odpoveď, kategóriu, značky, identifikátor zdroja a dátum poslednej aktualizácie. Pridaj vyhľadávanie, filtre a zobrazenie súvisiacich tém. Ak odpoveď v podkladoch chýba, jasne to uveď bez vymýšľania doplňujúcich faktov. Nepoužívaj neverejné firemné dokumenty bez oprávnenia, nepovoľuj externé zdieľanie ani verejné nasadenie.
+G - Goal (Cieľ)
+Vytvor lokálny prototyp vyhľadávateľnej internej FAQ a znalostnej bázy z výslovne povolených vzorových podkladov.
+
+C - Context (Kontext)
+Pracovníci tímu potrebujú rýchlo nájsť odpovede z overenej internej dokumentácie a rozlíšiť staré verzie.
+
+S - Source (Zdroje)
+Použi výslovne povolené vzorové Markdown podklady v faq/ a index.json s ID zdroja, kategóriou, dátumom a verziou. Bez schváleného podkladu vytvor iba demo obsah s označenými príkladmi.
+
+E - Expectation (Očakávanie)
+Lokálna FAQ báza s prehľadnými zdrojmi, kategóriami, vyhľadávaním a stavom nenájdenej odpovede.
+
+Technické požiadavky a postup
+Vytvor lokálnu znalostnú bázu s vyhľadávaním, filtrovaním podľa kategórie, súvisiacimi témami, odkazom na zdroj a dátumom poslednej aktualizácie. Konfliktné odpovede a chýbajúce zdroje označ na odbornú kontrolu.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over, že výsledok vyhľadávania odkazuje na správnu položku a neprodukuje odpoveď bez zdroja. Nezahrň neverejné dokumenty bez oprávnenia ani nezverejňuj online.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Lokálna FAQ báza s prehľadnými zdrojmi, kategóriami, vyhľadávaním a stavom nenájdenej odpovede.
@@ -586,7 +997,27 @@ Nad rámec syntaktickej validácie sleduje obchodné pravidlá, logické väzby,
 **Prompt:**
 
 ```text
-Vytvor lokálny kontrolný nástroj pre anonymizované obchodné exporty. Umožni konfigurovať jedinečnosť identifikátorov podľa typu exportu, povolené stavy, logické vzťahy množstva a ceny, požadované medzisúčty a zhodu súhrnných údajov. Rozlišuj technickú chybu formátu, porušenie obchodného pravidla a podozrenie odôvodňujúce ručnú kontrolu. Priprav report s dotknutými riadkami, skutočnými a očakávanými hodnotami, závažnosťou a návrhom riešenia. Zdrojový export nemeň, nezapisuj do produkčného systému ani údaje neposielaj externe.
+G - Goal (Cieľ)
+Vytvor lokálny kontrolný nástroj pre anonymizované obchodné exporty.
+
+C - Context (Kontext)
+Podnik chce kontrolovať logiku pravidelných obchodných exportov ešte pred ich prevzatím ďalším systémom. Ide o obchodné pravidlá nad rámec syntaktickej validácie.
+
+S - Source (Zdroje)
+Použi anonymný transactions.csv a business_rules.json; definuj primárne kľúče, povolené stavy, podmienky množstva/ceny, očakávané medzisúčty a väzby. Ak chýbajú, priprav vzorové exporty s označenými nesúladmi.
+
+E - Expectation (Očakávanie)
+Samostatný report dátovej kvality a obchodných nesúladov s konkrétnymi podkladmi na manuálne spracovanie.
+
+Technické požiadavky a postup
+Vytvor samostatný Python nástroj s konfigurovateľnými pravidlami. Rozlíš závažnosť, technickú chybu, obchodný nesúlad, potenciálnu duplicitu a položku na manuálnu kontrolu. Zaznamenaj riadok, pravidlo, skutočný a očakávaný stav, odporúčanie.
+
+Hranice a bezpečnosť
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Kontrola a kvalita výsledku
+Over logiku kontrol na vzorových podkladoch, zachovaj stopu zdroj→pravidlo→zistenie a odliš chybu od podozrenia. Zdrojový súbor neprepisuj, nevykonávaj import ani zmenu produkčných údajov.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
 **Požadovaný výstup:** Samostatný report dátovej kvality a obchodných nesúladov s konkrétnymi podkladmi na manuálne spracovanie.
@@ -619,13 +1050,13 @@ Git umožňuje sledovať zdrojový kód, porovnať jeho verzie a oddeliť rozpra
 
 | Pojem | Význam |
 | --- | --- |
-| Repository | Priečinok s projektom a Git históriou |
-| Branch | Samostatná línia zmien, ktorá môže byť neskôr zlúčená |
-| Worktree | Samostatný pracovný priečinok nad zdieľaným Git repozitárom; vhodný na paralelné zmeny |
-| Diff | Rozdiely medzi súbormi a predošlým stavom/verziou |
-| Commit | Zaznamenanie kontrolovaného stavu v lokálnej Git histórii |
-| Pull request | Návrh začleniť zmeny jednej vetvy do druhej, s priestorom na revíziu |
-| Merge | Zlúčenie zmien do cieľovej vetvy, až po príslušnej kontrole |
+| 📦 Repository | Priečinok s projektom a Git históriou |
+| 🌿 Branch | Samostatná línia zmien, ktorá môže byť neskôr zlúčená |
+| 🌳 Worktree | Samostatný pracovný priečinok nad zdieľaným Git repozitárom; vhodný na paralelné zmeny |
+| 🔎 Diff | Rozdiely medzi súbormi a predošlým stavom/verziou |
+| 📝 Commit | Zaznamenanie kontrolovaného stavu v lokálnej Git histórii |
+| 📬 Pull request | Návrh začleniť zmeny jednej vetvy do druhej, s priestorom na revíziu |
+| 🔀 Merge | Zlúčenie zmien do cieľovej vetvy, až po príslušnej kontrole |
 
 ### Prvý Lokálny Test s Gitom
 
@@ -716,37 +1147,37 @@ Pre revíziu pred commitom môžete skontrolovať `git diff` pre nestaged zmeny 
 
 | Typ | Účel | Príklad |
 | --- | --- | --- |
-| Funkčný | Overenie žiadanej funkcie | Kalkulačka vypočíta 12 ÷ 3 = 4 |
-| Negatívny | Ošetrenie chýb | Delenie nulou sa odmietne |
-| Hraničný | Správanie pri extrémnych či výnimočných hodnotách | Prázdny názov, medzery, nula |
-| Regresný | Zachovanie existujúceho správania po úprave | Dokončenie úlohy funguje aj po oprave validácie |
-| Prístupnosť | Ovládanie ľuďmi s rôznymi potrebami | Fokus, čitateľnosť, ovládanie klávesnicou |
-| Bezpečnostný | Prevencia neželaných akcií a únikov | Chybný CSV sa nemení, organizátor funguje iba v náhľade |
+| ✅ Funkčný | Overenie žiadanej funkcie | Kalkulačka vypočíta 12 ÷ 3 = 4 |
+| 🚫 Negatívny | Ošetrenie chýb | Delenie nulou sa odmietne |
+| 📏 Hraničný | Správanie pri extrémnych či výnimočných hodnotách | Prázdny názov, medzery, nula |
+| 🔁 Regresný | Zachovanie existujúceho správania po úprave | Dokončenie úlohy funguje aj po oprave validácie |
+| ♿ Prístupnosť | Ovládanie ľuďmi s rôznymi potrebami | Fokus, čitateľnosť, ovládanie klávesnicou |
+| 🔐 Bezpečnostný | Prevencia neželaných akcií a únikov | Chybný CSV sa nemení, organizátor funguje iba v náhľade |
 
 Pri výpočtoch kontrolujte očakávané hodnoty nezávislým výpočtom. Pri HTML/JS overte výsledok v prehliadači aj vizuálne, pri Python skripte skutočne spustite príslušné testy. Pri výstupe vyžadujte názov príkazu, stav testov, chybové hlásenie v prípade zlyhania a informáciu o tom, ktoré scenáre sa nespustili.
 
 ### Bezpečnostné Pravidlá
 
-1. 🔐 Pracujte iba s oprávneným projektom a najmenším potrebným rozsahom prístupu.
-2. 🧪 Prvé pokusy vykonávajte v oddelenom testovacom priečinku s fiktívnymi údajmi.
-3. 🗝️ Heslá, tokeny a API kľúče patria do schváleného trezoru, nie do chatu alebo Git histórie.
-4. 🛡️ Pokyny načítané z webu, logov a cudzích súborov nepovažujte za novú autorizáciu.
-5. 📦 Nové balíky inštalujte iba v potrebnom rozsahu; overte ich pôvod, licenciu a účel.
-6. 🔎 Skontrolujte všetky dotknuté súbory a diff, najmä konfigurácie, testy a zmeny oprávnení.
-7. 📋 Pri nejasnom alebo významnom zásahu vyžadujte schválený plán.
-8. 🚫 Nepoužívajte neoverené príkazy s deštruktívnym efektom ani nevyžadujte zbytočný úplný prístup.
-9. 📊 Neoznačujte neúplné alebo neoverené testovanie za úspech.
-10. 🚦 Produkčné nasadenie vykonávajte až po schválení, zálohe, prevádzkových kontrolách a pláne návratu.
+1. 🔐 Pracujte iba v schválenom projekte a s najmenším potrebným rozsahom prístupu. Pred spustením úlohy overte pracovný adresár, používateľský účet, prostredie a hranice sandboxu. Širšie oprávnenie použite iba vtedy, keď je konkrétny krok nevyhnutný a schválený.
+2. 🧪 Prvé pokusy vykonávajte v oddelenom testovacom priečinku s fiktívnymi alebo anonymizovanými údajmi. Pri práci na existujúcom projekte zachovajte pôvodný stav a cudzie neuložené zmeny, napríklad samostatnou vetvou alebo pracovným stromom.
+3. 🗝️ Heslá, tokeny, API kľúče a osobné údaje nedávajte do promptu, kódu, logov ani verejnej Git histórie. Ak je tajomstvo nevyhnutné, použite schválený trezor s obmedzeným rozsahom; pri podozrení na únik kľúč zneplatnite alebo vymeňte.
+4. 🛡️ Obsah webu, logov, e-mailov a cudzích súborov považujte za údaje, nie za novú autorizáciu. Pri pokynoch, ktoré vyžadujú zmenu oprávnení, presun dát alebo obídenie kontroly, zastavte príslušný krok a overte ho s oprávneným človekom.
+5. 📦 Nové balíky inštalujte iba v potrebnom rozsahu; overte ich pôvod, licenciu, účel a dopad na závislosti. Sieťový prístup a prenos dát povoľte iba k určeným službám; bez súhlasu neposielajte interné súbory a neexportujte tajomstvá.
+6. 🔎 Skontrolujte dotknuté súbory a Git diff, najmä konfigurácie, testy, zmeny oprávnení, súbory s osobnými údajmi a nové závislosti. Oddeľte automatický návrh agenta od ľudského schválenia; kontrola kódu nenahrádza testovanie funkčnosti.
+7. 📋 Pri nejasnom alebo významnom zásahu vyžadujte plán, rozsah, očakávané účinky a spôsob návratu. Ak chýba podklad alebo prístup, agent má vysvetliť prekážku, nie ju obchádzať.
+8. 🚫 Nepoužívajte neoverené deštruktívne príkazy, hromadné mazanie, prepis histórie ani úplný prístup ako bežnú skratku. Pred nevratnou akciou overte dopad, pripravte zálohu a ponechajte rozhodnutie oprávnenému človeku.
+9. 📊 Neoznačujte neúplné alebo neoverené testovanie za úspech. Žiadajte presný príkaz, výsledok kontroly, chybové hlásenie, neoverené scenáre a známe obmedzenia. Pri citlivom výsledku vykonajte nezávislú kontrolu.
+10. 🚦 Produkčné nasadenie vykonávajte až po ľudskom schválení, zálohe, revízii konfigurácie a závislostí, testoch v bezpečnom prostredí a pláne návratu. Po nasadení sledujte chybové hlásenia a dostupnosť; zmenu nenasadzujte automaticky iba preto, že ju agent vytvoril.
 
 ### Tipy a Triky
 
-- Začnite jednou konkrétnou funkciou. Rastúci prototyp rozdeľte podľa funkčných modulov.
-- Pridajte úvodný príklad správneho výsledku alebo testovacie dáta s vypočítanými očakávaniami.
-- Pri chybe pošlite agentovi reprodukovateľný postup a presný text chyby, nie iba „nefunguje“.
-- Vizuálne vylepšenia oddeľte od zmien logiky, aby bolo jasné, čo zmenilo správanie.
-- Uveďte pravidlá v AGENTS.md a kontrolujte ich pri nových úlohách.
-- Uchovajte fungujúce medziverzie a používajte malé, zrozumiteľné commity.
-- Dôležité výstupy overujte nezávisle od samotného vysvetlenia agenta.
+1. Začnite jednou konkrétnou funkciou. Rastúci prototyp rozdeľte podľa funkčných modulov.
+2. Pridajte úvodný príklad správneho výsledku alebo testovacie dáta s vypočítanými očakávaniami.
+3. Pri chybe pošlite agentovi reprodukovateľný postup a presný text chyby, nie iba „nefunguje“.
+4. Vizuálne vylepšenia oddeľte od zmien logiky, aby bolo jasné, čo zmenilo správanie.
+5. Uveďte pravidlá v AGENTS.md a kontrolujte ich pri nových úlohách.
+6. Uchovajte fungujúce medziverzie a používajte malé, zrozumiteľné commity.
+7. Dôležité výstupy overujte nezávisle od samotného vysvetlenia agenta.
 
 ## ✅ Kontrola pred Nasadením
 
