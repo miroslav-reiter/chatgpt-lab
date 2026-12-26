@@ -128,6 +128,25 @@ Over obnovu po znovunačítaní, kombináciu filtrov, správnu interpretáciu d�
 Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
 ```
 
+**Verzia bez označení GCSE - priamo na skopírovanie**
+
+```text
+Vytvor osobnú aplikáciu TODO v HTML, CSS a JavaScripte.
+
+Spravujem osobné povinnosti, termíny a opakované činnosti. Potrebujem súkromné rozhranie pre jedného používateľa.
+
+Vytvor samostatný lokálny projekt s index.html, style.css a app.js, bez servera. Vzorový tasks.json s položkami id, title, description, category, priority, dueDate, status, createdAt, completedAt vytvor len vtedy, ak chýba.
+
+Funkčná lokálna aplikácia s prehľadom úloh, zachovaním údajov a návodom na používanie.
+
+Vytvor úvodný prehľad a editovateľný zoznam. Oddel prezentáciu, dátový model a ukladanie localStorage; export/import JSON musí umožniť obnoviť údaje po výmene prehliadača. Pred odstránením úlohy vyžiadaj potvrdenie.
+
+Pracuj iba v samostatnom schválenom testovacom projekte. Použi lokálne alebo anonymizované dáta, nevyžaduj prihlasovanie k reálnym službám ani produkčné oprávnenia. Zachovaj existujúce súbory a cudzie zmeny; prípadné ďalšie závislosti najprv zdôvodni a pred inštaláciou vyžiadaj súhlas.
+
+Over obnovu po znovunačítaní, kombináciu filtrov, správnu interpretáciu dátumu a chybové správanie pri poškodenom JSON. Neuvádzaj úspech bez vykonanej kontroly.
+Pridaj README s návodom na spustenie, štruktúrou súborov a zdrojmi. Na záver uveď zmenené súbory, skutočne vykonané kontroly a známe obmedzenia. Nevydávaj neoverený výsledok za hotový.
+```
+
 **Očakávaný výstup:** nová lokálna aplikácia, príslušné zdrojové súbory, návod na spustenie a prehľad vykonaných kontrol. Pri ďalšom dopyte zadajte jednu konkrétnu zmenu, napríklad zlepšenie filtrovania alebo mobilného zobrazenia, a zachovajte už fungujúce časti.
 
 **Oficiálne návody OpenAI:** [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), [Codex environments](https://learn.chatgpt.com/docs/environments/modes), [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments), [Worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) a [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security).
