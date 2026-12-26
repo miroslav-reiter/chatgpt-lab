@@ -78,6 +78,7 @@ Pri prvom použití Codexu si najprv vyberte jednoduchý, samostatný projekt a 
 **Dynamický diagram (Mermaid)**
 
 ```mermaid
+%%{init: {"flowchart": {"rankSpacing": 20, "nodeSpacing": 22, "padding": 10}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TB
     A["🔑 1. Prihlásenie"] --> B{"2. Prostredie?"}
     B --> L["💻 Lokálne"]
