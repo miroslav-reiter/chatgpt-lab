@@ -385,130 +385,130 @@ Codex je AI agent OpenAI pre tvorbu, ladenie, testovanie a kontrolu softvéru. P
 
 ### 🧩 Dvadsať Praktických Projektov pre Začiatočníkov
 
-Každý projekt vytvárajte lokálne v samostatnom testovacom priečinku s fiktívnymi údajmi. Nepoužívajte produkčné dáta ani externé služby. Podrobnejšie zadania, testy a očakávané výstupy: [Dvadsať Praktických Projektov](ChatGPT_Codex.md#-dvadsať-praktických-projektov).
+Desať osobných a desať firemných projektov s konkrétnymi dopytmi pre Codex. Pri práci používajte vlastné autorizované podklady, anonymizované alebo vzorové dáta. Rozšírený opis účelu, funkcií a požadovaného výstupu: [Dvadsať Praktických Projektov](ChatGPT_Codex.md#-dvadsať-praktických-projektov).
 
 #### 🏠 Osobné Projekty
 
 **🗂️ 1. Osobný TODO Zoznam**
 
 ```text
-Vytvor lokálny TODO zoznam. Pridaj, dokonči a odstráň úlohu, prázdny vstup odmietni. Otestuj akcie.
+Vytvor lokálny osobný TODO zoznam s prioritami, termínmi, filtrovaním podľa stavu a ukladaním v prehliadači.
 ```
 
 **💶 2. Osobný Rozpočet a Výdavky z CSV**
 
 ```text
-Spracuj fiktívny CSV rozpočet a súčty kategórií. Test: 20 + 10 + 15 = 45 €.
+Vytvor prehľad osobného rozpočtu z lokálneho CSV s kategóriami výdavkov, mesačnými súčtami a grafom.
 ```
 
 **🧮 3. Kalkulačka s Validáciou**
 
 ```text
-Vytvor lokálnu kalkulačku štyroch operácií. Ošetri nečíselný vstup a delenie nulou. Test: 12 / 3 = 4.
+Vytvor lokálnu kalkulačku s históriou výpočtov, validáciou vstupov a zrozumiteľnými chybovými hláseniami.
 ```
 
 **📝 4. Generátor Markdown Poznámok**
 
 ```text
-Vytvor lokálny generátor poznámok do Markdownu. Test: názov je H1, úlohy sú checkboxy. Neprepisuj súbory.
+Vytvor generátor štruktúrovaných Markdown poznámok s náhľadom a exportom do nového súboru.
 ```
 
-**🎓 5. Osobný Kvíz z Fiktívnych Otázok**
+**🎓 5. Osobný Kvíz a Opakovanie**
 
 ```text
-Vytvor lokálny kvíz z piatich fiktívnych otázok. Zobraz skóre a odpovede. Test: 5 správnych = 100 %.
+Vytvor osobný kvíz z mojich učebných podkladov, s vyhodnotením odpovedí a prehľadom tém na zopakovanie.
 ```
 
 **📚 6. Katalóg Kníh s Vyhľadávaním**
 
 ```text
-Vytvor lokálny katalóg fiktívnych kníh s vyhľadávaním. Test: neexistujúci názov vráti 0 výsledkov.
+Vytvor lokálny katalóg kníh s vyhľadávaním podľa autora, názvu, kategórie a stavu čítania.
 ```
 
 **📅 7. Plánovač Štúdia**
 
 ```text
-Vytvor lokálny plán podľa dní a minút. Test: dve úlohy po 30 min = 60 min.
+Vytvor plánovač štúdia s prioritami, termínmi, odhadom času a týždenným prehľadom.
 ```
 
 **🧹 8. Lokálny Organizátor Súborov v Režime Náhľadu**
 
 ```text
-Vytvor náhľad triedenia testovacích súborov podľa prípon. Test: TXT a PNG sú správne zaradené. Nič nepresúvaj ani nemaž.
+Vytvor lokálny organizátor súborov podľa prípon a dátumu. Zobraz iba návrh usporiadania, nič nepresúvaj ani nemaž.
 ```
 
 **🥗 9. Plánovač Jedál a Nákupného Zoznamu**
 
 ```text
-Vytvor lokálny plán jedál a nákupný zoznam. Test: dve jedlá po 2 vajcia = 4 vajcia. Žiadne objednávky.
+Vytvor lokálny plánovač jedál s týždenným menu, počtom porcií a zoskupeným nákupným zoznamom.
 ```
 
 **🏃 10. Denník Osobných Návykov a Aktivít**
 
 ```text
-Vytvor lokálny denník aktivít s minútami. Test: 15 + 20 = 35 min, neplatný čas odmietni.
+Vytvor lokálny denník osobných návykov a aktivít s dennými záznamami, cieľmi a týždenným prehľadom.
 ```
 
 #### 🏢 Firemné a Pracovné Projekty
 
-**📊 1. Dashboard Fiktívnych Predajov z CSV**
+**📊 1. Dashboard Predajov z CSV**
 
 ```text
-Vytvor lokálny dashboard fiktívnych predajov z CSV. Graf a súčty kategórií. Test: 100 + 50 = 150 €.
+Vytvor dashboard predajov z anonymizovaného CSV so súhrnom tržieb, kategóriami, obdobím a grafmi.
 ```
 
-**🛠️ 2. Validátor CSV a Testovacích Dát**
+**🛠️ 2. Validátor CSV a Dát**
 
 ```text
-Odhaľ prázdne povinné polia a neplatné čísla v testovacom CSV. Test: označ chyby, súbor nemeň.
+Vytvor validátor CSV podľa povinných stĺpcov, dátových typov a formátu. Výstupom je samostatný report chýb.
 ```
 
 **📦 3. Evidencia Zásob Malého Podniku**
 
 ```text
-Vytvor lokálnu evidenciu fiktívnych zásob. Test: 10 kusov - 3 = 7; záporný stav odmietni.
+Vytvor evidenciu zásob s históriou pohybov, dostupným množstvom a upozornením na nízky stav.
 ```
 
 **🧾 4. Generátor Cenových Ponúk**
 
 ```text
-Vytvor lokálny generátor z fiktívnych položiek. Test: 2 × 30 + 10 = 70 €. Nič neodosielaj.
+Vytvor generátor návrhov cenových ponúk zo vzorových položiek s prehľadom cien a exportom PDF. Nič neodosielaj.
 ```
 
 **📥 5. Triedič Dopytov Zákazníkov**
 
 ```text
-Roztrieď fiktívne dopyty podľa témy a priority. Test: nejasnú správu označ na kontrolu; nič neodosielaj.
+Navrhni triedič anonymizovaných dopytov zákazníkov podľa témy, priority a potrebného ďalšieho kroku.
 ```
 
 **📑 6. Interná Evidencia Úloh a Tiketov**
 
 ```text
-Vytvor lokálnu evidenciu fiktívnych tiketov podľa stavu. Test: uzatvorené položky sa nezobrazia medzi otvorenými.
+Vytvor internú evidenciu úloh a tiketov s prioritami, zodpovednosťou, stavom a históriou zmien.
 ```
 
 **🕒 7. Evidencia Pracovného Času a Súhrny**
 
 ```text
-Vytvor lokálnu evidenciu fiktívnych časových záznamov. Test: 90 + 30 = 120 min; neplatný čas odmietni.
+Vytvor evidenciu pracovného času s denným a projektovým súhrnom, filtrovaním a exportom.
 ```
 
-**📈 8. Generátor Týždenného Reportu z Fiktívneho CSV**
+**📈 8. Generátor Týždenného Reportu z CSV**
 
 ```text
-Vytvor lokálny report z fiktívneho CSV, súčty za týždeň. Test: 25 + 15 = 40, uveď zdroje údajov.
+Vytvor generátor týždenného reportu z anonymizovaného CSV so súčtami, trendmi, odchýlkami a uvedením zdrojov.
 ```
 
 **🗃️ 9. Vyhľadávateľná Interná Znalostná Báza a FAQ**
 
 ```text
-Vytvor lokálnu vyhľadávateľnú bázu z fiktívnych FAQ. Test: neznáma otázka vráti „nenájdené“, nič nevymýšľaj.
+Vytvor vyhľadávateľnú internú znalostnú bázu z povolených vzorových FAQ s kategóriami a odkazom na zdroj odpovede.
 ```
 
 **✅ 10. Kontrola Kvality Exportu a Report Chýb**
 
 ```text
-Skontroluj fiktívny export podľa obchodných pravidiel. Test: duplicitu ID a nesúlad súčtu uveď v reporte. Originál nemeň.
+Vytvor kontrolu kvality exportu podľa obchodných pravidiel s reportom duplicít, nesúladov a návrhov opravy. Originál nemeň.
 ```
 
 ## 🔒 Bezpečnosť a ochrana údajov ChatGPT
