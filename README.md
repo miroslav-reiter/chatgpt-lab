@@ -377,6 +377,76 @@ Review my pending scheduled sends. Highlight anything stale, ambiguous, or unusu
 
 Text v hranatých zátvorkách nahraďte vlastným zadaním. Dostupnosť konkrétnych operácií závisí od povolení a kompatibility klienta. Rozhranie a názvy sú podľa dodanej snímky; oficiálne zdroje: [MCP Emails - Pomoc a pracovné postupy](https://mcpemails.com/help) a [MCP Emails - dokumentácia a oprávnenia](https://mcpemails.com/docs).
 
+## 🛠️ ChatGPT Codex a Vibe Coding
+
+Codex je AI agent OpenAI pre tvorbu, ladenie, testovanie a kontrolu softvéru. Pri Vibe Codingu opisujeme požadované správanie prirodzeným jazykom a iterujeme podľa výsledku. Pri riadenom vývoji navyše kontrolujeme kód, testy, Git diff, bezpečnosť a oprávnenia.
+
+**Kompletný návod, 17 snímok rozhrania a podrobné cvičenia:** [ChatGPT Codex a Vibe Coding](ChatGPT_Codex.md).
+
+### 🧩 Desať Praktických Projektov pre Začiatočníkov
+
+Každý projekt vytvárajte lokálne v samostatnom testovacom priečinku s fiktívnymi údajmi. Nepoužívajte produkčné dáta ani externé služby. Podrobnejšie zadania, testy a očakávané výstupy: [Desať Praktických Projektov](ChatGPT_Codex.md#-desať-praktických-projektov).
+
+**🗂️ 1. Osobný TODO Zoznam**
+
+```text
+Vytvor lokálny TODO zoznam v HTML, CSS a JS. Pridaj, dokonči a odstráň úlohu. Prázdny vstup odmietni. Otestuj všetky tri akcie.
+```
+
+**💶 2. Rozpočet a Výdavky z CSV**
+
+```text
+Spracuj fiktívny CSV rozpočet v Pythone. Vypíš výdavky podľa kategórie a spolu. Test: 20 + 10 + 15 = 45 €.
+```
+
+**🧮 3. Kalkulačka s Validáciou**
+
+```text
+Vytvor lokálnu kalkulačku štyroch operácií. Ošetri nečíselný vstup a delenie nulou. Test: 12 / 3 = 4.
+```
+
+**📝 4. Generátor Markdown Zápisu a README**
+
+```text
+Vytvor lokálny generátor zápisu do Markdownu zo zadaného názvu, poznámok a úloh. Test: výstup má H1 a zoznam úloh.
+```
+
+**🎓 5. Kvíz s Vyhodnotením z Fiktívnych Otázok**
+
+```text
+Vytvor lokálny kvíz z piatich fiktívnych otázok. Zobraz skóre a správne odpovede. Test: päť správnych = 100 %.
+```
+
+**📊 6. Dashboard Fiktívnych Predajov z CSV**
+
+```text
+Vytvor dashboard fiktívnych predajov z CSV bez externých služieb. Súčet a graf podľa kategórie. Test: 100 + 50 = 150 €.
+```
+
+**📚 7. Katalóg Kníh a Kurzov s Vyhľadávaním**
+
+```text
+Vytvor lokálny katalóg kníh s vyhľadávaním podľa názvu. Použi fiktívne údaje. Test: hľadanie neexistujúceho názvu má 0 výsledkov.
+```
+
+**📅 8. Plánovač Štúdia**
+
+```text
+Vytvor lokálny plánovač štúdia podľa dní a odhadovaných minút. Test: dve úlohy po 30 min = 60 min.
+```
+
+**🧹 9. Lokálny Organizátor Súborov v Režime Náhľadu**
+
+```text
+Navrhni lokálny organizátor súborov podľa prípon, iba náhľad. Test: TXT a PNG zaradí správne. Nič nepresúvaj ani nemaž.
+```
+
+**🛠️ 10. Validátor CSV a Testovacích Dát**
+
+```text
+Vytvor Python validátor testovacieho CSV. Odhaľ prázdne povinné polia a neplatné čísla. Test: chybné riadky oznámi, súbor nemení.
+```
+
 ## 🔒 Bezpečnosť a ochrana údajov ChatGPT
 
 1. **Nezdieľame prihlasovacie tajomstvá.** Heslá, API kľúče, tokeny, obnovovacie kódy MFA a privátne kľúče nevkladáme do promptov, príloh, snímok obrazovky, pamäte ani vlastných pokynov. Na bezpečné uloženie používame schváleného správcu hesiel alebo úložisko tajomstiev. Pri úniku kľúč odvoláme a vytvoríme nový.
