@@ -9,24 +9,23 @@ Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovnýc
 ## 📑 Obsah
 
 1. [Cieľové skupiny](#-cieľové-skupiny)
-2. [Čo sa naučíme?](#-čo-sa-naučíme)
-3. [Čo je Codex?](#-čo-je-codex)
+2. [Čo je Codex?](#-čo-je-codex)
    - [Ako začať s ChatGPT Codex?](#-ako-začať-s-chatgpt-codex)
-4. [Čo je Vibe Coding?](#-čo-je-vibe-coding)
-5. [Codex v rôznych rozhraniach](#%EF%B8%8F-codex-v-rôznych-rozhraniach)
-6. [Pracovný postup s Codexom](#-pracovný-postup-s-codexom)
-7. [Používateľské rozhranie a prvé spustenie](#-používateľské-rozhranie-a-prvé-spustenie)
-8. [Pracovné nastavenia](#%EF%B8%8F-pracovné-nastavenia)
-9. [Ako napísať kvalitný dopyt?](#%EF%B8%8F-ako-napísať-kvalitný-dopyt)
-10. [Dvadsať praktických projektov](#-dvadsať-praktických-projektov)
+3. [Čo je Vibe Coding?](#-čo-je-vibe-coding)
+4. [Codex v rôznych rozhraniach](#%EF%B8%8F-codex-v-rôznych-rozhraniach)
+5. [Pracovný postup s Codexom](#-pracovný-postup-s-codexom)
+6. [Používateľské rozhranie a prvé spustenie](#-používateľské-rozhranie-a-prvé-spustenie)
+7. [Pracovné nastavenia](#%EF%B8%8F-pracovné-nastavenia)
+8. [Ako napísať kvalitný dopyt?](#%EF%B8%8F-ako-napísať-kvalitný-dopyt)
+9. [Dvadsať praktických projektov](#-dvadsať-praktických-projektov)
     - [Osobné projekty](#-osobné-projekty)
     - [Firemné a pracovné projekty](#-firemné-a-pracovné-projekty)
-11. [Pokyny v AGENTS.md](#-pokyny-v-agentsmd)
-12. [Git, vetvy a pracovné stromy](#-git-vetvy-a-pracovné-stromy)
-13. [Plánovanie, ladenie a revízia](#-plánovanie-ladenie-a-revízia)
-14. [Testovanie a bezpečnosť](#-testovanie-a-bezpečnosť)
-15. [Kontrola pred nasadením](#-kontrola-pred-nasadením)
-16. [Oficiálne zdroje a materiály](#-oficiálne-zdroje-a-materiály)
+10. [Pokyny v AGENTS.md](#-pokyny-v-agentsmd)
+11. [Git, vetvy a pracovné stromy](#-git-vetvy-a-pracovné-stromy)
+12. [Plánovanie, ladenie a revízia](#-plánovanie-ladenie-a-revízia)
+13. [Testovanie a bezpečnosť](#-testovanie-a-bezpečnosť)
+14. [Kontrola pred nasadením](#-kontrola-pred-nasadením)
+15. [Oficiálne zdroje a materiály](#-oficiálne-zdroje-a-materiály)
 
 ## 👥 Cieľové Skupiny
 
@@ -42,19 +41,6 @@ Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovnýc
 | 8 | Tvorcovia prototypov | IT administrátori |
 | 9 | Záujemcovia o automatizáciu | Produktoví manažéri |
 | 10 | Juniorní vývojári | Odborníci na kybernetickú bezpečnosť |
-
-## 🎯 Čo sa Naučíme?
-
-1. **Čo je Codex a na čo sa používa?** Codex je AI agent určený na softvérový vývoj. Pracuje s dostupným kontextom projektu a nástrojmi, aby mohol čítať, navrhovať a upravovať kód či spúšťať povolené kontroly. Používateľ musí posúdiť, či výsledok zodpovedá zadaniu.
-2. **Čo znamená Vibe Coding?** Ide o prístup k tvorbe softvéru, pri ktorom človek opisuje, čo chce, a AI generuje implementáciu. V pôvodnom význame výrazne obmedzuje čítanie kódu a sústreďuje sa na správanie prototypu. Pri profesionálnom vývoji treba doplniť riadenie zmien, revíziu, testy a bezpečnosť.
-3. **Kde nájdeme Codex a ako začať?** Codex je dostupný v podporovaných rozhraniach ChatGPT, CLI, IDE a cloudovom prostredí. Najprv vyberieme správne pracovisko a testovací projekt. Vytvoríme jednoduchú lokálnu úlohu, nie zmenu kritického systému.
-4. **Ako zvoliť prostredie a oprávnenia?** Rozlíšime miestny počítač od vzdialeného prostredia. Agent má mať iba prístup nevyhnutný na danú úlohu. Zápis mimo projektu, práca s internetom alebo citlivé akcie závisia od nastavenia a schválenia.
-5. **Ako napísať kvalitný dopyt?** Dopyt obsahuje cieľ, kontext, hranice, požadovaný výstup a overiteľné kritériá. Namiesto „urob aplikáciu“ opíšeme, komu je určená a ako má fungovať. Vyžiadame si dôkazy o testovaní a súhrn zmenených súborov.
-6. **Ako vytvoriť prototyp aplikácie?** Začneme najmenšou funkčnou verziou, napríklad lokálnym TODO zoznamom. Určíme technológie, použijeme fiktívne údaje a otestujeme základné scenáre. Potom postupne vylepšujeme používateľské rozhranie a funkcie.
-7. **Ako plánovať a opravovať chyby?** Pri väčšej zmene si vyžiadame plán bez úprav. Chybu najskôr reprodukujeme, určíme príčinu a zmeníme iba nevyhnutné časti. Regresný test potvrdí, že oprava sa nevrátila a nepoškodila existujúce funkcie.
-8. **Ako pracovať s Gitom a diffom?** Vetva umožňuje oddeliť vlastný experiment od hlavného vývoja a pracovný strom môže izolovať súbory na samostatnom mieste. Diff ukazuje vykonané zmeny. Pred commitom alebo prijatím pull requestu skontrolujeme rozsah aj jednotlivé zmenené riadky.
-9. **Ako otestovať a skontrolovať kód?** Testujeme bežné, hraničné a chybné vstupy, nie iba úspešný scenár. Skontrolujeme aj regresie, prístupnosť a neúmyselné zmeny. Výsledok testovania musí byť založený na skutočne vykonaných testoch.
-10. **Ako bezpečne nasadiť výsledok?** Najprv musí byť schválená funkčnosť a rozsah zmien, nasledujú bezpečnostné kontroly a záloha. Nasadzujeme do pripraveného prostredia s plánom návratu. Produkčné nasadenie nikdy nespúšťame iba na základe neovereného návrhu agenta.
 
 ## 💡 Čo je Codex?
 
@@ -92,18 +78,18 @@ Pri prvom použití Codexu si najprv vyberte jednoduchý, samostatný projekt a 
 **Dynamický diagram (Mermaid)**
 
 ```mermaid
-flowchart TD
+flowchart TB
     A["🔑 1. Prihlásenie"] --> B{"2. Prostredie?"}
-    B --> L["💻 Lokálny projekt"]
-    B --> C["☁️ Cloud / GitHub"]
+    B --> L["💻 Lokálne"]
+    B --> C["☁️ Cloud"]
     L --> P["📁 3. Projekt"]
     C --> P
-    P --> S["🔐 4. Oprávnenia"]
-    S --> T["🎯 5. Prvý dopyt"]
+    P --> S["🔐 4. Prístupy"]
+    S --> T["🎯 5. Dopyt"]
     T --> I["🛠️ 6. Vykonanie"]
-    I --> V["✅ 7. Overenie"]
+    I --> V["✅ 7. Kontrola"]
     V --> D{"V poriadku?"}
-    D -->|Áno| R["Výsledok / commit"]
+    D -->|Áno| R["✅ Commit"]
     D -->|Nie| F["🔁 Oprava"]
     F --> I
 
