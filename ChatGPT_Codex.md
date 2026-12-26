@@ -78,30 +78,26 @@ Pri prvom použití Codexu si najprv vyberte jednoduchý, samostatný projekt a 
 **Dynamický diagram (Mermaid)**
 
 ```mermaid
-%%{init: {"flowchart": {"rankSpacing": 20, "nodeSpacing": 22, "padding": 10}, "themeVariables": {"fontSize": "16px"}}}%%
 flowchart TB
-    A["🔑 1. Prihlásenie"] --> B{"2. Prostredie?"}
-    B --> L["💻 Lokálne"]
-    B --> C["☁️ Cloud"]
-    L --> P["📁 3. Projekt"]
+    A["🔑 1. Prihlásenie"]
+    A --> L["💻 2. Lokálne"]
+    A --> C["☁️ 2. Cloud"]
+    L --> P["📁 3. Projekt<br/>🔐 4. Prístupy<br/>🎯 5. Dopyt"]
     C --> P
-    P --> S["🔐 4. Prístupy"]
-    S --> T["🎯 5. Dopyt"]
-    T --> I["🛠️ 6. Vykonanie"]
+    P --> I["🛠️ 6. Vykonanie"]
     I --> V["✅ 7. Kontrola"]
-    V --> D{"V poriadku?"}
-    D -->|Áno| R["✅ Commit"]
-    D -->|Nie| F["🔁 Oprava"]
+    V -->|V poriadku| R["✅ Commit"]
+    V -->|Chyba| F["🔁 Oprava"]
     F --> I
 
     classDef normal fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
     classDef local fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
     classDef cloud fill:#f1e8fa,stroke:#7137a5,color:#172033,stroke-width:2px;
     classDef caution fill:#fff0d6,stroke:#a64b00,color:#172033,stroke-width:2px;
-    class A,B,P,T,I,V,D normal;
+    class A,P,I,V normal;
     class L,R local;
     class C cloud;
-    class S,F caution;
+    class F caution;
 ```
 
 Cloudová úloha má vlastné pracovné prostredie; lokálne súbory sa v nej automaticky neobjavia. Konkrétne voľby prostredia, prístupov a schvaľovaní sa riadia vašou verziou klienta, predplatným a politikami pracovného priestoru. Pred zmenou projektu si overte, v akom prostredí agent skutočne pracuje.
