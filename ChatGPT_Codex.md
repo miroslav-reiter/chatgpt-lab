@@ -11,6 +11,7 @@ Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovnýc
 1. [Cieľové skupiny](#-cieľové-skupiny)
 2. [Čo sa naučíme?](#-čo-sa-naučíme)
 3. [Čo je Codex?](#-čo-je-codex)
+   - [Ako začať s ChatGPT Codex?](#-ako-začať-s-chatgpt-codex)
 4. [Čo je Vibe Coding?](#-čo-je-vibe-coding)
 5. [Codex v rôznych rozhraniach](#%EF%B8%8F-codex-v-rôznych-rozhraniach)
 6. [Pracovný postup s Codexom](#-pracovný-postup-s-codexom)
@@ -67,6 +68,70 @@ Návod obsahuje 17 snímok používateľského rozhrania, vysvetlenie pracovnýc
 | 📚 Porozumenie | Vysvetlenie cudzieho projektu, dátových štruktúr a architektúry |
 
 Zdroj: [OpenAI Codex](https://openai.com/codex/) a [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan). Súvisiace základy agentov a agentickej slučky: [ChatGPT a AI Agenti](ChatGPT_Agenti.md).
+
+## 🚀 Ako Začať s ChatGPT Codex?
+
+Pri prvom použití Codexu si najprv vyberte jednoduchý, samostatný projekt a ujasnite si, kde sa majú kód a výsledné súbory nachádzať. Agent potrebuje správny pracovný kontext, konkrétne zadanie a primeraný rozsah prístupov. Nasledujúcich sedem krokov je odporúčaný pracovný postup nezávislý od toho, či používate desktopovú aplikáciu, CLI, IDE alebo podporované cloudové prostredie.
+
+### Sedem Krokov od Prihlásenia po Výsledok
+
+| N | Krok | Čo Treba Urobiť |
+| ---: | --- | --- |
+| 1 | 🔑 Prihlásenie | Prihláste sa do ChatGPT a v podporovanej aplikácii vyberte **Codex**; môžete využiť aj podporovaný CLI alebo IDE klient podľa oficiálneho návodu |
+| 2 | 💻 Výber prostredia | Pri práci na vlastnom počítači zvoľte lokálny projekt alebo pracovný adresár v IDE/CLI. Pri cloudovej práci zvoľte dostupné vzdialené prostredie a výhradne schválený repozitár GitHub, ak ho úloha potrebuje |
+| 3 | 📁 Príprava projektu | Vytvorte malý nový projekt alebo pracujte s kópiou, novou Git vetvou či pracovným stromom. Overte potrebné závislosti a zachovajte pôvodné súbory |
+| 4 | 🔐 Nastavenie oprávnení | Overte pracovný adresár, minimálne potrebné prístupy, schvaľovania akcií a hranice sandboxu (izolovaného pracovného prostredia). Nepovoľujte širší prístup k osobným alebo produkčným údajom a nevkladajte tajomstvá |
+| 5 | 🎯 Prvý dopyt | Formulujte konkrétny cieľ, potrebný kontext, vstupy, požadovaný výstup a obmedzenia. Pri rozsiahlejšej úlohe si najprv vyžiadajte plán |
+| 6 | 🛠️ Vykonanie po krokoch | Realizujte menšie zmeny postupne, priebežne kontrolujte výstup, príkazy, dotknuté súbory a Git diff |
+| 7 | ✅ Overenie a iterácia | Spustite alebo prezrite výsledok, overte funkčnosť a napravte konkrétne zistenia. Commit vykonajte až po kontrole, nie automaticky bez overenia zmien |
+
+**Statická schéma prvých krokov**
+
+![Ako začať s ChatGPT Codex: sedem krokov s výberom lokálneho alebo cloudového prostredia a slučkou iterácie](ai_obrazky/codex/codex-prve-kroky.svg)
+
+**Dynamický diagram (Mermaid)**
+
+```mermaid
+flowchart TD
+    A["🔑 1. Prihlásenie"] --> B{"2. Prostredie?"}
+    B --> L["💻 Lokálny projekt"]
+    B --> C["☁️ Cloud / GitHub"]
+    L --> P["📁 3. Projekt"]
+    C --> P
+    P --> S["🔐 4. Oprávnenia"]
+    S --> T["🎯 5. Prvý dopyt"]
+    T --> I["🛠️ 6. Vykonanie"]
+    I --> V["✅ 7. Overenie"]
+    V --> D{"V poriadku?"}
+    D -->|Áno| R["Výsledok / commit"]
+    D -->|Nie| F["🔁 Oprava"]
+    F --> I
+
+    classDef normal fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
+    classDef local fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
+    classDef cloud fill:#f1e8fa,stroke:#7137a5,color:#172033,stroke-width:2px;
+    classDef caution fill:#fff0d6,stroke:#a64b00,color:#172033,stroke-width:2px;
+    class A,B,P,T,I,V,D normal;
+    class L,R local;
+    class C cloud;
+    class S,F caution;
+```
+
+Cloudová úloha má vlastné pracovné prostredie; lokálne súbory sa v nej automaticky neobjavia. Konkrétne voľby prostredia, prístupov a schvaľovaní sa riadia vašou verziou klienta, predplatným a politikami pracovného priestoru. Pred zmenou projektu si overte, v akom prostredí agent skutočne pracuje.
+
+### Prvý Konkrétny Dopyt do Codexu
+
+```text
+Vytvor v samostatnom lokálnom priečinku jednoduchý prehľad osobných
+úloh v HTML, CSS a JavaScripte. Umožni zadávať priority a termíny,
+filtrovať podľa stavu a ukladať údaje v prehliadači.
+Pridaj návod na spustenie, skontroluj funkčnosť a zhrň zmenené súbory.
+Nepoužívaj externé služby ani produkčné dáta.
+```
+
+**Očakávaný výstup:** nová lokálna aplikácia, príslušné zdrojové súbory, návod na spustenie a prehľad vykonaných kontrol. Pri ďalšom dopyte zadajte jednu konkrétnu zmenu, napríklad zlepšenie filtrovania alebo mobilného zobrazenia, a zachovajte už fungujúce časti.
+
+**Oficiálne návody OpenAI:** [Using Codex with your ChatGPT plan](https://help.openai.com/en/articles/11369540-using-codex-with-your-chatgpt-plan), [Codex environments](https://learn.chatgpt.com/docs/environments/modes), [Cloud environments](https://learn.chatgpt.com/docs/environments/cloud-environments), [Worktrees](https://learn.chatgpt.com/docs/environments/git-worktrees) a [Agent approvals & security](https://learn.chatgpt.com/docs/agent-approvals-security).
 
 ## 💡 Čo je Vibe Coding?
 
