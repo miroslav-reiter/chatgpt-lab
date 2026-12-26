@@ -383,20 +383,22 @@ Codex je AI agent OpenAI pre tvorbu, ladenie, testovanie a kontrolu softvéru. P
 
 **Kompletný návod, 17 snímok rozhrania a podrobné cvičenia:** [ChatGPT Codex a Vibe Coding](ChatGPT_Codex.md).
 
-### 🧩 Desať Praktických Projektov pre Začiatočníkov
+### 🧩 Dvadsať Praktických Projektov pre Začiatočníkov
 
-Každý projekt vytvárajte lokálne v samostatnom testovacom priečinku s fiktívnymi údajmi. Nepoužívajte produkčné dáta ani externé služby. Podrobnejšie zadania, testy a očakávané výstupy: [Desať Praktických Projektov](ChatGPT_Codex.md#-desať-praktických-projektov).
+Každý projekt vytvárajte lokálne v samostatnom testovacom priečinku s fiktívnymi údajmi. Nepoužívajte produkčné dáta ani externé služby. Podrobnejšie zadania, testy a očakávané výstupy: [Dvadsať Praktických Projektov](ChatGPT_Codex.md#-dvadsať-praktických-projektov).
+
+#### 🏠 Osobné Projekty
 
 **🗂️ 1. Osobný TODO Zoznam**
 
 ```text
-Vytvor lokálny TODO zoznam v HTML, CSS a JS. Pridaj, dokonči a odstráň úlohu. Prázdny vstup odmietni. Otestuj všetky tri akcie.
+Vytvor lokálny TODO zoznam. Pridaj, dokonči a odstráň úlohu, prázdny vstup odmietni. Otestuj akcie.
 ```
 
-**💶 2. Rozpočet a Výdavky z CSV**
+**💶 2. Osobný Rozpočet a Výdavky z CSV**
 
 ```text
-Spracuj fiktívny CSV rozpočet v Pythone. Vypíš výdavky podľa kategórie a spolu. Test: 20 + 10 + 15 = 45 €.
+Spracuj fiktívny CSV rozpočet a súčty kategórií. Test: 20 + 10 + 15 = 45 €.
 ```
 
 **🧮 3. Kalkulačka s Validáciou**
@@ -405,46 +407,108 @@ Spracuj fiktívny CSV rozpočet v Pythone. Vypíš výdavky podľa kategórie a 
 Vytvor lokálnu kalkulačku štyroch operácií. Ošetri nečíselný vstup a delenie nulou. Test: 12 / 3 = 4.
 ```
 
-**📝 4. Generátor Markdown Zápisu a README**
+**📝 4. Generátor Markdown Poznámok**
 
 ```text
-Vytvor lokálny generátor zápisu do Markdownu zo zadaného názvu, poznámok a úloh. Test: výstup má H1 a zoznam úloh.
+Vytvor lokálny generátor poznámok do Markdownu. Test: názov je H1, úlohy sú checkboxy. Neprepisuj súbory.
 ```
 
-**🎓 5. Kvíz s Vyhodnotením z Fiktívnych Otázok**
+**🎓 5. Osobný Kvíz z Fiktívnych Otázok**
 
 ```text
-Vytvor lokálny kvíz z piatich fiktívnych otázok. Zobraz skóre a správne odpovede. Test: päť správnych = 100 %.
+Vytvor lokálny kvíz z piatich fiktívnych otázok. Zobraz skóre a odpovede. Test: 5 správnych = 100 %.
 ```
 
-**📊 6. Dashboard Fiktívnych Predajov z CSV**
+**📚 6. Katalóg Kníh s Vyhľadávaním**
 
 ```text
-Vytvor dashboard fiktívnych predajov z CSV bez externých služieb. Súčet a graf podľa kategórie. Test: 100 + 50 = 150 €.
+Vytvor lokálny katalóg fiktívnych kníh s vyhľadávaním. Test: neexistujúci názov vráti 0 výsledkov.
 ```
 
-**📚 7. Katalóg Kníh a Kurzov s Vyhľadávaním**
+**📅 7. Plánovač Štúdia**
 
 ```text
-Vytvor lokálny katalóg kníh s vyhľadávaním podľa názvu. Použi fiktívne údaje. Test: hľadanie neexistujúceho názvu má 0 výsledkov.
+Vytvor lokálny plán podľa dní a minút. Test: dve úlohy po 30 min = 60 min.
 ```
 
-**📅 8. Plánovač Štúdia**
+**🧹 8. Lokálny Organizátor Súborov v Režime Náhľadu**
 
 ```text
-Vytvor lokálny plánovač štúdia podľa dní a odhadovaných minút. Test: dve úlohy po 30 min = 60 min.
+Vytvor náhľad triedenia testovacích súborov podľa prípon. Test: TXT a PNG sú správne zaradené. Nič nepresúvaj ani nemaž.
 ```
 
-**🧹 9. Lokálny Organizátor Súborov v Režime Náhľadu**
+**🥗 9. Plánovač Jedál a Nákupného Zoznamu**
 
 ```text
-Navrhni lokálny organizátor súborov podľa prípon, iba náhľad. Test: TXT a PNG zaradí správne. Nič nepresúvaj ani nemaž.
+Vytvor lokálny plán jedál a nákupný zoznam. Test: dve jedlá po 2 vajcia = 4 vajcia. Žiadne objednávky.
 ```
 
-**🛠️ 10. Validátor CSV a Testovacích Dát**
+**🏃 10. Denník Osobných Návykov a Aktivít**
 
 ```text
-Vytvor Python validátor testovacieho CSV. Odhaľ prázdne povinné polia a neplatné čísla. Test: chybné riadky oznámi, súbor nemení.
+Vytvor lokálny denník aktivít s minútami. Test: 15 + 20 = 35 min, neplatný čas odmietni.
+```
+
+#### 🏢 Firemné a Pracovné Projekty
+
+**📊 1. Dashboard Fiktívnych Predajov z CSV**
+
+```text
+Vytvor lokálny dashboard fiktívnych predajov z CSV. Graf a súčty kategórií. Test: 100 + 50 = 150 €.
+```
+
+**🛠️ 2. Validátor CSV a Testovacích Dát**
+
+```text
+Odhaľ prázdne povinné polia a neplatné čísla v testovacom CSV. Test: označ chyby, súbor nemeň.
+```
+
+**📦 3. Evidencia Zásob Malého Podniku**
+
+```text
+Vytvor lokálnu evidenciu fiktívnych zásob. Test: 10 kusov - 3 = 7; záporný stav odmietni.
+```
+
+**🧾 4. Generátor Cenových Ponúk**
+
+```text
+Vytvor lokálny generátor z fiktívnych položiek. Test: 2 × 30 + 10 = 70 €. Nič neodosielaj.
+```
+
+**📥 5. Triedič Dopytov Zákazníkov**
+
+```text
+Roztrieď fiktívne dopyty podľa témy a priority. Test: nejasnú správu označ na kontrolu; nič neodosielaj.
+```
+
+**📑 6. Interná Evidencia Úloh a Tiketov**
+
+```text
+Vytvor lokálnu evidenciu fiktívnych tiketov podľa stavu. Test: uzatvorené položky sa nezobrazia medzi otvorenými.
+```
+
+**🕒 7. Evidencia Pracovného Času a Súhrny**
+
+```text
+Vytvor lokálnu evidenciu fiktívnych časových záznamov. Test: 90 + 30 = 120 min; neplatný čas odmietni.
+```
+
+**📈 8. Generátor Týždenného Reportu z Fiktívneho CSV**
+
+```text
+Vytvor lokálny report z fiktívneho CSV, súčty za týždeň. Test: 25 + 15 = 40, uveď zdroje údajov.
+```
+
+**🗃️ 9. Vyhľadávateľná Interná Znalostná Báza a FAQ**
+
+```text
+Vytvor lokálnu vyhľadávateľnú bázu z fiktívnych FAQ. Test: neznáma otázka vráti „nenájdené“, nič nevymýšľaj.
+```
+
+**✅ 10. Kontrola Kvality Exportu a Report Chýb**
+
+```text
+Skontroluj fiktívny export podľa obchodných pravidiel. Test: duplicitu ID a nesúlad súčtu uveď v reporte. Originál nemeň.
 ```
 
 ## 🔒 Bezpečnosť a ochrana údajov ChatGPT
