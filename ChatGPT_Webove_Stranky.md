@@ -60,6 +60,27 @@ Ak chcete nasadiť vlastný lokálny projekt cez Sites, najskôr nechajte Codex 
 
 Súvisiaci návod: [ChatGPT Codex a Vibe Coding](ChatGPT_Codex.md).
 
+## 🎯 Cieľ (Goal) pri Tvorbe Webu
+
+Pri projekte, ktorý vyžaduje viac iterácií, nastavte konkrétny výsledok a podmienky dokončenia. Cieľ pomáha ChatGPT pokračovať v práci, kým dosiahne výsledok, pozastaví sa alebo potrebuje doplniť informácie. Na jednoduchú otázku alebo jednorazovú úpravu obvykle postačí bežný dopyt.
+
+V ukázanom desktopovom rozhraní napíšte `/` a vyberte položku **Cieľ** s označením „Nastavenie cieľa na dosiahnutie“. Príkaz `/goal` na podporovaných desktopových modeloch zapína Persistent mode, v ostatných prípadoch dostupný Goal mode. V Codex CLI a rozšírení IDE sa príkaz `/goal` používa na nastavenie dlhodobejšieho cieľa v existujúcej relácii. Ak ešte neviete presne, čo má byť výsledkom, najskôr si potvrďte plán a kritériá.
+
+| 🧩 Časť cieľa | Príklad |
+| --- | --- |
+| 🎯 Výsledok | Funkčné portfólio so štyrmi projektmi zo schváleného katalógu |
+| 📏 Kritériá dokončenia | Funkčné odkazy, bez vodorovného rolovania pri 360, 768 a 1440 px, dostupné ovládanie klávesnicou |
+| 🛡️ Hranice | Len testovacie podklady bez zberu údajov; žiadne zverejnenie bez schválenia |
+| ✅ Kontrola | Skutočne vykonané testy a otvorené nedostatky v stručnom výstupe |
+
+**Kopírovateľný príklad cieľa:** priložte [referenčný obrázok](materialy/weby/referencia-portfolio.png), [testovacie texty](materialy/weby/podklady-webu.md) a [katalóg projektov](materialy/weby/katalog-projektov.json). V rozhraní vyberte Cieľ a vložte tento text.
+
+```text
+Vytvor funkčný pracovný návrh slovenského portfólia podľa priloženého obrázka a testovacích podkladov. Zobraz presne všetky štyri projekty zo súboru katalog-projektov.json. Over, že navigácia a schválené odkazy fungujú, stránky pri šírkach 360, 768 a 1440 px nemajú vodorovné rolovanie a všetky ovládacie prvky sú dostupné klávesnicou. Zachovaj zjednané farby, hierarchiu a obsah. Pracuj iba s poskytnutými testovacími údajmi, nepridávaj zbieranie údajov ani externé služby. Ak chýba podklad alebo potrebuješ schválenie, zastav sa a opíš prekážku. Ulož pracovnú verziu a odovzdaj prehľad vykonaných testov, ich výsledkov a otvorených bodov. Nepublikuj ani nezdieľaj web bez môjho výslovného súhlasu.
+```
+
+Nastavenie cieľa nepridáva nové oprávnenia. V Goal mode môžete pomocou zobrazených ovládacích prvkov cieľ pozastaviť, obnoviť, upraviť či zrušiť. V Persistent mode môžete prácu priebežne usmerňovať. V oboch prípadoch overte dôkazy o výsledku a označte neoverené kontroly.
+
 ## 🖥️ Používateľské Rozhranie a Prvý Web
 
 ### 🌐 Priestor a Weby
@@ -412,3 +433,6 @@ Vytvor kategórie, vyhľadávanie, karty zdrojov a zrozumiteľnú správu pri nu
 8. [OpenAI Developers - Building frontend UIs with Codex and Figma](https://developers.openai.com/blog/building-frontend-uis-with-codex-and-figma)
 9. [MDN - Responsive web design](https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design)
 10. [W3C - WCAG 2.2 Quick Reference](https://www.w3.org/WAI/WCAG22/quickref/)
+11. [ChatGPT Learn - Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands?surface=app)
+12. [ChatGPT Learn - Long-running work](https://learn.chatgpt.com/docs/long-running-work)
+13. [OpenAI Developers - Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex)
