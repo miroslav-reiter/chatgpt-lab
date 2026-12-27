@@ -2,8 +2,6 @@
 
 Praktický návod na ovládanie ChatGPT Codex pomocou príkazov začínajúcich lomkou, plánovanie práce a riadenie dlhších úloh. Nadväzuje na [ChatGPT Codex a Vibe Coding](ChatGPT_Codex.md).
 
-> Stav podľa oficiálnej dokumentácie OpenAI dostupnej 27. decembra 2026. Funkcie závisia od konkrétnej aplikácie, modelu, účtu, verzie, pracovného prostredia a oprávnení. Nie každý príkaz je prítomný v každom rozhraní.
-
 ## 🧭 Čo je Command Palette
 
 Command Palette je ponuka príkazov, ktorou rýchlo meníte pracovný režim, spúšťate nástroje a spravujete kontext konverzácie. Nejde o príkazový riadok operačného systému.
