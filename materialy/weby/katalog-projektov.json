@@ -1,0 +1,30 @@
+[
+  {
+    "id": "projekt-001",
+    "title": "Návrh webovej stránky",
+    "category": "Webový dizajn",
+    "description": "Návrh informačnej stránky služby s hlavnou navigáciou a mobilným rozložením.",
+    "url": "https://learn.chatgpt.com/docs/sites/creating-a-site"
+  },
+  {
+    "id": "projekt-002",
+    "title": "Kontrola prístupnosti stránky",
+    "category": "Testovanie",
+    "description": "Prehľad klávesnicového ovládania, kontrastu a popisov ovládacích prvkov.",
+    "url": "https://www.w3.org/WAI/WCAG22/quickref/"
+  },
+  {
+    "id": "projekt-003",
+    "title": "Responsívny katalóg zdrojov",
+    "category": "Webový dizajn",
+    "description": "Prehľad dokumentačných odkazov s rozložením vhodným pre mobilné zariadenia.",
+    "url": "https://developer.mozilla.org/en-US/docs/Learn_web_development/Core/CSS_layout/Responsive_Design"
+  },
+  {
+    "id": "projekt-004",
+    "title": "Lokálny webový prototyp",
+    "category": "Programovanie",
+    "description": "Samostatná testovacia webová aplikácia s oddeleným HTML, CSS a JavaScriptom.",
+    "url": "https://developers.openai.com/codex/"
+  }
+]
