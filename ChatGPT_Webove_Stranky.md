@@ -4,6 +4,43 @@ ChatGPT Sites umožňuje vytvoriť webové stránky a jednoduché interaktívne 
 
 Pri lokálnom vývoji môže ChatGPT Codex vytvárať a upravovať zdrojové súbory HTML, CSS a JavaScript. Obe možnosti využívajú iteratívnu prácu s AI, ale líšia sa spôsobom uloženia projektu, testovania a sprístupnenia výsledku.
 
+## 🎙️ ChatGPT Voice pri Tvorbe Webu
+
+ChatGPT Voice, postavený na GPT-Live, umožňuje viesť prirodzený hlasový rozhovor v desktopovej aplikácii a podľa dostupných možností koordinovať úlohy v ChatGPT, Work a Codexe. Hlasom môžeme opísať návrh, komentovať priebeh práce, spresniť požiadavky alebo požiadať o kontrolu konkrétneho výsledku. Voice neznamená neobmedzený prístup k počítaču či zdieľanie obrazovky. Rozsah práce závisí od povolených nástrojov, účtu a pracovného priestoru.
+
+![Predstavujeme ChatGPT Voice v desktopovej aplikácii](materialy/weby/chatgpt-voice-uvod.png)
+
+| Spôsob | Použitie |
+| --- | --- |
+| 🎙️ Hlasový chat | Prirodzený dialóg, postupné spresňovanie a kontrola práce |
+| 📝 Diktovanie | Prepis reči na upraviteľný text, ktorý skontrolujete pred odoslaním |
+| ⌨️ Textový dopyt | Presné požiadavky, podklady, príkazy alebo dlhšie kritériá |
+
+### Spustenie hlasového chatu
+
+1. Otvorte novú úlohu alebo existujúcu úlohu, ktorá podporuje Voice.
+2. Vyberte možnosť začať hlasový chat. Pri prvom spustení povoľte prístup k mikrofónu.
+3. Na obrazovke **Vyber si hlas** zvoľte preferovaný hlas, napríklad Maple. Dostupná ponuka sa môže líšiť.
+4. Stlačte **Spustiť hlasový chat** a povedzte, čo má vzniknúť. V prípade potreby doplňte kontext alebo sa opýtajte na priebeh úlohy.
+
+![Výber hlasu Maple a tlačidlo Spustiť hlasový chat](materialy/weby/chatgpt-voice-vyber-hlasu.png)
+
+### Keď sa hlasový chat nepodarí spustiť
+
+Chyba **Microphone is already in use** znamená, že mikrofón sa už používa. Ukončite predchádzajúci hlasový chat, prípadne zistite, či mikrofón nepoužíva iná aplikácia. Skontrolujte aj povolenia mikrofónu. Desktopová aplikácia podporuje najviac jeden aktívny hlasový chat súčasne. Po vyriešení problému vyberte **Skúsiť znova**; ak sa Voice nespustí, zvoľte **Späť** a pokračujte diktovaním alebo textom.
+
+![Chyba Microphone is already in use a tlačidlo Skúsiť znova](materialy/weby/chatgpt-voice-mikrofon.png)
+
+### Praktický hlasový dopyt
+
+Priložte [vzorový obrázok](materialy/weby/referencia-portfolio.png), [testovacie texty](materialy/weby/podklady-webu.md) a [katalóg projektov](materialy/weby/katalog-projektov.json). Nasledujúci text povedzte nahlas alebo ho skopírujte do chatu.
+
+```text
+Vytvor pracovný návrh slovenského portfólia podľa môjho obrázka a testovacích textov. Chcem presne štyri projekty zo schváleného katalógu, jasnú navigáciu a kontaktný odkaz. Na mobile daj menu a karty pod seba, zachovaj farby a hierarchiu návrhu. Najprv mi ukáž náhľad a vysvetli, čo si vytvoril. Skontroluj šírky 360, 768 a 1440 pixelov, funkčnosť odkazov a ovládanie klávesnicou. Ak budem požadovať opravu, zmeň iba označenú časť a testy zopakuj. Nezbieraj údaje, nepridávaj externé služby a nič nepublikuj bez môjho výslovného súhlasu. Ak niečo chýba, zastav sa a opíš prekážku.
+```
+
+Ak agent niektorý hlasový pokyn pochopí nesprávne, objasnite ho. Výslovne potvrďte, ktorý prvok má zostať nezmenený. Pri dôležitých požiadavkách skontrolujte výsledok a zhrnutie v chate; hlasový prepis nemusí presne zachytiť každé slovo.
+
 ## 🧩 Prehľad Funkcií
 
 | Funkcia | Na Čo Slúži |
@@ -449,3 +486,6 @@ Vytvor kategórie, vyhľadávanie, karty zdrojov a zrozumiteľnú správu pri nu
 11. [ChatGPT Learn - Slash commands](https://learn.chatgpt.com/docs/reference/slash-commands?surface=app)
 12. [ChatGPT Learn - Long-running work](https://learn.chatgpt.com/docs/long-running-work)
 13. [OpenAI Developers - Using Goals in Codex](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex)
+14. [ChatGPT Learn - ChatGPT Voice](https://learn.chatgpt.com/docs/features/voice)
+15. [OpenAI Help Center - ChatGPT Voice](https://help.openai.com/en/articles/20001274-chatgpt-voice)
+16. [OpenAI Help Center - Voice Dictation FAQ](https://help.openai.com/en/articles/12168547-voice-dictation-faq)
