@@ -81,6 +81,19 @@ Vytvor funkčný pracovný návrh slovenského portfólia podľa priloženého o
 
 Nastavenie cieľa nepridáva nové oprávnenia. V Goal mode môžete pomocou zobrazených ovládacích prvkov cieľ pozastaviť, obnoviť, upraviť či zrušiť. V Persistent mode môžete prácu priebežne usmerňovať. V oboch prípadoch overte dôkazy o výsledku a označte neoverené kontroly.
 
+### ♾️ Persistent Mode pri Tvorbe Webu
+
+Persistent mode je režim pre dlhšie úlohy v desktopovej aplikácii, v ktorom môže Codex pokračovať v jednej rozpracovanej úlohe cez viac etáp, skúšať ďalšie zlepšenia v dohodnutom rozsahu a reagovať na spätnú väzbu. Na rozdiel od klasického Goal mode nejde o samostatný spravovaný objekt cieľa s jeho vlastným panelom úpravy a zrušenia. Pri tvorbe webu je vhodný najmä vtedy, keď ďalšia úprava závisí od zistení z predchádzajúceho testu.
+
+1. V nastaveniach desktopovej aplikácie (General) povoľte Persistent mode.
+2. Vyberte podporovaný model, aktivujte symbol ∞ pri ovládaní uvažovania alebo použite príkaz `/persistent` či `/goal`. Overte, že rozhranie zobrazuje Persistent.
+3. Zadajte konkrétny výsledok, podklady, kritériá dokončenia a hranice. Pri práci môžete priebežne dopĺňať spätnú väzbu.
+4. Výsledok overte; režim nerozširuje oprávnenia, nezaručuje dokončenie ani neznamená neobmedzené vykonávanie. Môže spotrebovať viac tokenov.
+
+**Príklad práce na webe:** v podporovanom režime vytvorte portfólio podľa [referenčného obrázka](materialy/weby/referencia-portfolio.png). Overte zobrazenie pri 360, 768 a 1440 px, funkčné odkazy a ovládanie klávesnicou. Opravte iba zistené nedostatky a kontroly zopakujte, najviac v troch cykloch. Pri nedostupnom vstupe alebo schválení sa zastavte. Odovzdajte uložený náhľad a výsledky testov bez publikovania.
+
+Podrobnejší opis režimov a príkazov nájdete v [Slash Commands and Modes](Slash_Commands_and_Modes.md), časť Persistent Mode.
+
 ## 🖥️ Používateľské Rozhranie a Prvý Web
 
 ### 🌐 Priestor a Weby
