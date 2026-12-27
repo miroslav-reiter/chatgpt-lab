@@ -18,8 +18,6 @@ V desktopovej aplikácii ChatGPT otvorte Codex, vyberte projekt a prostredie. Po
 | 🌐 ChatGPT web | Má vlastnú ponuku vo vstupnom poli. Nie je to úplná desktopová ani CLI sada príkazov Codex. |
 | 📱 Remote | Pri podporovanom pripojení možno z mobilu riadiť rozpracovanú úlohu, schvaľovať kroky a kontrolovať výsledky. Dostupnosť príkazov závisí od hostiteľa. |
 
-Podrobnosti: dokumentácia [1], [2], [3] a [6].
-
 ## 📋 Prehľad skutočných desktopových príkazov
 
 | Príkaz | Účel | Kedy je užitočný |
@@ -49,7 +47,50 @@ Podrobnosti: dokumentácia [1], [2], [3] a [6].
 | ✅ `/approve` | Jedno schválené opakovanie nedávno zamietnutého kroku automatického hodnotenia, ak je dostupné | Iba keď rozumiete zamietnutému kroku a výslovne ho chcete povoliť |
 | 🐾 `/pet` | Zobrazí alebo skryje desktopového spoločníka | Prispôsobenie rozhrania |
 
-Zoznam vychádza z aktuálnej referencie [2]. Niektoré inštalácie môžu mať ďalšie príkazy, zapnuté skilly alebo používateľské prompty. Samotné napísanie neznámeho príkazu negarantuje spustenie funkcie. V dokumentácii CLI [3] nájdete samostatný katalóg terminálových príkazov a parametrov.
+Zoznam vychádza z [referencie desktopových slash príkazov](https://learn.chatgpt.com/docs/reference/slash-commands). Niektoré inštalácie môžu mať ďalšie príkazy, zapnuté skilly alebo používateľské prompty. Samotné napísanie neznámeho príkazu negarantuje spustenie funkcie. V [dokumentácii Codex CLI](https://developers.openai.com/codex/cli/slash-commands) nájdete samostatný katalóg terminálových príkazov a parametrov.
+
+### 🧭 Ako spolu súvisia príkazy a režimy
+
+Nasledujúca schéma ukazuje možnosti pracovného postupu. Nejde o povinnú sériu príkazov. Pri jednoduchom zadaní môžete začať rovno bežným dopytom; pri komplexnej práci si najprv vyjasnite plán.
+
+```mermaid
+flowchart TD
+    A["Projekt a zámer"] --> B{"Je potrebné plánovanie?"}
+    B -->|Áno| P["/plan - rozbor a návrh"]
+    B -->|Nie| C{"Rozsah a oprávnenia jasné?"}
+    P --> R["Kontrola návrhu človekom"]
+    R -->|Treba spresniť| P
+    R -->|Schválené| C
+    C -->|Nie| Q["Upresniť alebo počkať na súhlas"]
+    Q --> C
+    C -->|Áno| M{"Typ práce a dostupný model"}
+    M -->|Krátka úloha| N["Bežný dopyt"]
+    M -->|Goal mode| G["/goal - spravovaný cieľ"]
+    M -->|Persistent podporovaný| T["/goal alebo /persistent"]
+    N --> E["Vykonať schválený krok"]
+    G --> E
+    T --> E
+    E --> V["Testy a kontrola výsledku"]
+    V -->|Treba opravu| C
+    V -->|Kód na kontrolu| K["/review - kontrola diffu"]
+    K --> V
+    V -->|Kritériá splnené| F["Odovzdať dôkazy"]
+    E -. Voliteľný stav .-> S["/status"]
+    E -. Dlhý kontext .-> H["Checkpoint + /compact"]
+    H -. Pokračovanie .-> E
+    E -. Vedľajšia otázka .-> I["/side"]
+    E -. Nezávislý experiment .-> J["/fork alebo /worktree"]
+    classDef task fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
+    classDef mode fill:#f1e7ff,stroke:#6742a3,color:#172033,stroke-width:2px;
+    classDef final fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
+    classDef decision fill:#fff3dc,stroke:#9b6b16,color:#172033,stroke-width:2px;
+    class A,P,R,Q,N,E,V,K,S,H,I,J task;
+    class G,T mode;
+    class B,C,M decision;
+    class F final;
+```
+
+**Dôležité:** /plan navrhuje postup; /review kontroluje kód alebo diff, preto nie je náhradou ľudského schválenia plánu. /side ani /fork nie sú podmienkou hlavného behu. Pred každým novým rizikovým krokom platí existujúca politika oprávnení.
 
 ## 🎯 Goal mode - riadenie podľa cieľa
 
@@ -76,18 +117,18 @@ V desktopovom Codexe najprv skontrolujte, či `/goal` spúšťa Goal mode, alebo
 | `/goal resume` | Pokračuj s pozastaveným cieľom |
 | `/goal clear` | Odstráň cieľ z relácie; nevykoná návrat vykonaných zmien |
 
-Posledných päť riadkov je syntax CLI, nie univerzálna syntax desktopového režimu. Pri väčšej úlohe odkazujte na súbor s akceptačnými kritériami a rešpektujte limit dĺžky cieľa (Cookbook uvádza 4 000 znakov pre interaktívne CLI). Podrobnosti: [4].
+Posledných päť riadkov je syntax CLI, nie univerzálna syntax desktopového režimu. Pri väčšej úlohe odkazujte na súbor s akceptačnými kritériami a rešpektujte limit dĺžky cieľa (Cookbook uvádza 4 000 znakov pre interaktívne CLI). Podrobnosti nájdete v [praktickom návode OpenAI o cieľoch Codexu](https://developers.openai.com/cookbook/examples/codex/using_goals_in_codex).
 
 ### 🧪 Praktický dopyt 1 - oprava importu dát
 
-Aktivujte `/goal`, potom vložte:
+Aktivujte `/goal`, potom vložte. Na praktické cvičenie stiahnite [testovací CSV import objednávok](examples/slash-commands/orders-import.csv) a [pravidlá importu a očakávané výsledky](examples/slash-commands/README.md#test-importu-objednávok).
 
 ```text
 Cieľ:
 Oprav import objednávok z CSV tak, aby spoľahlivo spracovával všetky schválené dátové varianty.
 
 Kontext a zdroje:
-Pracuj iba v otvorenom testovacom projekte. Použi lokálne testovacie CSV, existujúce pravidlá importu a aktuálne regresné testy. Najprv identifikuj skutočnú príčinu chybného importu.
+Pracuj iba v otvorenom testovacom projekte. Použi examples/slash-commands/orders-import.csv, pravidlá z examples/slash-commands/README.md a aktuálne regresné testy. Najprv identifikuj skutočnú príčinu chybného importu.
 
 Podmienky:
 Zachovaj kompatibilitu so súčasným dátovým formátom. Nepoužívaj produkčné údaje, nemeň databázovú schému ani závislosti bez môjho schválenia.
@@ -98,12 +139,14 @@ Existujúce testy prechádzajú a doplnené regresné testy pokrývajú neúpln�
 
 ### 🧪 Praktický dopyt 2 - optimalizácia analytického reportu
 
+Testovací vstup: [mesačné údaje o predaji](examples/slash-commands/monthly-sales.csv) a [výpočtové pravidlá](examples/slash-commands/README.md#report-a-dashboard).
+
 ```text
 Cieľ:
 Zrýchli generovanie mesačného analytického reportu bez zmeny vecnej správnosti údajov a verejného formátu výstupu.
 
 Kontext:
-V repozitári nájdeš aktuálny report, anonymizované testovacie dáta a testy výpočtov. Najprv zmeraj východiskové časy na rovnakej testovacej množine. Navrhni a otestuj najmenšiu zmenu, ktorá odstráni zistené úzke miesto.
+V repozitári nájdeš aktuálny report a testy výpočtov. Použi testovacie dáta examples/slash-commands/monthly-sales.csv a pravidlá z examples/slash-commands/README.md. Najprv zmeraj východiskové časy na rovnakej testovacej množine. Navrhni a otestuj najmenšiu zmenu, ktorá odstráni zistené úzke miesto.
 
 Dokončenie:
 Porovnaj opakované merania pred a po zmene, zachovaj očakávané finančné súčty a skontroluj export. Cieľom je aspoň 20 % zlepšenie mediánu času, pokiaľ je dosiahnuteľné bez poškodenia kvality. Limity a prostredie merania zdokumentuj.
@@ -112,21 +155,61 @@ Hranice:
 Nemeň produkčný systém, API, autentifikáciu ani bezpečnostné nastavenia. Ak cieľ nedosiahneš na dostupných dátach, uveď presný dôvod a ďalší bezpečný krok. Zmeny nepublikuj bez schválenia.
 ```
 
-## ♾️ Persistent mode - sústavná práca na výsledku
+## ♾️ Persistent Mode - priebežná práca bez opakovaného zadávania
 
-Na podporovanom desktopovom modeli môžu `/goal` aj `/persistent` zapnúť Persistent mode. Podľa [5] v desktopovej aplikácii otvoríte Settings > General, povolíte Persistent mode a vo výbere modelu zvolíte GPT-6.3 Astra (ak ho váš účet má). Dostupný prepínač ∞ sa nachádza pri nastavení uvažovania. Ak je režim aktívny, úroveň uvažovania je pevná. Tieto detaily sa môžu meniť.
+Persistent Mode je pracovný režim pre dlhšie úlohy v desktopovom Codexe. Po zadaní výsledku môže Codex pokračovať v jednej rozpracovanej relácii cez viac etáp, skúšať v povolenom rozsahu ďalšie zlepšenia a reagovať na spätnú väzbu, bez toho, aby ste museli každú etapu znova spúšťať. Je užitočný najmä vtedy, keď ďalší krok závisí od zistení z predchádzajúceho testu alebo kontroly.
 
-| Vlastnosť | Goal mode | Persistent mode |
+Nie je to časový plánovač, ďalší používateľský účet ani samostatný objekt Goal na spravovanie. Na podporovanom modeli príkazy `/goal` a `/persistent` zapínajú rovnaký režim. Codex sa riadi zadaním v priebehu jedného pokračujúceho ťahu. Samostatný spravovaný cieľ s panelom pozastavenia, úpravy a vymazania patrí klasickému Goal mode.
+
+### 🔎 Dostupnosť a zapnutie
+
+Podľa [Long-running work v dokumentácii OpenAI](https://learn.chatgpt.com/docs/long-running-work?surface=app) je pre dokumentovaný desktopový postup podporovaný model **GPT-6.3 Astra**. Dostupnosť závisí od účtu, modelu a aktualizácie aplikácie. Funkcia je predvolene vypnutá.
+
+1. V desktopovej aplikácii ChatGPT otvorte **Settings > General** a povoľte **Persistent mode**, ak túto položku máte.
+2. Vráťte sa do konkrétneho Codex četu. Vo výbere modelu vyberte GPT-6.3 Astra, ak je dostupný.
+3. Aktivujte symbol ∞ pri ovládaní úrovne uvažovania alebo zadajte `/persistent` či `/goal` v ponuke lomkových príkazov. Skontrolujte, či výber skutočne zobrazuje Persistent.
+4. Zadajte cieľ, podklady, hranice, kritériá dokončenia a podmienku zastavenia. Pri aktívnom režime má úroveň uvažovania pevné nastavenie.
+5. Keď funkcia nie je dostupná, použite klasický Goal mode na podporovanom rozhraní alebo bežné zadanie s jasným výsledkom.
+
+| Prostredie | Overený postup |
+|---|---|
+| 🖥️ ChatGPT desktop / Codex | Persistent mode pri podporovanom modeli a zapnutej funkcii; inak `/goal` pre Goal mode |
+| 💻 Codex CLI | `/goal` pre spravovaný cieľ v interaktívnej relácii; nepoužívajte desktopový postup ∞ ako univerzálnu CLI syntax |
+| 🧑‍💻 Codex IDE extension | `/goal` pre cieľ v otvorenom pracovnom priestore |
+| 🌐 ChatGPT web | Dlhšie zadanie s výsledkom, hranicami a kritériami v tom istom čete; dokumentácia nepotvrdzuje desktopový Persistent mode v tomto rozhraní |
+
+### 🔁 Životný cyklus a riadenie práce
+
+| Stav alebo fáza | Čo sa deje | Vaša úloha |
 |---|---|---|
-| 🎯 Cieľ | Samostatne zaznamenaný pracovný cieľ | Úloha sleduje cieľ v rámci pokračujúcej práce, bez samostatného cieľa na spravovanie |
-| 🔁 Iterácie | Práca môže pokračovať po jednotlivých krokoch a návratoch k cieľu | Model môže iterovať a reagovať na spätnú väzbu počas rozpracovanej úlohy |
-| ⏸️ Ovládanie | V desktopovom režime ovládacie prvky riadku cieľa; v CLI vlastné podpríkazy | Priebežná komunikácia, pozastavenie a zastavenie podľa aktuálne dostupného rozhrania |
-| 💰 Spotreba | Závisí od dĺžky a počtu krokov | Pri niektorých úlohách môže byť výrazne vyššia |
-| 🔐 Oprávnenia | Existujúce pravidlá a schválenia | Rovnaké pravidlá a schválenia |
+| 🟢 Začiatok | Codex má zadanie a jasné hranice | Skontrolujte model, projekt, oprávnenia a merateľný výsledok |
+| ⚙️ Práca | Spracúva etapy, kontroluje výstupy a môže skúšať ďalšie iterácie | Sledujte dôkazy, nie iba počet vykonaných krokov |
+| 💬 Spätná väzba | Doplňujúca správa môže upraviť ďalšie kroky bez nového hlavného zadania | Uveďte presnú korekciu a či sa má zvyšok práce zachovať |
+| ⏸️ Rozhodnutie | Ak krok vyžaduje súhlas, Codex musí zachovať pravidlá oprávnení | Prečítajte si konkrétnu žiadosť; nepotvrdzujte nejasný alebo širší zásah |
+| 🛌 Resting | Pri úlohe, ktorá čaká na nové vstupy, režim môže byť medzi kontrolami neaktívny | Určite, čo sledovať, aká zmena je relevantná a kedy čakanie skončiť |
+| ✅ Ukončenie | Agent odovzdá výsledok alebo nahlási blokovanie | Porovnajte dôkazy s kritériami a ukončite neúčelné ďalšie iterácie |
 
-Persistent mode nie je automaticky plánovač s pravidelným časovým rozvrhom. Režim môže čakať na nový vstup, no pri pravidelných kontrolách s konkrétnym časom používajte Scheduled Tasks. Každý dlhý beh ohraničte rozsahom, podmienkami ukončenia a očakávaným výstupom.
+Vo fáze Resting sa podľa dokumentácie nečerpajú modelové tokeny počas samotného čakania; model ich využíva pri ďalšom overení a spracovaní nového vstupu. Persistent Mode môže pri niektorých úlohách spotrebovať výrazne viac tokenov než kratšia interakcia. Nepoužívajte neoverené podpríkazy `/persistent trim` alebo `/persistent switch`: oficiálny katalóg desktopových slash príkazov ich neuvádza. Na riadenie behu používajte dostupné ovládacie prvky aplikácie a následné správy. Podpríkazy `/goal pause`, `/goal edit`, `/goal resume` a `/goal clear` patria dokumentovanému interaktívnemu CLI, nie režimu Persistent.
+
+### ⚖️ Kedy zvoliť Persistent, Goal alebo Plan
+
+| Režim | Čo riadi | Vyberte, keď |
+|---|---|---|
+| 🗺️ Plan mode | Návrh postupu pred implementáciou | Požiadavky nie sú jasné alebo sa musia porovnať možnosti a riziká |
+| 🎯 Goal mode | Spravovaný cieľ v aktuálnom čete, prípadne interaktívnej relácii CLI | Potrebujete sledovať konkrétny výsledok a samostatne meniť stav cieľa |
+| ♾️ Persistent Mode | Sústavný priebeh jednej úlohy na podporovanom modeli | Úloha má viac etáp, medzi nimi spätnú väzbu a priestor na ďalšiu kontrolovanú iteráciu |
+| 🗓️ Scheduled Tasks | Samostatné časované alebo opakované spustenia | Potrebujete pravidelnú kontrolu v konkrétnom čase |
+| 💬 Bežný dopyt | Jednorazová odpoveď alebo krátky zásah | Výsledok možno pripraviť priamo, bez dlhých slučiek |
+
+**Preferujte Persistent Mode:** pri veľkom technickom refaktoringu s pravidelnými testami, úpravách používateľského rozhrania s opakovaným vizuálnym overením, postupnej kontrole dokumentácie alebo spracovaní pripomienok k viacetapovému projektu.
+
+**Nepoužívajte ho:** pri jednoduchej otázke, pri práci na citlivej produkčnej databáze bez schválených oprávnení, ak chýbajú testovacie dáta, ak ďalšie iterácie nevedú k merateľnému zlepšeniu alebo keď potrebujete pravidelnú úlohu naplánovať na konkrétny čas. Dlhší beh sám o sebe nie je dôkazom vyššej kvality.
+
+Pred spustením každej úlohy nastavte akceptačné kritériá, hranicu pokusov alebo času, podmienku zastavenia a spôsob reportovania. Práca v Persistent Mode neposkytuje širšie oprávnenia: platia rovnaké bezpečnostné obmedzenia a schvaľovania.
 
 ### 🧪 Praktický dopyt 3 - iteratívne spracovanie používateľského rozhrania
+
+Aktivujte Persistent Mode na podporovanom modeli. Príklad predpokladá otvorený neprodukčný projekt s existujúcim formulárom, nie vytvorenie skutočnej faktúry.
 
 ```text
 Zlepši používateľskú stránku pre zadávanie fakturačných údajov v otvorenom lokálnom projekte. Pracuj po samostatných etapách: analýza existujúcej aplikácie, úprava rozloženia, validácia vstupov, testovanie chýb, kontrola prístupnosti a dokumentácia.
@@ -138,15 +221,29 @@ Vychádzaj zo schváleného dizajnu a testovacích údajov. Ak pri kontrole náj
 
 ### 🧪 Praktický dopyt 4 - kontrola rozpracovanej dokumentácie
 
+Použite pri existujúcom repozitári s dohodnutými súbormi dokumentácie. Ak chýba relevantný zdroj, označte ho za blokovaný, nie hotový.
+
 ```text
 Prejdi dokumentáciu otvoreného projektu a priebežne ju zlaď s existujúcim kódom. Over iba zdroje v autorizovanom repozitári. Každú kapitolu porovnaj s relevantnými funkciami, príkladmi a testmi. Prípadné rozpory oprav v dokumentácii a zaznamenaj dôkaz.
 
 Nezasahuj do aplikačného kódu, tajných nastavení ani produkčných zdrojov. Ak dostaneš moju spätnú väzbu k niektorej kapitole, zapracuj ju a pokračuj v ostatných. Ukonči po kontrole všetkých dohodnutých súborov; odovzdaj zoznam zmien, neoverených tvrdení a odporúčaných ďalších krokov. Bez publikovania.
 ```
 
+### 🧪 Praktický dopyt - kontrola údajov a následných pripomienok
+
+```text
+Pracuj v Persistent Mode na kontrole testovacieho mesačného reportu. Použi výlučne examples/slash-commands/monthly-sales.csv a pravidlá z examples/slash-commands/README.md.
+
+Najprv over formát vstupu, presne vypočítaj počet objednávok, čisté tržby, hrubú maržu a mieru marže za oba mesiace. Potom priprav prehľad rozporov medzi výpočtom a očakávanými výsledkami. Pri zistenej chybe oprav iba výpočet v neprodukčnom projekte a spusti kontrolu znovu.
+
+Keď pripravíš prvý report, počkaj na moje prípadné pripomienky v tomto čete. Pri každej korekcii over, či sa zmenené metriky zhodujú so vstupom. Udržuj kontrolu najviac počas troch schválených revízií; ukonči ju po mojom potvrdení, po troch revíziách alebo ak chýba zdroj či oprávnenie.
+
+Nevykonávaj zápis do pôvodného CSV, neotváraj produkčnú databázu, neposielaj report mimo projektu. Pri práci s externým nástrojom alebo pri rozšírení rozsahu si najprv vyžiadaj súhlas. Uveď skutočné výsledky, otvorené riziká a konkrétny diff, ak si menil kód.
+```
+
 ## 🗺️ Plan mode - plán pred implementáciou
 
-Plan mode sa používa na rozbor požiadavky pred realizáciou. Aktivujte `/plan` vo vstupnom poli. Codex môže prečítať relevantné súbory, zmapovať závislosti, získať dostupný kontext, klásť upresňujúce otázky a navrhnúť postup. Nie je to súhlas s implementáciou. Keď je cieľ dostatočne jasný, plán skontrolujte a až potom povoľte realizáciu. Podrobnejšie zdroje: [2], [6], [7].
+Plan mode sa používa na rozbor požiadavky pred realizáciou. Aktivujte `/plan` vo vstupnom poli. Codex môže prečítať relevantné súbory, zmapovať závislosti, získať dostupný kontext, klásť upresňujúce otázky a navrhnúť postup. Nie je to súhlas s implementáciou. Keď je cieľ dostatočne jasný, plán skontrolujte a až potom povoľte realizáciu. Príklady práce s plánovaním a dlhšou úlohou uvádza [návod OpenAI o dlhodobých úlohách v Codexe](https://developers.openai.com/blog/run-long-horizon-tasks-with-codex).
 
 Kvalitný plán obsahuje aktuálny stav, možnosti riešenia, predpoklady, konkrétne etapy, riziká, testovanie, kritériá akceptácie a kroky mimo scope. Formulujte otázky, ktoré skutočne ovplyvňujú technický návrh, nie opakovanie už známych informácií.
 
@@ -162,34 +259,19 @@ Rozdeľ návrh na etapy: neprodukčné prostredie, testy kompatibility, výkonno
 
 ### 🧪 Praktický dopyt 6 - návrh firemného dashboardu
 
+Použite rovnaký [testovací CSV export predaja](examples/slash-commands/monthly-sales.csv) a [očakávané súčty](examples/slash-commands/README.md#report-a-dashboard), aby ste neskôr mohli overiť výsledok nezávisle od prezentácie dashboardu.
+
 ```text
 Použi Plan mode na prípravu interného dashboardu pre obchodný tím. Výsledok má zobrazovať objednávky, čisté tržby, hrubú maržu a porovnanie období.
 
-Zmapuj dostupný testovací CSV export, existujúci dátový model a spôsob výpočtu ukazovateľov. Najprv over názvy a význam metrík; chýbajúce marže ani refundácie neodhaduj. Navrhni dátové transformácie, používateľské obrazovky, filtre a kontrolné testy.
+Zmapuj testovací súbor examples/slash-commands/monthly-sales.csv, pravidlá z examples/slash-commands/README.md, existujúci dátový model a spôsob výpočtu ukazovateľov. Najprv over názvy a význam metrík; chýbajúce marže ani refundácie neodhaduj. Navrhni dátové transformácie, používateľské obrazovky, filtre a kontrolné testy.
 
 Predlož varianty technického riešenia s výhodami a rizikami, odporuč jeden postup a navrhni etapy implementácie. Zahrň požiadavky na prístupové práva a ochranu údajov. Priprav iba plán, nezačni vyvíjať aplikáciu.
 ```
 
-## 🔁 Kombinácia Plan mode a Goal / Persistent mode
+## 🔁 Kombinácia Plan mode a Goal / Persistent Mode
 
-```mermaid
-flowchart TD
-    A["📋 Zámer a podklady"] --> B["🗺️ /plan: návrh postupu"]
-    B --> C{"Schválený plán?"}
-    C -->|Nie| D["Spresni požiadavky"]
-    D --> B
-    C -->|Áno| E["🎯 /goal alebo Persistent"]
-    E --> F["🛠️ Implementuj jednu etapu"]
-    F --> G["🧪 Testy a kontrola diffu"]
-    G --> H{"Splnené kritériá?"}
-    H -->|Nie| I["Oprav v schválenom rozsahu"]
-    I --> F
-    H -->|Áno| J["✅ Odovzdaj dôkazy"]
-    classDef task fill:#e7f2ff,stroke:#0969da,color:#172033,stroke-width:2px;
-    classDef ok fill:#e4f6ed,stroke:#087844,color:#172033,stroke-width:2px;
-    class A,B,D,E,F,G,I task;
-    class J ok;
-```
+V prehľadovom diagrame vyššie je znázornená voľba režimu aj kontrolná slučka. Praktický postup:
 
 1. Vyjasnite požiadavky a vyberte správny projekt a prostredie.
 2. Pripravte plán bez nevyžiadaného zápisu.
@@ -263,7 +345,7 @@ Príkazy `/schedule`, `/browser`, `/grill-me`, `/teamwork` a `/learn` nemožno a
 
 ### 🗓️ Naplánované úlohy
 
-Scheduled Tasks vytvárajú časovo alebo pravidelne spúšťanú činnosť, nie iba dlhší beh aktuálnej relácie. Uveďte časové pásmo, periodicitu, presné zdroje, podmienku reportovania a ukončenia. Pri lokálnom projekte musí byť príslušné prostredie dostupné a správne nastavené. Neplánujte zápisy do citlivých systémov bez schválenia. Dokumentácia [8] opisuje dostupnosť podľa prostredia.
+Scheduled Tasks vytvárajú časovo alebo pravidelne spúšťanú činnosť, nie iba dlhší beh aktuálnej relácie. Uveďte časové pásmo, periodicitu, presné zdroje, podmienku reportovania a ukončenia. Pri lokálnom projekte musí byť príslušné prostredie dostupné a správne nastavené. Neplánujte zápisy do citlivých systémov bez schválenia. [Dokumentácia Scheduled Tasks](https://learn.chatgpt.com/docs/automations?surface=app) opisuje dostupnosť podľa prostredia.
 
 ### 🧪 Praktický dopyt 13 - pravidelná kontrola kvality
 
@@ -275,7 +357,7 @@ Skontroluj stav CI posledného commitu, nové zlyhania testov a neuzatvorené z�
 
 ### 🌐 Browser a kontrola vizuálneho výsledku
 
-Použite `@Browser` alebo výslovne požiadajte o vstavaný prehliadač v podporovanom desktopovom kontexte. Pri potrebe prihlásenej karty môže pripadať do úvahy oficiálne rozšírenie prehliadača. Dokumentácia [9] rozlišuje tieto možnosti od CLI a IDE, ktoré vstavaný Browser nemajú. Web search na získanie faktov nie je to isté ako reálne kliknutie a overenie správania stránky.
+Použite `@Browser` alebo výslovne požiadajte o vstavaný prehliadač v podporovanom desktopovom kontexte. Pri potrebe prihlásenej karty môže pripadať do úvahy oficiálne rozšírenie prehliadača. [Dokumentácia Browser](https://learn.chatgpt.com/docs/browser) rozlišuje tieto možnosti od CLI a IDE, ktoré vstavaný Browser nemajú. Web search na získanie faktov nie je to isté ako reálne kliknutie a overenie správania stránky.
 
 ### 🧪 Praktický dopyt 14 - kontrola lokálnej aplikácie
 
@@ -299,7 +381,7 @@ Rozlišuj procesné, dátové, bezpečnostné a používateľské požiadavky. P
 
 ### 👥 Subagenti a paralelná práca
 
-Subagenti pomáhajú rozdeliť nezávislé úlohy a spojiť výsledky. V podporovaných lokálnych klientoch je možné definovať vlastných agentov, modely a pokyny; CLI môže poskytovať aj `/subagents` na sledovanie ich relácií [10]. Nezdieľajte bez koordinácie zápis do tých istých súborov. Pre samostatné experimenty používajte oddelené vetvy alebo worktrees. Hlavný agent zodpovedá za integráciu a nezávislé overenie.
+Subagenti pomáhajú rozdeliť nezávislé úlohy a spojiť výsledky. V podporovaných lokálnych klientoch je možné definovať vlastných agentov, modely a pokyny; CLI môže poskytovať aj `/subagents` na sledovanie ich relácií. Podrobnejšie informácie uvádza [dokumentácia subagentov](https://learn.chatgpt.com/docs/agent-configuration/subagents). Nezdieľajte bez koordinácie zápis do tých istých súborov. Pre samostatné experimenty používajte oddelené vetvy alebo worktrees. Hlavný agent zodpovedá za integráciu a nezávislé overenie.
 
 ### 🧪 Praktický dopyt 16 - koordinované subagenty
 
@@ -314,7 +396,7 @@ Každému prideľ jasný rozsah a vyžiadaj si konkrétne dôkazy zo súborov a 
 
 ### 📚 AGENTS.md, skilly a pamäť
 
-Súbor AGENTS.md je projektový návod pre agenta. Obsahuje stabilné pravidlá repozitára, testovacie príkazy, konvencie a bezpečnostné hranice. Podľa [11] sa pravidlá môžu vrstviť od globálnej konfigurácie až po špecifické adresáre; špecializovaná lokálna inštrukcia môže upresniť všeobecnú. V Codexe možno podľa dostupnosti použiť `/init` na návrh počiatočného súboru.
+Súbor AGENTS.md je projektový návod pre agenta. Obsahuje stabilné pravidlá repozitára, testovacie príkazy, konvencie a bezpečnostné hranice. Podľa [dokumentácie AGENTS.md](https://learn.chatgpt.com/docs/agent-configuration/agents-md) sa pravidlá môžu vrstviť od globálnej konfigurácie až po špecifické adresáre; špecializovaná lokálna inštrukcia môže upresniť všeobecnú. V Codexe možno podľa dostupnosti použiť `/init` na návrh počiatočného súboru.
 
 Skill predstavuje opakovateľný pracovný postup s inštrukciami, prípadne šablónami, skriptmi a zdrojmi. Pri dostupnom skille možno použiť `$` a jeho názov. Uchovávanie inštrukcií alebo pamäť nie sú to isté ako dodatočný tréning základného modelu a nepridávajú prístup k externým systémom.
 
@@ -345,7 +427,7 @@ V návrhu odlíš všeobecné konvencie projektu od pokynov k dnešnej úlohe. N
 | Potvrdenie otvorenej žiadosti o oprávnenie | Enter | Enter |
 | Zamietnutie otvorenej žiadosti | Esc | Esc |
 
-Ide o predvolené skratky OpenAI [12]. Pri zmenenej konfigurácii sa riaďte reálnym prehľadom skratiek v aplikácii. Enter pri otvorenej žiadosti o oprávnenie potvrďte iba po kontrole toho, čo bude agent vykonávať.
+Ide o [predvolené skratky OpenAI](https://learn.chatgpt.com/docs/reference/commands). Pri zmenenej konfigurácii sa riaďte reálnym prehľadom skratiek v aplikácii. Enter pri otvorenej žiadosti o oprávnenie potvrďte iba po kontrole toho, čo bude agent vykonávať.
 
 ## 🔐 Bezpečnosť a kontrola kvality
 
