@@ -302,10 +302,10 @@ C - Context
 Pracuj iba v samostatnom testovacom priečinku. Použi čisté HTML, CSS a JavaScript bez servera, databázy, externého CDN a bez prihlasovania. Používateľ má aplikáciu otvoriť v prehliadači na počítači aj na mobile.
 
 S - Source
-Vyžiadaj si vlastný návrh alebo screenshot ako vizuálnu referenciu a používaj len testovacie, neosobné záznamy. Všetky chýbajúce linky označ ako vzorové, nevymýšľaj skutočné firemné údaje.
+Použi priloženú skicu alebo vlastný screenshot ako vizuálnu referenciu. Použi presne štyri záznamy z priloženého katalog-projektov.json. Zachovaj ID, názvy, popisy, kategórie a schválené odkazy; nevytváraj náhradné záznamy.
 
 E - Expectation
-Priprav súbory index.html, styles.css a app.js, stručné README s návodom na otvorenie. Zobraz názov, popis, kategóriu a bezpečný odkaz pri každom projekte. Pridaj filtrovanie a zrozumiteľný prázdny stav, keď žiadny projekt nevyhovuje. Over mobilné rozloženie, klávesnicu, výber kategórie a zrušenie filtra. Vypíš zmenené súbory a výsledky kontrol; nedotýkaj sa iných projektov a nič nepublikuj.
+Priprav súbory index.html, styles.css a app.js, stručné README s návodom na otvorenie. Zobraz názov, popis, kategóriu a bezpečný odkaz pri každom projekte. Katalóg musí fungovať po otvorení index.html v desktopovom prehliadači aj bez servera. Pri tvorbe načítaj priložený JSON a jeho dáta vlož do app.js; za behu nepoužívaj fetch ani import JSON. Pridaj filtrovanie a zrozumiteľný prázdny stav, keď žiadny projekt nevyhovuje. Over: 4 karty po otvorení, 2 po výbere Webový dizajn (projekt-001 a projekt-003), 4 po zrušení filtra. Over aj mobilné rozloženie, klávesnicu a funkčné odkazy. Vypíš zmenené súbory a výsledky kontrol; nedotýkaj sa iných projektov a nič nepublikuj.
 ```
 
 ### 🔎 Kontrola Zdrojových Zmien
