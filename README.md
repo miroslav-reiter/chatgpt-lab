@@ -385,6 +385,8 @@ Codex je AI agent OpenAI pre tvorbu, ladenie, testovanie a kontrolu softvéru. P
 
 **Prvé kroky:** [Ako začať s ChatGPT Codex? (postup a diagram)](ChatGPT_Codex.md#-ako-začať-s-chatgpt-codex).
 
+**Príkazy a pracovné režimy:** [Slash Commands, Plan mode, Goal mode a Persistent mode](Slash_Commands_and_Modes.md).
+
 ### 🧩 Dvadsať Praktických Projektov pre Začiatočníkov
 
 Desať osobných a desať firemných projektov s konkrétnymi dopytmi pre Codex. Pri práci používajte vlastné autorizované podklady, anonymizované alebo vzorové dáta. Rozšírený opis účelu, funkcií a požadovaného výstupu: [Dvadsať Praktických Projektov](ChatGPT_Codex.md#-dvadsať-praktických-projektov).
